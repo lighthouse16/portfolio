@@ -1,107 +1,134 @@
 "use client";
 
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import styles from "./Honors.module.css";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+interface HonorItem {
+  title: string;
+  details?: string[];
+  outcome: string;
+  date: string;
+}
 
-const honors = [
+interface HonorGroup {
+  category: string;
+  items: HonorItem[];
+}
+
+const honorGroups: HonorGroup[] = [
   {
-    year: "2025",
-    title: "Provincial Competitive Programming Excellent Student Contest",
-    rank: "2nd Place",
-    color: "red" as const,
+    category: "Innovation & Entrepreneurship",
+    items: [
+      {
+        title: "PolyU Micro Fund 2026/27",
+        details: [
+          "Semi-Final Winner · Category A",
+          "STEM Pitch Platform · Team award offered",
+        ],
+        outcome: "HK$20,000",
+        date: "Nov 2026",
+      },
+      {
+        title: "Cathay Hackathon 2026",
+        details: [
+          "Student Track · Finalist",
+          "36 of 666 student teams selected",
+        ],
+        outcome: "Top 5.4%",
+        date: "Nov 2026",
+      },
+    ],
   },
   {
-    year: "2025",
-    title: "Newton Spark Young Informatics Olympiad",
-    rank: "Finalist",
-    color: "blue" as const,
+    category: "Computer Science",
+    items: [
+      {
+        title: "CityU\u2013PolyU Collegiate Programming Contest",
+        details: ["Individual · Combined university ranking"],
+        outcome: "Top 4",
+        date: "Sep 2025",
+      },
+      {
+        title: "Provincial Competitive Programming Excellent Student Contest",
+        outcome: "2nd Place",
+        date: "2025",
+      },
+      {
+        title: "Newton Spark Young Informatics Olympiad",
+        outcome: "Finalist",
+        date: "2025",
+      },
+    ],
   },
   {
-    year: "2024",
-    title: "International Youth Math Challenge (IYMC)",
-    rank: "Special Honour",
-    color: "yellow" as const,
+    category: "Academic Excellence",
+    items: [
+      {
+        title: "PolyU Academic Entry Scholarship",
+        details: ["The Hong Kong Polytechnic University"],
+        outcome: "Full-ride",
+        date: "2025\u20132029",
+      },
+    ],
   },
   {
-    year: "2024",
-    title: "Asia International Mathematical Olympiad (AIMO)",
-    rank: "Bronze Prize",
-    color: "red" as const,
-  },
-  {
-    year: "2025 to 2029",
-    title: "PolyU Full-Ride Academic Entry Scholarship",
-    rank: "Recipient",
-    color: "green" as const,
+    category: "Mathematics",
+    items: [
+      {
+        title: "International Youth Math Challenge (IYMC)",
+        outcome: "Special Honour",
+        date: "2024",
+      },
+      {
+        title: "Asia International Mathematical Olympiad (AIMO)",
+        outcome: "Bronze Prize",
+        date: "2024",
+      },
+    ],
   },
 ];
 
-const accentMap: Record<string, string> = {
-  blue: "var(--blue)",
-  red: "var(--red)",
-  yellow: "var(--yellow)",
-  green: "var(--green)",
-};
-
 export const Honors = () => {
-  const wrapRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (!trackRef.current || !wrapRef.current) return;
-
-      /* ── Main horizontal scroll ── */
-      gsap.to(trackRef.current, {
-        x: () => -(trackRef.current!.scrollWidth - window.innerWidth + 80),
-        ease: "none",
-        scrollTrigger: {
-          trigger: wrapRef.current,
-          start: "top top",
-          end: () => `+=${trackRef.current!.scrollWidth - window.innerWidth + 80}`,
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
-      });
-    },
-    { scope: wrapRef }
-  );
-
   return (
     <section
       id="honors"
-      ref={wrapRef}
       className={styles.section}
       aria-labelledby="honors-title"
     >
-      <div className={styles.intro}>
-        <div className={`container ${styles.headerGrid}`}>
+      <div className="container">
+        <div className={styles.headerGrid}>
           <p className="eyebrow">05 / Honors</p>
           <h2 id="honors-title" className={styles.title}>
             Recognition &amp; <span>Awards.</span>
           </h2>
         </div>
-      </div>
 
-      <div ref={trackRef} className={styles.track}>
-        {honors.map((h) => (
-          <article
-            key={h.title}
-            className={styles.card}
-            style={{ "--accent": accentMap[h.color] } as React.CSSProperties}
-          >
-            <span className={styles.year}>{h.year}</span>
-            <h3 className={styles.cardTitle}>{h.title}</h3>
-            <span className={styles.rank}>{h.rank}</span>
-            <div className={styles.accent} />
-          </article>
-        ))}
+        <div className={styles.groups}>
+          {honorGroups.map((group) => (
+            <div key={group.category} className={styles.group}>
+              <h3 className={styles.category}>{group.category}</h3>
+              <div className={styles.items}>
+                {group.items.map((item) => (
+                  <article key={item.title} className={styles.item}>
+                    <div className={styles.itemMain}>
+                      <h4 className={styles.itemTitle}>{item.title}</h4>
+                      {item.details && (
+                        <div className={styles.itemDetails}>
+                          {item.details.map((line) => (
+                            <p key={line}>{line}</p>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <div className={styles.itemOutcome}>
+                      <span className={styles.outcome}>{item.outcome}</span>
+                      <span className={styles.date}>{item.date}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
