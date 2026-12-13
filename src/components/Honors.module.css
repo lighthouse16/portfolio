@@ -50,7 +50,6 @@
   flex-direction: column;
   gap: 16px;
   overflow: hidden;
-  will-change: transform;
   transition: box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out);
 }
 

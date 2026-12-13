@@ -56,12 +56,8 @@ export const Honors = () => {
     () => {
       if (!trackRef.current || !wrapRef.current) return;
 
-      const cards = gsap.utils.toArray<HTMLElement>(
-        trackRef.current.children
-      );
-
       /* ── Main horizontal scroll ── */
-      const scrollTween = gsap.to(trackRef.current, {
+      gsap.to(trackRef.current, {
         x: () => -(trackRef.current!.scrollWidth - window.innerWidth + 80),
         ease: "none",
         scrollTrigger: {
@@ -72,50 +68,6 @@ export const Honors = () => {
           scrub: 0.8,
           invalidateOnRefresh: true,
         },
-      });
-
-      /* ── Symmetrical Wave pop-up per card ── */
-      cards.forEach((card, i) => {
-        let start = "center 65%";
-        let end = "center 35%";
-
-        if (i === 0) {
-          // First card starts in viewport, pop it as it moves left
-          start = "left 6%";
-          end = "left -30%";
-        } else if (i === cards.length - 1) {
-          // Last card never centers, pop it as it arrives at the end
-          start = "left 95%";
-          end = "left 50%";
-        }
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            containerAnimation: scrollTween,
-            start: start,
-            end: end,
-            scrub: true,       // Sync perfectly with scroll
-          },
-        });
-
-        // Pop up (Apex at center)
-        tl.to(card, {
-          y: -32,
-          scale: 1.03,
-          duration: 0.5,
-          ease: "sine.out",
-          force3D: true,
-        });
-
-        // Settle back down
-        tl.to(card, {
-          y: 0,
-          scale: 1,
-          duration: 0.5,
-          ease: "sine.in",
-          force3D: true,
-        });
       });
     },
     { scope: wrapRef }
