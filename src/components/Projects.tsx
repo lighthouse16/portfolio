@@ -1,74 +1,42 @@
-"use client";
-
-import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import styles from "./Projects.module.css";
-import ScrollStack, { ScrollStackItem } from "./ScrollStack";
-
+import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
+import styles from "./Projects.module.css";
 
-export const Projects = () => {
+export const Projects = () => (
+  <section id="projects" className={styles.section} aria-labelledby="projects-title">
+    <div className={`container ${styles.headerGrid}`}>
+      <p className="eyebrow">04 / Projects</p>
+      <h2 id="projects-title" className={styles.heading}>
+        Selected <span className={styles.headingAccent}>work.</span>
+      </h2>
+    </div>
 
-  return (
-    <section
-      id="projects"
-      className={styles.section}
-      aria-labelledby="projects-title"
-    >
-      <div className={`container ${styles.headerGrid}`}>
-        <p className="eyebrow">04 / Projects</p>
-        <div className={styles.titleContainer}>
-          <h2 id="projects-title" className={styles.titleWrapper}>
-            <span>
-              Selected <span className={styles.headingAccent}>work.</span>
-            </span>
-          </h2>
-        </div>
-      </div>
-
-      <ScrollStack useWindowScroll={true} stackPosition="26%">
-        {PROJECTS.map((project) => {
-          const cardContent = (
-            <>
-              <div className={styles.projectMeta}>
-                <span className={styles.year}>{project.year}</span>
+    <div className={`container ${styles.stage}`}>
+      <ul className={styles.cards} role="list">
+        {PROJECTS.map(({ slug, title, context, href, cover }) => (
+          <li key={slug} className={styles.slot} data-project={slug}>
+            <Link href={href} className={styles.card} aria-label={`Open ${title}`}>
+              <div className={styles.media}>
+                <Image
+                  src={cover.src}
+                  alt=""
+                  width={cover.width}
+                  height={cover.height}
+                  style={{ objectPosition: cover.position }}
+                  sizes="(max-width: 720px) calc(100vw - 32px), 420px"
+                />
               </div>
-              <div className={styles.projectInfo}>
-                <h3 className={styles.title}>{project.title}</h3>
-                <p className={styles.subtitle}>{project.cardDescription || project.subtitle}</p>
-                {project.metrics && (
-                  <div className={styles.metricsRow}>
-                    <span className={styles.metricsValue}>{project.metrics.usageLine}</span>
-                    <span className={styles.metricsDot} aria-hidden="true">·</span>
-                    <span className={styles.metricsPeriod}>{project.metrics.reportingPeriod}</span>
-                  </div>
-                )}
+              <div className={styles.caption}>
+                <h3>{title}</h3>
+                <p>{context}</p>
+                <ArrowUpRight className={styles.arrow} size={16} aria-hidden="true" />
               </div>
-              <div className={styles.projectTags}>
-                {project.tags.map(tag => <span key={tag} className={styles.tag}>{tag}</span>)}
-              </div>
-              <div className={styles.projectAction}>
-                <ArrowUpRight className={styles.actionIcon} />
-              </div>
-            </>
-          );
-
-          return (
-            <ScrollStackItem key={project.slug}>
-              {project.href.startsWith("/") ? (
-                <Link href={project.href} className={styles.projectContent} aria-label={`Open ${project.title}`}>
-                  {cardContent}
-                </Link>
-              ) : (
-                <a href={project.href} target="_blank" rel="noreferrer" className={styles.projectContent} aria-label={`Open ${project.title}`}>
-                  {cardContent}
-                </a>
-              )}
-            </ScrollStackItem>
-          );
-        })}
-      </ScrollStack>
-    </section>
-  );
-};
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
