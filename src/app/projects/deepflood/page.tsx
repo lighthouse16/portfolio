@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
@@ -29,17 +29,6 @@ export default function DeepFloodCaseStudy() {
   const reduceMotion = useReducedMotion();
   const pageRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (pageRef.current) {
-        pageRef.current.style.setProperty("--mouse-x", `${e.clientX}px`);
-        pageRef.current.style.setProperty("--mouse-y", `${e.clientY}px`);
-      }
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
   useGSAP(() => {
     if (reduceMotion) return;
     gsap.to(".reveal", {
@@ -53,7 +42,6 @@ export default function DeepFloodCaseStudy() {
 
   return (
     <main className={styles.page} ref={pageRef}>
-      <div className={styles.dotGrid} aria-hidden="true" />
       <div className={`container ${styles.gridContainer}`}>
         
         {/* Main Content Column */}

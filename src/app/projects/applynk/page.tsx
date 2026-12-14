@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
@@ -28,15 +28,6 @@ export default function AppLynkCaseStudy() {
   const reduceMotion = useReducedMotion();
   const pageRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      pageRef.current?.style.setProperty("--mouse-x", `${event.clientX}px`);
-      pageRef.current?.style.setProperty("--mouse-y", `${event.clientY}px`);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
   useGSAP(() => {
     if (reduceMotion) return;
     gsap.to(".reveal", { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" });
@@ -44,7 +35,6 @@ export default function AppLynkCaseStudy() {
 
   return (
     <main className={styles.page} ref={pageRef}>
-      <div className={styles.dotGrid} aria-hidden="true" />
       <div className={`container ${styles.gridContainer}`}>
         <div className={styles.mainContent}>
           <Link href="/#projects" className={styles.backLink}><ArrowLeft size={16} /> Back</Link>
