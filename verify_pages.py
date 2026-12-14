@@ -88,14 +88,12 @@ def run_verification():
         assert "Computer Science student at The Hong Kong Polytechnic University, with a minor in Applied Mathematics." in about_text, "Academic About paragraph missing or altered"
         print("  [PASS] About section has natural personal wording and unaltered academic credentials")
 
-        # Check Projects section shows both AppLynk and DeepFlood
         projects_section = page.locator("#projects")
         assert projects_section.count() == 1, "Projects section not found"
-        p_text = projects_section.inner_text()
-        assert "AppLynk" in p_text, "AppLynk missing from projects"
-        assert "DeepFlood" in p_text, "DeepFlood missing from projects"
-        assert "340 unique visitors · 976 pageviews" in p_text, "AppLynk homepage metrics line mismatch"
-        assert "27 Sep to 28 Oct 2026" in p_text, "AppLynk reporting period mismatch on homepage"
+        assert projects_section.locator("h3").all_text_contents() == [
+            "AppLynk", "AI-mmi", "Candyydate", "DeepFlood", "Baggage Recovery Copilot",
+        ], "Project cards missing or out of order"
+        # Historical metrics now live in the AppLynk case study only (verified below).
 
         # Check project card internal links
         applynk_card_link = page.locator("#projects a[aria-label='Open AppLynk']")
@@ -113,7 +111,7 @@ def run_verification():
         time.sleep(0.5)
         page.screenshot(path=f"{OUTPUT_DIR}/desktop_applynk_project_card.png")
         print("  [PASS] Homepage project cards verified and screenshot captured")
-        results_summary.append("Homepage content & project links (AppLynk & DeepFlood present with matching metrics)")
+        results_summary.append("Homepage content & project links (five cards, existing case-study links intact)")
 
         # =========================================================================
         # 3. SKILLS LANGUAGES: CHINESE A1, ENGLISH IELTS 7.5, VIETNAMESE NATIVE
@@ -173,7 +171,7 @@ def run_verification():
         # Assert no lifetime / MAU / registered users / conversion claims
         assert "registered users" not in results_text.lower()
         assert "mau" not in results_text.lower()
-        print("  [PASS] AppLynk Results section verified with exact metric synchronization and historical disclaimer")
+        print("  [PASS] AppLynk Results section verified with exact metrics and historical disclaimer")
 
         # Scroll to Results and take screenshot showing heading, metrics cards, and explanatory note
         page.evaluate("() => document.getElementById('results')?.scrollIntoView({ block: 'start' })")
