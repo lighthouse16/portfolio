@@ -81,6 +81,21 @@
   border-top: 1px solid var(--line);
 }
 
+.eduBrand {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.eduLogo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: block;
+}
+
 .eduMain {
   min-width: 0;
 }
@@ -129,4 +144,6 @@
   .bio { grid-template-columns: 1fr; }
   .meta { flex-wrap: wrap; gap: 24px; }
   .education { gap: 16px; }
+  .eduBrand { gap: 12px; }
+  .eduLogo { width: 34px; height: 34px; margin-top: 2px; }
 }
