@@ -154,6 +154,22 @@
 }
 
 .cardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cardLogo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: block;
+  object-fit: contain;
+}
+
+.cardHeading {
   min-width: 0;
 }
 
@@ -482,6 +498,16 @@
     min-height: 0;
     padding: 24px;
     border-radius: 22px;
+  }
+
+  .cardTop {
+    gap: 12px;
+  }
+
+  .cardLogo {
+    width: 34px;
+    height: 34px;
+    margin-top: 2px;
   }
 
   .cardFooter {
