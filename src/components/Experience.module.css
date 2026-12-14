@@ -162,8 +162,8 @@
 }
 
 .cardLogo {
-  width: 44px;
-  height: 44px;
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
   margin-top: 2px;
   display: block;
@@ -171,14 +171,14 @@
 }
 
 .cardLogoSeas {
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   margin-top: 0;
 }
 
 .cardLogoMicroFund {
-  width: 84px;
-  height: 22px;
+  width: 110px;
+  height: 29px;
   margin-top: 5px;
 }
 
@@ -520,20 +520,20 @@
   }
 
   .cardLogo {
-    width: 36px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
     margin-top: 2px;
   }
 
   .cardLogoSeas {
-    width: 52px;
-    height: 52px;
+    width: 60px;
+    height: 60px;
     margin-top: 0;
   }
 
   .cardLogoMicroFund {
-    width: 70px;
-    height: 18px;
+    width: 90px;
+    height: 22px;
     margin-top: 4px;
   }
 
