@@ -75,6 +75,20 @@ export const About = () => {
               My interests include machine learning, quantitative engineering, FinTech, and reliable software systems.
             </p>
           </div>
+
+          <div className={styles.education} data-reveal>
+            <div className={styles.eduMain}>
+              <h3 className={styles.eduOrg}>
+                The Hong Kong Polytechnic University
+              </h3>
+              <p className={styles.eduDetail}>BSc (Hons) Computer Science</p>
+              <p className={styles.eduDetail}>Minor in Applied Mathematics</p>
+            </div>
+            <div className={styles.eduMeta}>
+              <span className={styles.eduPeriod}>2025 – 2029</span>
+              <span className={styles.eduLocation}>Hong Kong</span>
+            </div>
+          </div>
         </div>
       </div>
 
