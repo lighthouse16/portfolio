@@ -285,28 +285,31 @@ export const Experience = () => {
                       aria-controls={panelId}
                     >
                       <div className={styles.cardTop}>
-                        {entry.id === "micro-fund" ? (
-                          <svg
-                            className={styles.cardLogo}
-                            viewBox="0 0 195 195"
+                        {entry.id === "seas" ? (
+                          <Image
+                            src="/seas-logo.png"
+                            alt=""
+                            width={64}
+                            height={64}
+                            className={`${styles.cardLogo} ${styles.cardLogoSeas}`}
                             aria-hidden="true"
-                          >
-                            <path
-                              fill="#8F1329"
-                              d="m24.6 60.3c7.5-1.5 15.3-0.9 22.5 2l40.3-40.3c5.6-5.6 14.9-5.4 20.5 0.2 5.6 5.6 5.6 15 0 20.6l-10.3 10.4-15.6-15.5-12.2 12.2 43.4 43.5 12.3-12.3-15.5-15.5 10.2-10.2 0.1-0.1c12.5-12.5 12.5-32.8 0-45.2-12.5-12.5-32.8-12.6-45.3-0.1 0 0-50.4 50.4-50.4 50.3zm110.4-35.5c1.6 7.4 0.9 15.3-2 22.4l40.3 40.3c5.6 5.6 5.5 14.9-0.1 20.5-5.7 5.7-15 5.7-20.6 0l-10.4-10.3 15.5-15.5-12.3-12.3-43.4 43.5 12.3 12.2 15.5-15.4 10.2 10.2v0.1c12.5 12.4 32.8 12.4 45.3 0 12.5-12.6 12.6-32.9 0.1-45.4 0 0-50.4-50.4-50.4-50.3zm35.7 110.3c-7.5 1.6-15.3 0.9-22.5-2l-40.3 40.3c-5.6 5.6-14.9 5.4-20.5-0.2-5.6-5.6-5.6-15 0-20.6l10.3-10.3 15.5 15.5 12.3-12.3-43.4-43.4-12.3 12.2 15.5 15.5-10.3 10.3c-12.5 12.5-12.5 32.8 0 45.3 12.5 12.5 32.8 12.6 45.3 0.1 0 0 50.4-50.4 50.4-50.4zm-110.4 35.6c-1.6-7.5-0.9-15.3 2-22.5l-40.3-40.3c-5.6-5.6-5.4-14.9 0.2-20.5 5.6-5.6 15-5.6 20.6 0l10.3 10.4-15.5 15.5 12.3 12.3 43.4-43.5-12.2-12.3-15.5 15.5-10.3-10.2v-0.1c-12.5-12.5-32.8-12.5-45.3 0-12.5 12.5-12.6 32.8-0.1 45.3 0 0 50.4 50.4 50.4 50.4z"
-                            />
-                          </svg>
+                          />
+                        ) : entry.id === "wealthskey" ? (
+                          <Image
+                            src="/wealthskey-logo.svg"
+                            alt=""
+                            width={44}
+                            height={44}
+                            className={styles.cardLogo}
+                            aria-hidden="true"
+                          />
                         ) : (
                           <Image
-                            src={
-                              entry.id === "seas"
-                                ? "/seas-logo.png"
-                                : "/wealthskey-logo.svg"
-                            }
+                            src="/micro-fund-logo.svg"
                             alt=""
-                            width={40}
-                            height={40}
-                            className={styles.cardLogo}
+                            width={84}
+                            height={22}
+                            className={`${styles.cardLogo} ${styles.cardLogoMicroFund}`}
                             aria-hidden="true"
                           />
                         )}

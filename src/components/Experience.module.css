@@ -155,21 +155,35 @@
 
 .cardTop {
   display: flex;
+  justify-content: flex-start;
   align-items: flex-start;
-  gap: 16px;
+  gap: 20px;
   min-width: 0;
 }
 
 .cardLogo {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   margin-top: 2px;
   display: block;
   object-fit: contain;
 }
 
+.cardLogoSeas {
+  width: 64px;
+  height: 64px;
+  margin-top: 0;
+}
+
+.cardLogoMicroFund {
+  width: 84px;
+  height: 22px;
+  margin-top: 5px;
+}
+
 .cardHeading {
+  flex: 1;
   min-width: 0;
 }
 
@@ -501,13 +515,26 @@
   }
 
   .cardTop {
-    gap: 12px;
+    gap: 14px;
+    justify-content: flex-start;
   }
 
   .cardLogo {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     margin-top: 2px;
+  }
+
+  .cardLogoSeas {
+    width: 52px;
+    height: 52px;
+    margin-top: 0;
+  }
+
+  .cardLogoMicroFund {
+    width: 70px;
+    height: 18px;
+    margin-top: 4px;
   }
 
   .cardFooter {
