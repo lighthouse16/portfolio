@@ -10,6 +10,7 @@ export const ScrollStackItem = ({ children, itemClassName = '' }) => (
 const ScrollStack = ({
   children,
   className = '',
+  enabled = true,
   itemDistance = 100,
   itemScale = 0.03,
   itemStackDistance = 30,
@@ -64,7 +65,7 @@ const ScrollStack = ({
   const getElementOffset = useCallback(
     (element, index) => {
       if (useWindowScroll) {
-        return cardOffsetsRef.current[index] || 0;
+        return (cardOffsetsRef.current[index] ?? 0) + scrollerRef.current.getBoundingClientRect().top + window.scrollY;
       } else {
         return element.offsetTop;
       }
@@ -81,9 +82,7 @@ const ScrollStack = ({
     const stackPositionPx = parsePercentage(stackPosition, containerHeight);
     const scaleEndPositionPx = parsePercentage(scaleEndPosition, containerHeight);
 
-    const endElement = useWindowScroll
-      ? document.querySelector('.scroll-stack-end')
-      : scrollerRef.current?.querySelector('.scroll-stack-end');
+    const endElement = scrollerRef.current?.querySelector('.scroll-stack-end');
 
     const endElementTop = endElement ? getElementOffset(endElement, cardsRef.current.length) : 0;
 
@@ -172,7 +171,6 @@ const ScrollStack = ({
     baseScale,
     rotationAmount,
     blurAmount,
-    useWindowScroll,
     onStackComplete,
     calculateProgress,
     parsePercentage,
@@ -186,28 +184,8 @@ const ScrollStack = ({
 
   const setupLenis = useCallback(() => {
     if (useWindowScroll) {
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-        touchMultiplier: 2,
-        infinite: false,
-        wheelMultiplier: 1,
-        lerp: 0.1,
-        syncTouch: true,
-        syncTouchLerp: 0.075
-      });
-
-      lenis.on('scroll', handleScroll);
-
-      const raf = time => {
-        lenis.raf(time);
-        animationFrameRef.current = requestAnimationFrame(raf);
-      };
-      animationFrameRef.current = requestAnimationFrame(raf);
-
-      lenisRef.current = lenis;
-      return lenis;
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      return () => window.removeEventListener('scroll', handleScroll);
     } else {
       const scroller = scrollerRef.current;
       if (!scroller) return;
@@ -245,32 +223,24 @@ const ScrollStack = ({
 
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
-    if (!scroller && !useWindowScroll) return;
+    if (!enabled || !scroller) return;
 
-    const cards = Array.from(
-      useWindowScroll
-        ? document.querySelectorAll('.scroll-stack-card')
-        : scroller.querySelectorAll('.scroll-stack-card')
-    );
-
+    const cards = Array.from(scroller.querySelectorAll('.scroll-stack-card'));
+    const initialStyles = cards.map(card => card.getAttribute('style'));
+    const endElement = scroller.querySelector('.scroll-stack-end');
     cardsRef.current = cards;
-
-    // Cache initial document offsets
-    cardOffsetsRef.current = cards.map(card => {
-      const rect = card.getBoundingClientRect();
-      return rect.top + window.scrollY;
-    });
-
-    // Also cache the end element offset
-    const endElement = useWindowScroll
-      ? document.querySelector('.scroll-stack-end')
-      : scroller?.querySelector('.scroll-stack-end');
-    if (endElement) {
-      const rect = endElement.getBoundingClientRect();
-      cardOffsetsRef.current[cards.length] = rect.top + window.scrollY;
-    }
-
     const transformsCache = lastTransformsRef.current;
+
+    const measure = () => {
+      const transforms = cards.map(card => card.style.transform);
+      cards.forEach(card => { card.style.transform = 'none'; });
+      const top = scroller.getBoundingClientRect().top;
+      cardOffsetsRef.current = cards.map(card => card.getBoundingClientRect().top - top);
+      if (endElement) cardOffsetsRef.current[cards.length] = endElement.getBoundingClientRect().top - top;
+      cards.forEach((card, i) => { card.style.transform = transforms[i]; });
+      transformsCache.clear();
+      updateCardTransforms();
+    };
 
     cards.forEach((card, i) => {
       if (i < cards.length - 1) {
@@ -285,11 +255,21 @@ const ScrollStack = ({
       card.style.webkitPerspective = '1000px';
     });
 
-    setupLenis();
-
-    updateCardTransforms();
+    const stopScroll = setupLenis();
+    const observer = new ResizeObserver(measure);
+    observer.observe(scroller);
+    measure();
 
     return () => {
+      observer.disconnect();
+      if (typeof stopScroll === 'function') stopScroll();
+      cards.forEach((card, i) => {
+        // A responsive orbit can take ownership before React runs this cleanup.
+        const orbitTransform = card.closest('[data-gallery="orbit"]') ? card.style.transform : '';
+        if (initialStyles[i] === null) card.removeAttribute('style');
+        else card.setAttribute('style', initialStyles[i]);
+        if (orbitTransform) card.style.transform = orbitTransform;
+      });
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
@@ -303,6 +283,7 @@ const ScrollStack = ({
       isUpdatingRef.current = false;
     };
   }, [
+    enabled,
     itemDistance,
     itemScale,
     itemStackDistance,

@@ -34,7 +34,7 @@ export default async function ProjectReference({ params }: Props) {
   const { title, context, cover, cardDescription, ctaLabel, liveUrl, status } = await getProject(params);
   return (
     <main className={`container ${styles.reference}`}>
-      <Link href="/#projects" className={styles.referenceLink}><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>
+      <Link href="/#projects" prefetch={false} className={styles.referenceLink}><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>
       <p className="eyebrow">Project reference</p>
       <h1>{title}</h1>
       <p className={styles.referenceContext}>{context}</p>

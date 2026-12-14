@@ -116,7 +116,7 @@ const BAGGAGE_PROJECT: ProjectData = {
   cardDescription: "A team hackathon prototype integrating a staff workbench, passenger mobile NFC, and physical hardware. The public demo uses synthetic data.",
   context: "Cathay Hackathon · Team project",
   origin: "cathay-hackathon",
-  cover: { src: "/projects/baggage-recovery-copilot/hardware/smarttag-prototype.webp", width: 768, height: 1024, position: "50% 48%", alt: "Physical SmartTag e-paper display, NFC board, and prototype wiring" },
+  cover: { src: "/projects/baggage-recovery-copilot/hardware/smarttag-prototype.webp", width: 768, height: 1024, position: "50% 40%", alt: "Physical SmartTag e-paper display, NFC board, and prototype wiring" },
   href: "/projects/baggage-recovery-copilot/",
   liveUrl: "https://cathay.haidangtrih.me/",
   status: "Static demo · Synthetic data",

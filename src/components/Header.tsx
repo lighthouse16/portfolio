@@ -66,7 +66,7 @@ export const Header = () => {
           ))}
         </nav>
 
-        <Link href="/contact" className={styles.contact}>
+        <Link href="/contact" prefetch={false} className={styles.contact}>
           Let&apos;s work together <span aria-hidden="true">↗</span>
         </Link>
 

@@ -17,7 +17,7 @@ export const Footer = () => {
     <footer id="contact" className={styles.footer}>
       <div className="container">
         <p className="eyebrow">06 / Contact</p>
-        <Link className={styles.cta} href="/contact">
+        <Link className={styles.cta} href="/contact" prefetch={false}>
           <span>Interested in models, data, or hard software problems?</span>
           <strong>Let&apos;s connect and build well.</strong>
           <ArrowUpRight aria-hidden="true" />
