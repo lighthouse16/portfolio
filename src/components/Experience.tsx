@@ -1,80 +1,175 @@
 "use client";
 
-import { useRef, useState, useCallback } from "react";
+import { useRef, useState, useCallback, useEffect } from "react";
+import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { Plus, ChevronDown } from "lucide-react";
 import styles from "./Experience.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const entries = [
-  {
-    id: "polyu",
-    period: "2025 to 2029",
-    color: "blue" as const,
-    role: "BSc (Hons) Computer Science · Minor in Applied Mathematics",
-    org: "The Hong Kong Polytechnic University",
-    detail: "Hong Kong · Expected May 2029",
-    bullets: [
-      "Selected coursework in Data Structures, OOP, Data Science, AI & Data Analytics, Discrete Mathematics, and Linear Algebra.",
-    ],
-    icon: "🎓",
-    stat: "3.5",
-    statLabel: "GPA",
-  },
+interface PrimaryExperience {
+  id: string;
+  period: string;
+  location?: string;
+  color: "green" | "blue" | "yellow";
+  org: string;
+  role: string;
+  supportingStrong?: string;
+  supportingText: string;
+  details: string[];
+}
+
+interface AdditionalExperience {
+  id: string;
+  org: string;
+  role: string;
+  period: string;
+  detail: string;
+}
+
+const primaryEntries: PrimaryExperience[] = [
   {
     id: "seas",
-    period: "Jul to Aug 2025",
-    color: "green" as const,
-    role: "Participant · AI/ML Summer Program",
+    period: "Jul – Aug 2025",
+    location: "Quảng Bình, Vietnam",
+    color: "green",
     org: "Summer in Engineering and Applied Sciences (SEAS)",
-    detail: "Quảng Bình, Vietnam",
-    bullets: [
-      "Completed an intensive AI/ML program adapted from MIT coursework, developing a team flood-modeling prototype through EDA, feature engineering, and spatiotemporal sequence modeling.",
-      "Presented the results to an international panel, then independently re-engineered the prototype into the current DeepFlood system.",
+    role: "Participant · AI/ML Summer Program",
+    supportingStrong: "43 of 400+",
+    supportingText: "applicants selected",
+    details: [
+      "Completed an intensive machine learning program adapted from MIT coursework, contributing to a collaborative flood-modeling prototype through exploratory data analysis, feature engineering, and temporal modeling.",
+      "Presented the project to an international panel and subsequently continued its development independently as DeepFlood.",
     ],
-    icon: "🔬",
-    stat: "43",
-    statLabel: "of 400+",
   },
   {
-    id: "symposium",
-    period: "Nov 2025",
-    color: "red" as const,
-    role: "Research Proposal Presenter · Data-Driven Educational Technology",
-    org: "PolyU Symposium on Innovations for a Sustainable Future",
-    detail: "Hong Kong",
-    bullets: [
-      "Designed an AI-enabled educational technology framework combining adaptive spaced repetition, quantitative learning analytics, and end-to-end data flows for long-term STEM retention.",
-      "Defined the evaluation methodology and measurable retention metrics, then defended system feasibility and technical design choices before a faculty research panel.",
+    id: "wealthskey",
+    period: "May – Aug 2026",
+    color: "blue",
+    org: "Wealthskey Limited",
+    role: "Software Engineering Intern",
+    supportingText: "Full-stack development & applied AI",
+    details: [
+      "Contributed full-stack engineering across commercial web platforms, including AI-mmi (PHP/Laravel, MySQL) and Candyydate (React, TypeScript, PostgreSQL), spanning internship work and follow-on releases into late 2026.",
+      "Built Stripe checkout, webhook verification, server-side pricing and GST workflows, atomic PostgreSQL booking locks, and durable callback notification delivery.",
+      "Prototyped multilingual voice recognition and reply-language routing (Cantonese and Mandarin disambiguation), streaming/TTS integration, and spend-guarded provider fallbacks in staging.",
+      "Supported hosting migration database checks, immutable release packaging, rollback safeguards, and isolated regression suites.",
     ],
-    icon: "🎤",
-    stat: "",
-    statLabel: "",
+  },
+  {
+    id: "micro-fund",
+    period: "Nov 2026",
+    location: "Hong Kong",
+    color: "yellow",
+    org: "PolyU Micro Fund",
+    role: "STEM Pitch Platform · Project team",
+    supportingText: "AI-assisted STEM education",
+    details: [
+      "Collaborated on the STEM Pitch Platform team, proposing an AI-assisted STEM education concept built around interactive video-based pitch evaluation and AI chatbot guidance.",
+      "Selected as a Category A Semi-Final Winner in the PolyU Micro Fund 2026/27 (Cohort 1), advancing through pitch-deck evaluation.",
+    ],
   },
 ];
 
-const colorMap: Record<string, string> = {
-  blue: "var(--blue)",
-  red: "var(--red)",
+const additionalEntries: AdditionalExperience[] = [
+  {
+    id: "symposium",
+    org: "PolyU Symposium on Innovations for a Sustainable Future",
+    role: "Research Proposal Presenter",
+    period: "Nov 2025",
+    detail:
+      "Hong Kong · Proposed an EdTech framework combining adaptive spaced repetition and quantitative learning analytics for STEM retention, defending methodology and feasibility before a faculty research panel.",
+  },
+  {
+    id: "funix",
+    org: "FUNiX",
+    role: "Part-time Academic Mentor",
+    period: "Nov 2023 – Oct 2025",
+    detail:
+      "Remote · Mentored learners in mathematics and programming fundamentals, reviewed assignments for logic errors, and provided structured feedback on algorithms and data structures.",
+  },
+  {
+    id: "tekmonk",
+    org: "TekMonk Technology Academy",
+    role: "Project Collaborator & Mentor",
+    period: "Jun 2025",
+    detail:
+      "Vietnam · Facilitated hands-on sessions in programming, AI, product design, and presentation, guiding students from ideation through technical implementation.",
+  },
+];
+
+const colorMap: Record<PrimaryExperience["color"], string> = {
   green: "var(--green)",
+  blue: "var(--blue)",
+  yellow: "var(--yellow)",
 };
 
 export const Experience = () => {
+  const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const spineRef = useRef<HTMLDivElement>(null);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const refreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const toggle = useCallback(
-    (id: string) => setActiveId((prev) => (prev === id ? null : id)),
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const [showMore, setShowMore] = useState(false);
+  const [expandedExtraIds, setExpandedExtraIds] = useState<Record<string, boolean>>({});
+
+  const scheduleScrollRefresh = useCallback(() => {
+    if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current);
+    refreshTimerRef.current = setTimeout(
+      () => ScrollTrigger.refresh(),
+      reduceMotion ? 20 : 360
+    );
+  }, [reduceMotion]);
+
+  useEffect(() => {
+    return () => {
+      if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current);
+    };
+  }, []);
+
+  const togglePrimary = useCallback(
+    (id: string) => {
+      setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+      scheduleScrollRefresh();
+    },
+    [scheduleScrollRefresh]
+  );
+
+  const toggleMore = useCallback(() => {
+    setShowMore((prev) => {
+      if (prev) setExpandedExtraIds({});
+      return !prev;
+    });
+    scheduleScrollRefresh();
+  }, [scheduleScrollRefresh]);
+
+  const toggleExtra = useCallback(
+    (id: string) => {
+      setExpandedExtraIds((prev) => ({ ...prev, [id]: !prev[id] }));
+      scheduleScrollRefresh();
+    },
+    [scheduleScrollRefresh]
+  );
+
+  const handleTransitionEnd = useCallback(
+    (e: React.TransitionEvent<HTMLDivElement>) => {
+      if (e.propertyName === "grid-template-rows") {
+        ScrollTrigger.refresh();
+      }
+    },
     []
   );
 
   useGSAP(
     () => {
-      /* spine draw */
-      if (spineRef.current) {
+      if (reduceMotion) return;
+
+      if (spineRef.current && timelineRef.current) {
         gsap.fromTo(
           spineRef.current,
           { scaleY: 0 },
@@ -82,82 +177,54 @@ export const Experience = () => {
             scaleY: 1,
             ease: "none",
             scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 55%",
-              end: "bottom 75%",
-              scrub: 0.5,
+              trigger: timelineRef.current,
+              start: "top 68%",
+              end: "bottom 78%",
+              scrub: 0.4,
             },
           }
         );
       }
 
-      /* cards stagger */
-      gsap.utils.toArray<HTMLElement>("[data-exp-card]").forEach((card) => {
+      gsap.utils.toArray<HTMLElement>("[data-exp-row]").forEach((row) => {
         gsap.fromTo(
-          card,
-          { y: 50, opacity: 0, scale: 0.96 },
+          row,
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
-            duration: 0.7,
-            ease: "power3.out",
+            duration: 0.55,
+            ease: "power2.out",
+            clearProps: "transform",
             scrollTrigger: {
-              trigger: card,
-              start: "top 80%",
-              toggleActions: "play reverse play reverse",
+              trigger: row,
+              start: "top 86%",
+              once: true,
             },
           }
         );
       });
 
-      /* stat counters */
-      gsap.utils.toArray<HTMLElement>("[data-stat]").forEach((el) => {
-        const endVal = el.getAttribute("data-stat") || "0";
-        const isNumeric = /^\d+(\.\d+)?$/.test(endVal);
-        if (!isNumeric) return;
-
-        const obj = { val: 0 };
-        const target = parseFloat(endVal);
-        const isFloat = endVal.includes(".");
-
-        gsap.to(obj, {
-          val: target,
-          duration: 1.6,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 88%",
-            once: true,
-          },
-          onUpdate: () => {
-            el.textContent = isFloat
-              ? obj.val.toFixed(1)
-              : Math.round(obj.val).toString();
-          },
-        });
-      });
-
-      /* dots scrub-synced with spine line */
-      gsap.utils.toArray<HTMLElement>("[data-dot]").forEach((dot) => {
+      gsap.utils.toArray<HTMLElement>("[data-exp-dot]").forEach((dot) => {
         gsap.fromTo(
           dot,
-          { scale: 0, opacity: 0 },
+          { scale: 0.5, opacity: 0 },
           {
             scale: 1,
             opacity: 1,
-            ease: "none",
+            duration: 0.35,
+            ease: "power2.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: dot,
-              start: "top 70%",
-              end: "top 55%",
-              scrub: 0.3,
+              start: "top 82%",
+              once: true,
             },
           }
         );
       });
     },
-    { scope: sectionRef }
+    { scope: sectionRef, dependencies: [reduceMotion] }
   );
 
   return (
@@ -174,103 +241,177 @@ export const Experience = () => {
         </h2>
       </div>
 
-      <div className={`container ${styles.timeline}`}>
-        {/* central spine */}
-        <div
-          ref={spineRef}
-          className={styles.spine}
-          aria-hidden="true"
-        />
+      <div className="container">
+        <div ref={timelineRef} className={styles.timeline}>
+          <div className={styles.spineTrack} aria-hidden="true" />
+          <div ref={spineRef} className={styles.spine} aria-hidden="true" />
 
-        {entries.map((e, i) => {
-          const isOpen = activeId === e.id;
-          const side = i % 2 === 0 ? "left" : "right";
+          <div className={styles.rows}>
+            {primaryEntries.map((entry, index) => {
+              const isOpen = Boolean(expandedIds[entry.id]);
+              const side = index % 2 === 0 ? "left" : "right";
+              const panelId = `exp-panel-${entry.id}`;
 
-          return (
-            <div
-              key={e.id}
-              className={`${styles.row} ${styles[side]}`}
-              data-exp-card
-            >
-              {/* timeline dot */}
-              <div
-                className={styles.dot}
-                style={{ "--dot-color": colorMap[e.color] } as React.CSSProperties}
-                data-dot
-                aria-hidden="true"
-              >
-                <span className={styles.dotRing} />
-              </div>
-
-              {/* card */}
-              <button
-                className={`${styles.card} ${isOpen ? styles.cardOpen : ""}`}
-                style={
-                  { "--accent": colorMap[e.color] } as React.CSSProperties
-                }
-                onClick={() => toggle(e.id)}
-                aria-expanded={isOpen}
-                type="button"
-              >
-                <div className={styles.cardHeader}>
-                  <div className={styles.cardMain}>
-                    <span className={styles.period}>{e.period}</span>
-                    <h3 className={styles.role}>{e.org}</h3>
-                    <p className={styles.org}>{e.role}</p>
-                  </div>
-
-                  {/* stat badge, only rendered when stat is non-empty */}
-                  {e.stat && (
-                  <div className={styles.statBadge} aria-hidden="true">
-                    <span
-                      className={styles.statValue}
-                      data-stat={e.stat}
-                    >
-                      {e.stat}
-                    </span>
-                    <span className={styles.statLabel}>{e.statLabel}</span>
-                  </div>
-                  )}
-                </div>
-
-                  {/* expandable details */}
+              return (
+                <div
+                  key={entry.id}
+                  className={`${styles.row} ${styles[side]}`}
+                  data-exp-row
+                >
                   <div
-                    className={`${styles.expandable} ${
-                      isOpen ? styles.expanded : ""
-                    }`}
-                  >
-                    <div className={styles.expandableInner}>
-                      <p className={styles.detail}>{e.detail}</p>
-                      <ul className={styles.bullets}>
-                        {e.bullets.map((b) => (
-                          <li key={b}>{b}</li>
-                        ))}
-                      </ul>
+                    className={styles.dot}
+                    style={
+                      { "--dot-color": colorMap[entry.color] } as React.CSSProperties
+                    }
+                    data-exp-dot
+                    aria-hidden="true"
+                  />
+
+                  <div className={styles.metaSlot}>
+                    <span className={styles.period}>{entry.period}</span>
+                    {entry.location && (
+                      <span className={styles.location}>{entry.location}</span>
+                    )}
+                  </div>
+
+                  <div className={styles.cardSlot}>
+                    <button
+                      type="button"
+                      className={`${styles.card} ${isOpen ? styles.cardOpen : ""}`}
+                      onClick={() => togglePrimary(entry.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                    >
+                      <div className={styles.cardTop}>
+                        <h3 className={styles.org}>{entry.org}</h3>
+                        <p className={styles.role}>{entry.role}</p>
+                      </div>
+
+                      <div
+                        id={panelId}
+                        className={`${styles.expandable} ${
+                          isOpen ? styles.expanded : ""
+                        }`}
+                        onTransitionEnd={handleTransitionEnd}
+                      >
+                        <div className={styles.expandableInner}>
+                          <div className={styles.detailsBody}>
+                            {entry.details.map((text) => (
+                              <p key={text}>{text}</p>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className={styles.cardFooter}>
+                        <p className={styles.supporting}>
+                          {entry.supportingStrong && (
+                            <>
+                              <strong>{entry.supportingStrong}</strong>{" "}
+                            </>
+                          )}
+                          {entry.supportingText}
+                        </p>
+                        <span className={styles.toggleCircle} aria-hidden="true">
+                          <Plus
+                            size={16}
+                            strokeWidth={1.85}
+                            className={styles.toggleIcon}
+                          />
+                        </span>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className={styles.moreControl}>
+            <button
+              type="button"
+              className={styles.moreButton}
+              onClick={toggleMore}
+              aria-expanded={showMore}
+              aria-controls="additional-experience-list"
+            >
+              <span>
+                {showMore
+                  ? "Show less"
+                  : `More experience (${additionalEntries.length})`}
+              </span>
+              <ChevronDown
+                size={15}
+                strokeWidth={1.85}
+                className={`${styles.moreChevron} ${
+                  showMore ? styles.moreChevronOpen : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="additional-experience-list"
+          className={`${styles.additionalCollapse} ${
+            showMore ? styles.additionalExpanded : ""
+          }`}
+          aria-hidden={!showMore}
+          onTransitionEnd={handleTransitionEnd}
+        >
+          <div className={styles.additionalInner}>
+            <div className={styles.additionalList}>
+              {additionalEntries.map((item) => {
+                const isDetailOpen = Boolean(expandedExtraIds[item.id]);
+                const detailId = `exp-extra-${item.id}`;
+
+                return (
+                  <div key={item.id} className={styles.additionalRow}>
+                    <button
+                      type="button"
+                      className={styles.additionalButton}
+                      onClick={() => toggleExtra(item.id)}
+                      aria-expanded={isDetailOpen}
+                      aria-controls={detailId}
+                      tabIndex={showMore ? 0 : -1}
+                    >
+                      <div className={styles.additionalMain}>
+                        <h3 className={styles.additionalOrg}>{item.org}</h3>
+                        <p className={styles.additionalRole}>{item.role}</p>
+                      </div>
+                      <div className={styles.additionalMeta}>
+                        <span className={styles.additionalPeriod}>
+                          {item.period}
+                        </span>
+                        <ChevronDown
+                          size={14}
+                          strokeWidth={1.75}
+                          className={`${styles.additionalChevron} ${
+                            isDetailOpen ? styles.additionalChevronOpen : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </button>
+
+                    <div
+                      id={detailId}
+                      className={`${styles.additionalDetailWrap} ${
+                        isDetailOpen ? styles.additionalDetailOpen : ""
+                      }`}
+                      onTransitionEnd={handleTransitionEnd}
+                    >
+                      <div className={styles.additionalDetailInner}>
+                        <p className={styles.additionalDetail}>{item.detail}</p>
+                      </div>
                     </div>
                   </div>
-
-                  {/* expand indicator */}
-                  <span className={styles.expandHint} aria-hidden="true">
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  </span>
-
-                {/* accent bar */}
-                <div className={styles.accentBar} aria-hidden="true" />
-              </button>
+                );
+              })}
             </div>
-          );
-        })}
+          </div>
+        </div>
       </div>
     </section>
   );
