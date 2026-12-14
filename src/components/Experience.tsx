@@ -48,6 +48,7 @@ const primaryEntries: PrimaryExperience[] = [
   {
     id: "wealthskey",
     period: "May – Aug 2026",
+    location: "Hong Kong SAR",
     color: "blue",
     org: "Wealthskey Limited",
     role: "Software Engineering Intern",
