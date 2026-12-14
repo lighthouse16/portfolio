@@ -83,11 +83,13 @@
 }
 
 .metaLink {
-  transition: color 150ms var(--ease-out);
+  color: var(--link-blue);
 }
 
-.metaLink:hover {
-  color: var(--ink);
+.metaLink:hover,
+.metaLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* ── Article Prose ── */

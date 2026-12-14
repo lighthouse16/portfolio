@@ -102,6 +102,15 @@
   color: var(--blue);
 }
 
+a.channel {
+  color: var(--link-blue);
+}
+
+a.channel:is(:hover, :focus-visible) .channelValue {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .channelLabel {
   color: var(--muted);
   font-size: 0.8rem;
