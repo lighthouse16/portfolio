@@ -1,42 +1,217 @@
+"use client";
+
+import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { PROJECTS } from "@/data/projects";
+import { fitOrbit, orbitPose } from "./projectOrbit";
+import ScrollStack from "./ScrollStack";
 import styles from "./Projects.module.css";
 
-export const Projects = () => (
-  <section id="projects" className={styles.section} aria-labelledby="projects-title">
-    <div className={`container ${styles.headerGrid}`}>
-      <p className="eyebrow">04 / Projects</p>
-      <h2 id="projects-title" className={styles.heading}>
-        Selected <span className={styles.headingAccent}>work.</span>
-      </h2>
-    </div>
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-    <div className={`container ${styles.stage}`}>
-      <ul className={styles.cards} role="list">
-        {PROJECTS.map(({ slug, title, context, href, cover }) => (
-          <li key={slug} className={styles.slot} data-project={slug}>
-            <Link href={href} className={styles.card} aria-label={`Open ${title}`}>
-              <div className={styles.media}>
-                <Image
-                  src={cover.src}
-                  alt=""
-                  width={cover.width}
-                  height={cover.height}
-                  style={{ objectPosition: cover.position }}
-                  sizes="(max-width: 720px) calc(100vw - 32px), 420px"
-                />
-              </div>
-              <div className={styles.caption}>
-                <h3>{title}</h3>
-                <p>{context}</p>
-                <ArrowUpRight className={styles.arrow} size={16} aria-hidden="true" />
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-);
+// Clear the compact fixed header, with room for the card focus outline.
+const pinTop = 80;
+const unfold = 0.78;
+
+export const Projects = () => {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const showAllRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
+  const [stack, setStack] = useState(false);
+
+  useGSAP(() => {
+    const stage = stageRef.current!;
+    const slots = Array.from(stage.querySelectorAll<HTMLElement>("[data-project]"));
+    const links = slots.map((slot) => slot.querySelector<HTMLAnchorElement>("a")!);
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const desktop = window.matchMedia("(min-width: 1000px) and (pointer: fine)");
+    const setters = slots.map((slot) => ({
+      x: gsap.quickSetter(slot, "x", "px"),
+      y: gsap.quickSetter(slot, "y", "px"),
+      rotation: gsap.quickSetter(slot, "rotation", "deg"),
+    }));
+    let disposeOrbit: (() => void) | undefined;
+    let frame = 0;
+    let stopped = false;
+    let geometry = "";
+
+    const refresh = () => requestAnimationFrame(() => {
+      if (stopped) return;
+      // Skills pins upstream. Measure in document order before applying its pin spacing here.
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    });
+
+    function measure() {
+      const width = stage.clientWidth;
+      const height = window.innerHeight - pinTop - 10;
+      const key = `${width}/${height}/${motion.matches}/${desktop.matches}`;
+      if (key === geometry) return;
+      geometry = key;
+      const previous = triggerRef.current;
+      const wasPinned = previous?.isActive;
+      const previousProgress = previous?.progress ?? 0;
+      disposeOrbit?.();
+      disposeOrbit = undefined;
+      setStack(motion.matches);
+      if (!motion.matches || !desktop.matches) {
+        if (wasPinned) document.getElementById("projects")?.scrollIntoView({ behavior: "instant" });
+        refresh();
+        return;
+      }
+
+      stage.dataset.gallery = "orbit";
+      stage.style.setProperty("--orbit-height", `${height}px`);
+      let orbit: ReturnType<typeof fitOrbit> = null;
+      const minWidth = 246;
+      for (let cardWidth = Math.max(minWidth, Math.min(344, Math.round(width * 0.25))); cardWidth >= minWidth; cardWidth = cardWidth === minWidth ? 0 : Math.max(minWidth, cardWidth - 8)) {
+        stage.style.setProperty("--orbit-card", `${cardWidth}px`);
+        orbit = fitOrbit(width, height, cardWidth, Math.max(...slots.map((slot) => slot.offsetHeight)));
+        if (orbit) break;
+      }
+      if (!orbit) {
+        delete stage.dataset.gallery;
+        stage.style.removeProperty("--orbit-height");
+        stage.style.removeProperty("--orbit-card");
+        if (wasPinned) document.getElementById("projects")?.scrollIntoView({ behavior: "instant" });
+        refresh();
+        return;
+      }
+      const fitted = orbit;
+      setStack(false);
+      let interactive: boolean | undefined;
+      const cursor = { progress: 0 };
+
+      function draw() {
+        setters.forEach(({ x, y, rotation }, index) => {
+          const pose = orbitPose(fitted, index, cursor.progress);
+          x(pose.x);
+          y(pose.y);
+          rotation(pose.rotation);
+        });
+        const expanded = cursor.progress >= 0.999;
+        if (interactive === expanded) return;
+        interactive = expanded;
+        stage.dataset.expanded = String(expanded);
+        if (!expanded && links.slice(1).some((link) => link === document.activeElement)) {
+          showAllRef.current?.focus({ preventScroll: true });
+        }
+        slots.slice(1).forEach((slot) => { slot.inert = !expanded; });
+      }
+
+      const scope = gsap.context(() => {
+        gsap.set(slots, { xPercent: -50, yPercent: -50 });
+        draw();
+        const timeline = gsap.timeline({
+          onUpdate: draw,
+          scrollTrigger: {
+            id: "projects-orbit",
+            trigger: stage,
+            start: `top ${pinTop}px`,
+            end: () => `+=${Math.round(Math.max(840, window.innerHeight * 1.12))}`,
+            pin: true,
+            scrub: true,
+            anticipatePin: 1,
+          },
+        });
+        timeline.to(cursor, { progress: 1, duration: unfold, ease: "none" });
+        timeline.to(cursor, { progress: 1, duration: 1 - unfold });
+        triggerRef.current = timeline.scrollTrigger!;
+      }, stage);
+
+      disposeOrbit = () => {
+        scope.revert();
+        triggerRef.current = null;
+        slots.forEach((slot) => { slot.inert = false; slot.style.removeProperty("transform"); });
+        delete stage.dataset.gallery;
+        delete stage.dataset.expanded;
+        stage.style.removeProperty("--orbit-height");
+        stage.style.removeProperty("--orbit-card");
+      };
+      if (wasPinned) {
+        const trigger = triggerRef.current!;
+        trigger.refresh();
+        window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * previousProgress, behavior: "instant" });
+        ScrollTrigger.update();
+      }
+      refresh();
+    }
+
+    function schedule() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    }
+
+    measure();
+    window.addEventListener("resize", schedule);
+    motion.addEventListener("change", schedule);
+    desktop.addEventListener("change", schedule);
+    void document.fonts.ready.then(() => {
+      if (stopped) return;
+      geometry = "";
+      schedule();
+    });
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", schedule);
+      motion.removeEventListener("change", schedule);
+      desktop.removeEventListener("change", schedule);
+      disposeOrbit?.();
+    };
+  }, { scope: stageRef });
+
+  function showAll() {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    window.scrollTo({ top: Math.ceil(trigger.start + (trigger.end - trigger.start) * unfold), behavior: "instant" });
+    ScrollTrigger.update();
+    stageRef.current?.querySelector("a")?.focus({ preventScroll: true });
+  }
+
+  return (
+    <section id="projects" className={styles.section} aria-labelledby="projects-title">
+      <div className={`container ${styles.headerGrid}`}>
+        <p className="eyebrow">04 / Projects</p>
+        <h2 id="projects-title" className={styles.heading}>
+          Selected <span className={styles.headingAccent}>work.</span>
+        </h2>
+      </div>
+
+      <div ref={stageRef} className={`container ${styles.stage}`} data-stack={stack || undefined}>
+        <button ref={showAllRef} type="button" className={styles.showAll} onClick={showAll} aria-controls="project-cards">Show all five projects</button>
+        <ScrollStack enabled={stack} useWindowScroll stackPosition="18%" itemDistance={44} itemStackDistance={13} itemScale={0.015} baseScale={0.94}>
+          <ul className={styles.cards} id="project-cards" role="list">
+            {PROJECTS.map(({ slug, title, context, href, cover }) => (
+              <li key={slug} className={`scroll-stack-card ${styles.slot}`} data-project={slug}>
+                {/* Document navigation keeps static-export back/forward independent of RSC prefetch. */}
+                <a href={href} className={styles.card} aria-label={`Open ${title}`} aria-describedby={`${slug}-context`}>
+                  <div className={styles.media}>
+                    <Image
+                      src={cover.src}
+                      alt=""
+                      width={cover.width}
+                      height={cover.height}
+                      style={{ objectPosition: cover.position }}
+                      sizes="(max-width: 720px) calc(100vw - 32px), 420px"
+                      loading="eager"
+                    />
+                  </div>
+                  <div className={styles.caption}>
+                    <h3>{title}</h3>
+                    <p id={`${slug}-context`}>{context}</p>
+                    <ArrowUpRight className={styles.arrow} size={16} aria-hidden="true" />
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </ScrollStack>
+      </div>
+    </section>
+  );
+};
