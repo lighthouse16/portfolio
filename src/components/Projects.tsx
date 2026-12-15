@@ -29,11 +29,6 @@ export const Projects = () => {
     const links = slots.map((slot) => slot.querySelector<HTMLAnchorElement>("a")!);
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const desktop = window.matchMedia("(min-width: 1000px) and (pointer: fine)");
-    const setters = slots.map((slot) => ({
-      x: gsap.quickSetter(slot, "x", "px"),
-      y: gsap.quickSetter(slot, "y", "px"),
-      rotation: gsap.quickSetter(slot, "rotation", "deg"),
-    }));
     let disposeOrbit: (() => void) | undefined;
     let frame = 0;
     let stopped = false;
@@ -77,21 +72,30 @@ export const Projects = () => {
         delete stage.dataset.gallery;
         stage.style.removeProperty("--orbit-height");
         stage.style.removeProperty("--orbit-card");
+        stage.style.removeProperty("--orbit-card-height");
         if (wasPinned) document.getElementById("projects")?.scrollIntoView({ behavior: "instant" });
         refresh();
         return;
       }
       const fitted = orbit;
+      // Equal physical card sizes prevent taller captions peeking out of the deck.
+      stage.style.setProperty("--orbit-card-height", `${fitted.cardHeight}px`);
       setStack(false);
       let interactive: boolean | undefined;
+      let drawnProgress: number | undefined;
       const cursor = { progress: 0 };
 
       function draw() {
-        setters.forEach(({ x, y, rotation }, index) => {
-          const pose = orbitPose(fitted, index, cursor.progress);
-          x(pose.x);
-          y(pose.y);
-          rotation(pose.rotation);
+        if (drawnProgress === cursor.progress) return;
+        drawnProgress = cursor.progress;
+        slots.forEach((slot, index) => {
+          const { x, y, rotation } = orbitPose(fitted, index, cursor.progress);
+          slot.style.transform = `translate3d(${x.toFixed(3)}px, ${y.toFixed(3)}px, 0) rotate(${rotation.toFixed(3)}deg)`;
+          // Rear captions stay covered while the deck is compact, then emerge
+          // continuously with the same reversible scroll progress.
+          if (index > 0) {
+            slot.style.setProperty("--deck-caption-opacity", String(Math.min(1, cursor.progress / 0.18)));
+          }
         });
         const expanded = cursor.progress >= 0.999;
         if (interactive === expanded) return;
@@ -104,33 +108,38 @@ export const Projects = () => {
       }
 
       const scope = gsap.context(() => {
-        gsap.set(slots, { xPercent: -50, yPercent: -50 });
         draw();
-        const timeline = gsap.timeline({
-          onUpdate: draw,
-          scrollTrigger: {
-            id: "projects-orbit",
-            trigger: stage,
-            start: `top ${pinTop}px`,
-            end: () => `+=${Math.round(Math.max(840, window.innerHeight * 1.12))}`,
-            pin: true,
-            scrub: true,
-            anticipatePin: 1,
-          },
+        // Map the pinned scroll position directly onto the orbital pose. No
+        // independent tween clock: reversing scroll reproduces the same deck.
+        const sync = (trigger: ScrollTrigger) => {
+          cursor.progress = Math.min(1, trigger.progress / unfold);
+          draw();
+        };
+        triggerRef.current = ScrollTrigger.create({
+          id: "projects-orbit",
+          trigger: stage,
+          start: `top ${pinTop}px`,
+          end: () => `+=${Math.round(Math.max(840, window.innerHeight * 1.12))}`,
+          pin: true,
+          anticipatePin: 1,
+          onUpdate: sync,
+          onRefresh: sync,
         });
-        timeline.to(cursor, { progress: 1, duration: unfold, ease: "none" });
-        timeline.to(cursor, { progress: 1, duration: 1 - unfold });
-        triggerRef.current = timeline.scrollTrigger!;
       }, stage);
 
       disposeOrbit = () => {
         scope.revert();
         triggerRef.current = null;
-        slots.forEach((slot) => { slot.inert = false; slot.style.removeProperty("transform"); });
+        slots.forEach((slot) => {
+          slot.inert = false;
+          slot.style.removeProperty("transform");
+          slot.style.removeProperty("--deck-caption-opacity");
+        });
         delete stage.dataset.gallery;
         delete stage.dataset.expanded;
         stage.style.removeProperty("--orbit-height");
         stage.style.removeProperty("--orbit-card");
+        stage.style.removeProperty("--orbit-card-height");
       };
       if (wasPinned) {
         const trigger = triggerRef.current!;
@@ -150,11 +159,13 @@ export const Projects = () => {
     window.addEventListener("resize", schedule);
     motion.addEventListener("change", schedule);
     desktop.addEventListener("change", schedule);
-    void document.fonts.ready.then(() => {
-      if (stopped) return;
-      geometry = "";
-      schedule();
-    });
+    if (document.fonts.status === "loading") {
+      void document.fonts.ready.then(() => {
+        if (stopped) return;
+        geometry = "";
+        schedule();
+      });
+    }
     return () => {
       stopped = true;
       cancelAnimationFrame(frame);

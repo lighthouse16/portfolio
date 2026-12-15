@@ -185,13 +185,24 @@
   left: 50%;
   top: 50%;
   width: var(--orbit-card);
-  transform-origin: center;
+  height: var(--orbit-card-height, auto);
+  translate: -50% -50%;
   margin: 0 !important;
   will-change: transform;
 }
 
 .stage[data-gallery="orbit"] .slot:first-child { z-index: 5; }
+.stage[data-gallery="orbit"] .slot:nth-child(2) { z-index: 4; }
+.stage[data-gallery="orbit"] .slot:nth-child(3) { z-index: 3; }
+.stage[data-gallery="orbit"] .slot:nth-child(4) { z-index: 2; }
 .stage[data-gallery="orbit"][data-expanded="true"] .slot:is(:hover, :focus-within) { z-index: 6; }
+.stage[data-gallery="orbit"] .card { box-shadow: 0 5px 16px rgb(0 0 0 / 6%); }
+.stage[data-gallery="orbit"] .slot:not(:first-child) .caption {
+  opacity: var(--deck-caption-opacity, 1);
+}
+
+.stage[data-gallery="orbit"][data-expanded="false"] .card { translate: none; }
+.stage[data-gallery="orbit"][data-expanded="false"] .card img { scale: none; }
 .stage[data-gallery="orbit"] .media { aspect-ratio: 1.65; }
 
 @media (max-height: 820px) {

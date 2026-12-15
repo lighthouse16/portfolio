@@ -40,7 +40,8 @@ def snapshot(page):
 
 def scroll(page, y):
     page.evaluate("y => window.scrollTo({top:y, behavior:'instant'})", y)
-    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+    # Allow the browser to paint the scroll-driven pose.
+    page.wait_for_timeout(120)
 
 
 def overlap(a, b):
@@ -84,6 +85,17 @@ def verify_orbit(page, size, record=False):
         if percent < 100:
             assert [c['inert'] for c in state['cards']] == [False, True, True, True, True]
             assert not state['expanded']
+            if percent == 0:
+                assert all(overlap(state['cards'][0], card) for card in state['cards'][1:])
+                assert state['cards'][0]['hit'], 'AppLynk must stay on top of the pile'
+                front = state['cards'][0]
+                assert max(abs(c['x'] - front['x']) for c in state['cards']) < front['width'] * 0.13
+                assert max(abs(c['y'] - front['y']) for c in state['cards']) < front['height'] * 0.15
+            elif percent == 50:
+                cards = state['cards']
+                assert any(overlap(a, b) for a, b in combinations(cards, 2)), 'Cards separated too early'
+                centers = [card['x'] + card['width'] / 2 for card in cards]
+                assert max(centers) - min(centers) > cards[0]['width'] * 0.7, (size, percent, 'Cards did not fan out', state)
         else:
             assert state['expanded'] and all(not c['inert'] and c['hit'] for c in state['cards']), state
             assert all(not overlap(a, b) for a, b in combinations(state['cards'], 2)), state
@@ -93,7 +105,7 @@ def verify_orbit(page, size, record=False):
         observed[percent] = [c['style'] for c in state['cards']]
         if (record and percent <= 100) or percent == 100:
             page.screenshot(path=SHOTS / f'{width}x{height}-orbit-{percent:03}.png', animations='allow')
-    assert len({tuple(v) for p, v in observed.items() if p <= 100}) == 5
+    assert len({tuple(v) for p, v in observed.items() if p <= 100}) == 5, observed
     rotations = [float(observed[p][0].split('rotate(')[1].split('deg)')[0]) for p in (0, 25, 50, 75)]
     assert max(rotations) - min(rotations) > 10, 'Foremost card must visibly rotate'
     assert observed[100] == observed[110], 'Settled hold changed card pose'
