@@ -70,7 +70,14 @@ def setup(page, base):
     expect(page.locator('#project-cards [data-project]')).to_have_count(5)
     assert page.locator('#project-cards [data-project]').evaluate_all("els => els.map(el => el.dataset.project)") == PROJECTS
     assert page.locator('#project-cards h3').all_text_contents() == TITLES
-    assert page.locator('#project-cards img').evaluate_all("els => els.every(i => i.complete && i.naturalWidth > 0 && new URL(i.currentSrc).origin === location.origin)")
+    covers = page.locator('#project-cards img')
+    assert covers.evaluate_all("""els => els.every(i =>
+      i.complete && i.naturalWidth === 1600 && i.naturalHeight === 1000 &&
+      new URL(i.currentSrc).origin === location.origin
+    )""")
+    assert covers.evaluate_all("els => els.map(i => new URL(i.currentSrc).pathname)") == [
+        f'/projects/{slug}/covers/homepage.webp' for slug in PROJECTS
+    ]
     assert page.locator('#project-cards a').evaluate_all("els => els.map(el => el.getAttribute('href'))") == [f'/projects/{slug}/' for slug in PROJECTS]
     assert snapshot(page)['xOverflow'] == 0
 
@@ -209,10 +216,10 @@ def main():
                 page.locator('#projects').evaluate("el => el.scrollIntoView({behavior:'instant'})")
                 page.screenshot(path=SHOTS / f'{width}x{height}-stack.png')
                 if width == 390:
-                    hardware = page.get_by_role('link', name='Open Baggage Recovery Copilot')
-                    hardware.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
+                    baggage = page.get_by_role('link', name='Open Baggage Recovery Copilot')
+                    baggage.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
                     page.wait_for_timeout(150)
-                    page.screenshot(path=SHOTS / '390x844-smarttag.png')
+                    page.screenshot(path=SHOTS / '390x844-baggage-cover.png')
                     for slug, title in zip(PROJECTS, TITLES):
                         page.locator('#projects').evaluate("el => el.scrollIntoView({behavior:'instant'})")
                         link = page.get_by_role('link', name=f'Open {title}', exact=True)

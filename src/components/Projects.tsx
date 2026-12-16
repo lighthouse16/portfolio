@@ -191,17 +191,17 @@ export const Projects = () => {
         <button ref={showAllRef} type="button" className={styles.showAll} onClick={showAll} aria-controls="project-cards">Show all five projects</button>
         <ScrollStack enabled={stack} useWindowScroll stackPosition="18%" itemDistance={44} itemStackDistance={13} itemScale={0.015} baseScale={0.94}>
           <ul className={styles.cards} id="project-cards" role="list">
-            {PROJECTS.map(({ slug, title, context, href, cover }) => (
+            {PROJECTS.map(({ slug, title, context, href, galleryCover }) => (
               <li key={slug} className={`scroll-stack-card ${styles.slot}`} data-project={slug}>
                 {/* Document navigation keeps static-export back/forward independent of RSC prefetch. */}
                 <a href={href} className={styles.card} aria-label={`Open ${title}`} aria-describedby={`${slug}-context`}>
                   <div className={styles.media}>
                     <Image
-                      src={cover.src}
+                      src={galleryCover.src}
                       alt=""
-                      width={cover.width}
-                      height={cover.height}
-                      style={{ objectPosition: cover.position }}
+                      width={galleryCover.width}
+                      height={galleryCover.height}
+                      style={{ objectPosition: "center top" }}
                       sizes="(max-width: 720px) calc(100vw - 32px), 420px"
                       loading="eager"
                     />
