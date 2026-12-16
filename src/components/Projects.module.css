@@ -3,7 +3,7 @@
   --project-muted: #595365;
   padding: clamp(72px, 8vw, 112px) 0;
   scroll-margin-top: calc(-1 * clamp(48px, 5vw, 72px));
-  background: #f6f2f3;
+  background: var(--paper);
   color: var(--project-ink);
   font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif;
   letter-spacing: normal;
