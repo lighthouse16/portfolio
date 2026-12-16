@@ -121,6 +121,8 @@ def verify_orbit(page, size, record=False):
         else:
             assert state['expanded'] and all(not c['inert'] and c['hit'] for c in state['cards']), state
             assert all(not overlap(a, b) for a, b in combinations(state['cards'], 2)), state
+            min_card_width = {1920: 450, 1440: 416, 1366: 368}.get(width, 0)
+            assert all(card['width'] >= min_card_width for card in state['cards']), (size, state['cards'])
             centers = [(c['x'] + c['width']/2, c['y'] + c['height']/2) for c in state['cards']]
             assert centers[0][1] == min(y for _, y in centers) and centers[1][0] > centers[0][0] > centers[4][0]
             assert centers[2][0] > centers[3][0] and centers[2][1] > centers[1][1] and centers[3][1] > centers[4][1]
@@ -183,6 +185,15 @@ def main():
                     page.keyboard.press('Enter')
                     expect(page.locator('#projects [data-expanded=true]')).to_have_count(1)
                     expect(page.get_by_role('link', name='Open AppLynk')).to_be_focused()
+                    for viewport_width, stage_width in ((1200, 1152), (1440, 1392)):
+                        page.set_viewport_size({'width': viewport_width, 'height': 900})
+                        page.wait_for_function("""width => {
+                          const stage = document.querySelector('#projects [data-expanded=true]');
+                          return stage && Math.abs(stage.getBoundingClientRect().width - width) <= 1;
+                        }""", arg=stage_width)
+                        resized = snapshot(page)
+                        assert abs(resized['stage']['y'] - 80) <= 2
+                        assert not any(overlap(a, b) for a, b in combinations(resized['cards'], 2))
                     page.keyboard.press('Tab')
                     selected = page.get_by_role('link', name='Open AI-mmi', exact=True)
                     expect(selected).to_be_focused()

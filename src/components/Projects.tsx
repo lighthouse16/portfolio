@@ -34,22 +34,23 @@ export const Projects = () => {
     let stopped = false;
     let geometry = "";
 
-    const refresh = () => requestAnimationFrame(() => {
+    const refreshInOrder = () => {
       if (stopped) return;
       // Skills pins upstream. Measure in document order before applying its pin spacing here.
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
-    });
+    };
+    const refresh = () => requestAnimationFrame(refreshInOrder);
 
     function measure() {
-      const width = stage.clientWidth;
       const height = window.innerHeight - pinTop - 10;
-      const key = `${width}/${height}/${motion.matches}/${desktop.matches}`;
+      const key = `${document.documentElement.clientWidth}/${height}/${motion.matches}/${desktop.matches}`;
       if (key === geometry) return;
       geometry = key;
       const previous = triggerRef.current;
       const wasPinned = previous?.isActive;
       const previousProgress = previous?.progress ?? 0;
+      const focusedLink = links.find((link) => link === document.activeElement);
       disposeOrbit?.();
       disposeOrbit = undefined;
       setStack(motion.matches);
@@ -59,11 +60,14 @@ export const Projects = () => {
         return;
       }
 
+      // Read the responsive width after removing the previous pin's inline size.
+      const width = stage.clientWidth;
       stage.dataset.gallery = "orbit";
       stage.style.setProperty("--orbit-height", `${height}px`);
       let orbit: ReturnType<typeof fitOrbit> = null;
       const minWidth = 246;
-      for (let cardWidth = Math.max(minWidth, Math.min(344, Math.round(width * 0.25))); cardWidth >= minWidth; cardWidth = cardWidth === minWidth ? 0 : Math.max(minWidth, cardWidth - 8)) {
+      const preferredWidth = Math.max(minWidth, Math.min(460, Math.round(width * 0.32)));
+      for (let cardWidth = preferredWidth; cardWidth >= minWidth; cardWidth = cardWidth === minWidth ? 0 : Math.max(minWidth, cardWidth - 8)) {
         stage.style.setProperty("--orbit-card", `${cardWidth}px`);
         orbit = fitOrbit(width, height, cardWidth, Math.max(...slots.map((slot) => slot.offsetHeight)));
         if (orbit) break;
@@ -135,12 +139,16 @@ export const Projects = () => {
       };
       if (wasPinned) {
         const trigger = triggerRef.current!;
-        trigger.refresh();
+        refreshInOrder();
         window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * previousProgress, behavior: "instant" });
         ScrollTrigger.update();
         trigger.getTween()?.progress(1);
+        if (focusedLink && (focusedLink === links[0] || stage.dataset.expanded === "true")) {
+          focusedLink.focus({ preventScroll: true });
+        }
+      } else {
+        refresh();
       }
-      refresh();
     }
 
     function schedule() {
@@ -202,7 +210,7 @@ export const Projects = () => {
                       width={galleryCover.width}
                       height={galleryCover.height}
                       style={{ objectPosition: "center top" }}
-                      sizes="(max-width: 720px) calc(100vw - 32px), 420px"
+                      sizes="(max-width: 720px) calc(100vw - 32px), 560px"
                       loading="eager"
                     />
                   </div>

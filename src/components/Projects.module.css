@@ -146,6 +146,10 @@
 .stage[data-stack] :global(.scroll-stack-end) { display: block; }
 .stage[data-stack] :global(.scroll-stack-inner) { padding-bottom: clamp(90px, 14vh, 160px); }
 
+@media (min-width: 1000px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stage:global(.container) { width: min(1720px, calc(100% - 48px)); }
+}
+
 .showAll {
   display: none;
   background: var(--paper);
