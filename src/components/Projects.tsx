@@ -88,14 +88,11 @@ export const Projects = () => {
       function draw() {
         if (drawnProgress === cursor.progress) return;
         drawnProgress = cursor.progress;
+        const deck = orbitPose(fitted, 0, cursor.progress);
+        stage.style.setProperty("--deck-compact", deck.compact.toFixed(4));
         slots.forEach((slot, index) => {
-          const { x, y, rotation } = orbitPose(fitted, index, cursor.progress);
-          slot.style.transform = `translate3d(${x.toFixed(3)}px, ${y.toFixed(3)}px, 0) rotate(${rotation.toFixed(3)}deg)`;
-          // Rear captions stay covered while the deck is compact, then emerge
-          // continuously with the same reversible scroll progress.
-          if (index > 0) {
-            slot.style.setProperty("--deck-caption-opacity", String(Math.min(1, cursor.progress / 0.18)));
-          }
+          const { x, y, rotation, scale } = index === 0 ? deck : orbitPose(fitted, index, cursor.progress);
+          slot.style.transform = `translate3d(${x.toFixed(3)}px, ${y.toFixed(3)}px, 0) rotate(${rotation.toFixed(3)}deg) scale(${scale.toFixed(4)})`;
         });
         const expanded = cursor.progress >= 0.999;
         if (interactive === expanded) return;
@@ -130,16 +127,13 @@ export const Projects = () => {
       disposeOrbit = () => {
         scope.revert();
         triggerRef.current = null;
-        slots.forEach((slot) => {
-          slot.inert = false;
-          slot.style.removeProperty("transform");
-          slot.style.removeProperty("--deck-caption-opacity");
-        });
+        slots.forEach((slot) => { slot.inert = false; slot.style.removeProperty("transform"); });
         delete stage.dataset.gallery;
         delete stage.dataset.expanded;
         stage.style.removeProperty("--orbit-height");
         stage.style.removeProperty("--orbit-card");
         stage.style.removeProperty("--orbit-card-height");
+        stage.style.removeProperty("--deck-compact");
       };
       if (wasPinned) {
         const trigger = triggerRef.current!;
