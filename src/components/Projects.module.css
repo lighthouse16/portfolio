@@ -176,7 +176,7 @@
 
 .stage[data-gallery="orbit"] {
   width: min(1510px, calc(100% - 40px));
-  --card-width: min(clamp(305px, 31vw, 460px), calc((100svh - 252px) / 1.34));
+  --card-width: min(clamp(292px, 29vw, 420px), calc((100svh - 278px) / 1.34));
   --fan-tail: clamp(40px, calc(40px + (100svh - 700px) * 0.25), 90px);
   isolation: isolate;
 }
@@ -258,14 +258,25 @@
   margin-left: auto;
 }
 
-.stage[data-gallery="orbit"] .slot[data-active="false"] h3 { font-size: clamp(1.05rem, 1.65vw, 1.48rem); }
-.stage[data-gallery="orbit"] .slot[data-project="baggage-recovery-copilot"][data-active="false"] h3 { font-size: 1.2rem; }
+.stage[data-gallery="orbit"] .cardTitle h3 {
+  font-size: clamp(1.45rem, 2.45vw, 2rem);
+  line-height: 1.12;
+}
+.stage[data-gallery="orbit"] .slot[data-active="false"] h3 { font-size: clamp(0.98rem, 1.35vw, 1.14rem); }
+.stage[data-gallery="orbit"] .slot[data-project="baggage-recovery-copilot"][data-active="false"] h3 { font-size: clamp(0.98rem, 1.35vw, 1.14rem); }
 .stage[data-gallery="orbit"] .slot[data-active="false"] .cardTitle svg { width: 13px; height: 13px; }
 .stage[data-gallery="orbit"] .slot[data-active="false"] .meta { font-size: 0.73rem; }
+.stage[data-gallery="orbit"] .slot[data-active="true"] .meta { font-size: clamp(0.75rem, 0.95vw, 0.88rem); }
 .stage[data-gallery="orbit"] .slot[data-active="false"] .summary {
   margin-top: 9px;
   font-size: 0.84rem;
   font-weight: 600;
+}
+.stage[data-gallery="orbit"] .slot[data-active="true"] .summary {
+  margin-top: 10px;
+  padding-bottom: 8px;
+  font-size: clamp(0.88rem, 1.08vw, 1rem);
+  line-height: 1.35;
 }
 
 .stage[data-gallery="orbit"] .slot[data-active="false"] .proof { gap: 5px; padding-top: 8px; }
