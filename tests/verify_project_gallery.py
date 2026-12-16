@@ -1,21 +1,21 @@
-"""Verify the built portfolio with isolated Chromium. Run after `npm run build`."""
+"""Verify the built Projects gallery with Playwright. Run after npm run build."""
 from contextlib import contextmanager
 import functools
 import http.server
 import os
 from pathlib import Path
-import re
-import sys
 import threading
 from itertools import combinations
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-SIZES = [(1920, 1080), (1440, 900), (1366, 768), (1024, 768), (768, 1024), (390, 844)]
-PROJECTS = ["applynk", "ai-mmi", "candyydate", "deepflood", "baggage-recovery-copilot"]
-TITLES = ["AppLynk", "AI-mmi", "Candyydate", "DeepFlood", "Baggage Recovery Copilot"]
 SHOTS = Path(os.environ.get("ORBIT_SHOTS", ROOT / "screenshots" / "orbit"))
 CHROME = Path(os.environ.get("CHROME_PATH", r"C:\Program Files\Google\Chrome\Application\chrome.exe"))
+PROJECTS = ["AppLynk", "Candyydate", "DeepFlood", "Baggage Recovery Copilot", "AI-mmi"]
+HREFS = [
+    "/projects/applynk/", "/projects/candyydate/", "/projects/deepflood/",
+    "/projects/baggage-recovery-copilot/", "/projects/ai-mmi/",
+]
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -23,247 +23,163 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def snapshot(page):
-    return page.evaluate("""() => {
-      const stage = document.querySelector('#project-cards').closest('[data-gallery], [data-stack], .container');
-      const rect = el => { const {x,y,width,height,bottom,right} = el.getBoundingClientRect(); return {x,y,width,height,bottom,right}; };
-      const nav = document.querySelector('body > header');
-      const cards = [...stage.querySelectorAll('[data-project]')].map(el => ({
-        ...rect(el), inert: el.inert, style: el.style.transform,
-        hit: document.elementFromPoint(el.getBoundingClientRect().x + el.offsetWidth/2, el.getBoundingClientRect().y + el.offsetHeight/2)?.closest('[data-project]') === el,
-      }));
-      return { cards, stage: rect(stage), title: rect(document.querySelector('#projects-title')), experience: rect(document.querySelector('#experience')),
-        header: nav.getBoundingClientRect().bottom, viewport: [innerWidth, innerHeight], xOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        orbit: stage.dataset.gallery === 'orbit', stack: 'stack' in stage.dataset, expanded: stage.dataset.expanded === 'true',
-        spacer: stage.parentElement.classList.contains('pin-spacer'), scroll: scrollY };
-    }""")
-
-
-def scroll(page, y):
-    page.evaluate("y => window.scrollTo({top:y, behavior:'instant'})", y)
-    # Allow the scroll scrub to settle before comparing exact poses.
-    page.wait_for_function("y => Math.abs(window.scrollY - y) <= 1", arg=y)
-    page.evaluate("""() => new Promise(resolve => {
-      const card = document.querySelector('[data-project="applynk"]');
-      let previous = card.style.transform;
-      let changedAt = performance.now();
-      function settle(now) {
-        if (card.style.transform !== previous) {
-          previous = card.style.transform;
-          changedAt = now;
-        }
-        if (now - changedAt >= 200) resolve();
-        else requestAnimationFrame(settle);
-      }
-      requestAnimationFrame(settle);
-    })""")
-
-
-def overlap(a, b):
-    return a['x'] < b['right'] - 1 and b['x'] < a['right'] - 1 and a['y'] < b['bottom'] - 1 and b['y'] < a['bottom'] - 1
-
-
-def setup(page, base):
-    response = page.goto(base, wait_until="load")
-    assert response and response.status == 200
-    page.evaluate("() => document.fonts.ready.then(() => true)")
-    expect(page.locator('#project-cards [data-project]')).to_have_count(5)
-    assert page.locator('#project-cards [data-project]').evaluate_all("els => els.map(el => el.dataset.project)") == PROJECTS
-    assert page.locator('#project-cards h3').all_text_contents() == TITLES
-    covers = page.locator('#project-cards img')
-    assert covers.evaluate_all("""els => els.every(i =>
-      i.complete && i.naturalWidth === 1280 && i.naturalHeight === 768 &&
-      new URL(i.currentSrc).origin === location.origin
-    )""")
-    assert covers.evaluate_all("els => els.map(i => new URL(i.currentSrc).pathname)") == [
-        f'/projects/{slug}/covers/homepage-detail.webp' for slug in PROJECTS
-    ]
-    assert page.locator('#project-cards a').evaluate_all("els => els.map(el => el.getAttribute('href'))") == [f'/projects/{slug}/' for slug in PROJECTS]
-    assert snapshot(page)['xOverflow'] == 0
-
-
-def browser_error_handler(page, errors):
-    page.on('pageerror', lambda error: errors.append(str(error)))
-    page.on('console', lambda msg: errors.append(f"{msg.text} [{msg.location.get('url', '')}]") if msg.type == 'error' else None)
-
-
-def verify_orbit(page, size, record=False):
-    frame = snapshot(page)
-    assert frame['orbit'] and frame['spacer'] and not frame['stack'], frame
-    width, height = size
-    start = frame['stage']['y'] + frame['scroll'] - 80
-    length = round(max(840, height * 1.12))
-    travel = length * 0.9
-    observed = {}
-    for percent in (0, 25, 50, 75, 100, 110):
-        scroll(page, start + travel * percent / 100 + 2)
-        state = snapshot(page)
-        assert abs(state['stage']['y'] - 80) <= 2, (size, percent, state)
-        assert state['experience']['bottom'] < state['stage']['y'], (size, percent, state)
-        assert state['title']['bottom'] < state['stage']['y'], (size, percent, state)
-        assert state['xOverflow'] == 0
-        for card in state['cards']:
-            assert card['x'] >= 0 and card['right'] <= width and card['y'] >= state['header'] and card['bottom'] <= height, (size, percent, card)
-        if percent < 100:
-            assert [c['inert'] for c in state['cards']] == [False, True, True, True, True]
-            assert not state['expanded']
-            if percent == 0:
-                assert all(overlap(state['cards'][0], card) for card in state['cards'][1:])
-                assert state['cards'][0]['hit'], 'AppLynk must stay on top of the pile'
-                front = state['cards'][0]
-                assert max(abs(c['x'] - front['x']) for c in state['cards']) < front['width'] * 0.13
-                assert max(abs(c['y'] - front['y']) for c in state['cards']) < front['height'] * 0.15
-            elif percent == 50:
-                cards = state['cards']
-                assert any(overlap(a, b) for a, b in combinations(cards, 2)), 'Cards separated too early'
-                centers = [card['x'] + card['width'] / 2 for card in cards]
-                assert max(centers) - min(centers) > cards[0]['width'] * 0.7, (size, percent, 'Cards did not fan out', state)
-        else:
-            assert state['expanded'] and all(not c['inert'] and c['hit'] for c in state['cards']), state
-            assert all(not overlap(a, b) for a, b in combinations(state['cards'], 2)), state
-            min_card_width = {1920: 450, 1440: 416, 1366: 368}.get(width, 0)
-            assert all(card['width'] >= min_card_width for card in state['cards']), (size, state['cards'])
-            centers = [(c['x'] + c['width']/2, c['y'] + c['height']/2) for c in state['cards']]
-            assert centers[0][1] == min(y for _, y in centers) and centers[1][0] > centers[0][0] > centers[4][0]
-            assert centers[2][0] > centers[3][0] and centers[2][1] > centers[1][1] and centers[3][1] > centers[4][1]
-        observed[percent] = [c['style'] for c in state['cards']]
-        if (record and percent <= 100) or percent == 100:
-            page.screenshot(path=SHOTS / f'{width}x{height}-orbit-{percent:03}.png', animations='allow')
-    assert len({tuple(v) for p, v in observed.items() if p <= 100}) == 5, observed
-    rotations = [float(observed[p][0].split('rotate(')[1].split('deg)')[0]) for p in (0, 25, 50, 75)]
-    assert max(rotations) - min(rotations) > 10, 'Foremost card must visibly rotate'
-    assert observed[100] == observed[110], 'Settled hold changed card pose'
-    scroll(page, start + length - 8)
-    before = snapshot(page)
-    scroll(page, start + length + 12)
-    after = snapshot(page)
-    assert 9 <= before['stage']['y'] - after['stage']['y'] <= 16, (before['stage'], after['stage'])
-    assert all(abs(a['y'] - b['y']) <= 31 for a,b in zip(before['cards'], after['cards']))
-    transform_values = re.compile(r'(?<![a-z])-?\d+(?:\.\d+)?')
-    for percent in (100, 75, 50, 25, 0):
-        scroll(page, start + travel * percent / 100 + 2)
-        for card, forward in zip(snapshot(page)['cards'], observed[percent]):
-            current = map(float, transform_values.findall(card['style']))
-            expected = map(float, transform_values.findall(forward))
-            assert all(abs(a - b) <= 0.01 for a, b in zip(current, expected, strict=True)), (
-                size, percent, 'Reverse drift', card['style'], forward)
-    return start, length
-
-
 @contextmanager
 def static_server():
-    handler = functools.partial(QuietHandler, directory=ROOT / 'out')
-    with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+    handler = functools.partial(QuietHandler, directory=ROOT / "out")
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         thread = threading.Thread(target=server.serve_forever)
         thread.start()
         try:
-            yield f'http://127.0.0.1:{server.server_port}'
+            yield f"http://127.0.0.1:{server.server_port}"
         finally:
             server.shutdown()
             thread.join()
 
 
+def open_home(page, base):
+    assert page.goto(base, wait_until="load").ok
+    page.evaluate("() => document.fonts.ready")
+    cards = page.locator("#project-cards > li")
+    expect(cards).to_have_count(5)
+    assert cards.locator("h3").all_text_contents() == PROJECTS
+    assert cards.locator("a").evaluate_all("els => els.map(el => el.getAttribute('href'))") == HREFS
+    assert cards.locator("img").evaluate_all("""els => els.every(img =>
+        img.complete && img.naturalWidth >= 1200 && new URL(img.currentSrc).origin === location.origin)""")
+    assert page.evaluate("() => document.documentElement.scrollWidth === document.documentElement.clientWidth")
+    return cards
+
+
+def active_card(page, name):
+    cards = page.locator("#project-cards > li")
+    active = page.locator("#project-cards > li[data-active='true']")
+    expect(active).to_have_count(1)
+    expect(active.locator("h3")).to_have_text(name)
+    expect(active.get_by_role("list", name="Project evidence").locator("li")).to_have_count(2)
+    expect(page.get_by_role("button", name=f"Show {name}")).to_have_attribute("aria-current", "true")
+    assert cards.evaluate_all("els => els.filter(el => el.getAttribute('aria-hidden') === 'true').length") == 4
+    return active
+
+
+def verify_orbit(page, base, size):
+    cards = open_home(page, base)
+    stage = page.locator('#projects [data-gallery="orbit"]')
+    expect(stage).to_have_count(1)
+    controls = page.get_by_role("navigation", name="Project gallery")
+    expect(controls).to_be_visible()
+    expect(controls.get_by_text("Scroll to explore projects")).to_be_visible()
+    assert controls.get_by_role("button").evaluate_all("els => els.map(el => el.getAttribute('aria-label'))") == [
+        "Show Baggage Recovery Copilot", "Show AI-mmi", "Show AppLynk", "Show Candyydate", "Show DeepFlood"
+    ]
+    active_card(page, "AppLynk")
+    start = stage.evaluate("el => el.getBoundingClientRect().top + scrollY - 84")
+    page.evaluate("top => window.scrollTo({top, behavior:'instant'})", start + 5)
+    page.wait_for_function("() => Math.abs(document.querySelector('[data-gallery=orbit]').getBoundingClientRect().top - 84) < 2")
+    settled_center = active_card(page, "AppLynk").bounding_box()
+    assert abs(settled_center["x"] + settled_center["width"] / 2 - size[0] / 2) <= 8
+    assert cards.evaluate_all("""els => els
+        .sort((a, b) => a.getBoundingClientRect().x - b.getBoundingClientRect().x)
+        .map(el => el.querySelector('h3').textContent)""") == [
+        "Baggage Recovery Copilot", "AI-mmi", "AppLynk", "Candyydate", "DeepFlood"
+    ]
+
+    page.mouse.move(size[0] / 2, size[1] / 2)
+    page.mouse.wheel(0, 260)
+    active_card(page, "Candyydate")
+    expect(cards.nth(1).get_by_text("Member + guest registration")).to_be_visible()
+    page.mouse.wheel(0, -260)
+    active_card(page, "AppLynk")
+
+    controls.get_by_role("button", name="Show Candyydate").click()
+    active_card(page, "Candyydate")
+    controls.get_by_role("button", name="Show AppLynk").click()
+    active_card(page, "AppLynk")
+    controls.get_by_role("button", name="Show DeepFlood").click()
+    active_card(page, "DeepFlood")
+    expect(cards.nth(2).get_by_text("52.6% lower RMSE vs. persistence")).to_be_visible()
+    controls.get_by_role("button", name="Show AI-mmi").click()
+    active_card(page, "AI-mmi")
+
+    if size[0] == 1440:
+        link = page.get_by_role("link", name="Open AI-mmi")
+        link.focus()
+        page.keyboard.press("Home")
+        active_card(page, "AppLynk")
+        expect(page.get_by_role("link", name="Open AppLynk")).to_be_focused()
+        page.keyboard.press("ArrowRight")
+        active_card(page, "Candyydate")
+        expect(page.get_by_role("link", name="Open Candyydate")).to_be_focused()
+        page.set_viewport_size({"width": 1200, "height": size[1]})
+        page.wait_for_function("() => document.querySelector('[data-gallery=orbit]')?.clientWidth === 1160")
+        active_card(page, "Candyydate")
+        page.get_by_role("link", name="Open Candyydate").click()
+        page.wait_for_url("**/projects/candyydate/")
+        expect(page.locator("h1")).to_be_visible()
+        response = page.go_back(wait_until="load")
+        assert response is None or response.ok
+        expect(page.locator("#project-cards")).to_have_count(1)
+        page.emulate_media(reduced_motion="reduce")
+        expect(page.locator('[data-gallery="orbit"]')).to_have_count(0)
+        expect(page.get_by_role("link", name="Open Baggage Recovery Copilot")).to_be_visible()
+        page.emulate_media(reduced_motion="no-preference")
+        expect(stage).to_have_count(1)
+        page.set_viewport_size({"width": 1440, "height": size[1]})
+
+    page.get_by_role("button", name="Show AppLynk").click()
+    active_card(page, "AppLynk")
+    page.wait_for_timeout(225)
+    bounds = page.get_by_role("link", name="Open AppLynk").bounding_box()
+    assert 1.32 <= bounds["height"] / bounds["width"] <= 1.36
+    active_image = active_card(page, "AppLynk").locator("img")
+    media_ratio = active_image.evaluate("img => img.parentElement.offsetHeight / img.closest('a').offsetHeight")
+    assert 0.49 <= media_ratio <= 0.53
+    header = page.locator("body > header").bounding_box()
+    assert bounds["y"] > header["y"] + header["height"]
+    assert bounds["y"] + bounds["height"] < size[1]
+    assert controls.bounding_box()["y"] + controls.bounding_box()["height"] <= size[1]
+    page.screenshot(path=SHOTS / f"{size[0]}x{size[1]}-orbital-gallery.png")
+    print(f"{size[0]}x{size[1]}: orbit, scroll, controls and in-viewport details passed", flush=True)
+
+
+def verify_static(page, base, label):
+    cards = open_home(page, base)
+    expect(page.locator('[data-gallery="orbit"]')).to_have_count(0)
+    expect(page.get_by_role("navigation", name="Project gallery")).to_have_count(0)
+    assert cards.evaluate_all("els => els.every(el => el.dataset.active === 'true' && !el.hasAttribute('aria-hidden'))")
+    for title, card in zip(PROJECTS, cards.all(), strict=True):
+        expect(card.get_by_role("link", name=f"Open {title}")).to_be_visible()
+        expect(card.get_by_role("list", name="Project evidence").locator("li")).to_have_count(2)
+        expect(card.get_by_role("list", name="Skills").locator("li").first).to_be_visible()
+    boxes = [card.bounding_box() for card in cards.all()]
+    for a, b in combinations(boxes, 2):
+        assert (a["x"] + a["width"] <= b["x"] + 1 or b["x"] + b["width"] <= a["x"] + 1 or
+                a["y"] + a["height"] <= b["y"] + 1 or b["y"] + b["height"] <= a["y"] + 1)
+    page.locator("#projects").evaluate("el => el.scrollIntoView({behavior:'instant'})")
+    page.screenshot(path=SHOTS / f"{label}.png")
+    print(f"{label}: all five previews and links available without pinning", flush=True)
+
+
 def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
     with static_server() as base, sync_playwright() as p:
-        options = {'executable_path': str(CHROME)} if CHROME.is_file() else {}
-        browser = p.chromium.launch(**options)
-        for width, height in SIZES:
+        browser = p.chromium.launch(**({"executable_path": str(CHROME)} if CHROME.is_file() else {}))
+        for width, height in ((1440, 900), (1366, 768), (1920, 1080)):
+            page = browser.new_page(viewport={"width": width, "height": height})
             errors = []
-            touch = width <= 1024
-            context = browser.new_context(viewport={'width':width, 'height':height}, has_touch=touch)
-            page = context.new_page()
-            browser_error_handler(page, errors)
-            setup(page, base)
-            page.wait_for_function("() => !!document.querySelector('#projects [data-gallery], #projects [data-stack]')")
-            current = snapshot(page)
-            if width >= 1366:
-                start, length = verify_orbit(page, (width, height), width == 1440)
-                if width == 1440:
-                    show = page.get_by_role('button', name='Show all five projects')
-                    show.focus()
-                    page.keyboard.press('Enter')
-                    expect(page.locator('#projects [data-expanded=true]')).to_have_count(1)
-                    expect(page.get_by_role('link', name='Open AppLynk')).to_be_focused()
-                    for viewport_width, stage_width in ((1200, 1152), (1440, 1392)):
-                        page.set_viewport_size({'width': viewport_width, 'height': 900})
-                        page.wait_for_function("""width => {
-                          const stage = document.querySelector('#projects [data-expanded=true]');
-                          return stage && Math.abs(stage.getBoundingClientRect().width - width) <= 1;
-                        }""", arg=stage_width)
-                        resized = snapshot(page)
-                        assert abs(resized['stage']['y'] - 80) <= 2
-                        assert not any(overlap(a, b) for a, b in combinations(resized['cards'], 2))
-                    page.keyboard.press('Tab')
-                    selected = page.get_by_role('link', name='Open AI-mmi', exact=True)
-                    expect(selected).to_be_focused()
-                    scroll(page, start + 8)
-                    expect(show).to_be_focused()
-                    page.set_viewport_size({'width': 980, 'height':768})
-                    page.wait_for_function("() => document.querySelector('#projects [data-stack]') && !document.querySelector('.pin-spacer-projects-orbit')")
-                    assert not snapshot(page)['spacer'] and not any(c['inert'] for c in snapshot(page)['cards'])
-                    page.set_viewport_size({'width': 1440, 'height':900})
-                    page.wait_for_function("() => !!document.querySelector('#projects [data-gallery=orbit]')")
-                    expect(page.locator('.pin-spacer-projects-orbit')).to_have_count(1)
-                    assert all(c['style'] for c in snapshot(page)['cards']), snapshot(page)
-                    show.focus()
-                    page.keyboard.press('Enter')
-                    selected.click()
-                    page.wait_for_url('**/projects/ai-mmi/')
-                    expect(page.locator('.pin-spacer-projects-orbit')).to_have_count(0)
-                    response = page.go_back(wait_until='load')
-                    assert response is None or response.status == 200
-                    expect(page.locator('#project-cards')).to_have_count(1)
-                    expect(page.locator('.pin-spacer-projects-orbit')).to_have_count(1)
-                    page.emulate_media(reduced_motion='reduce')
-                    expect(page.locator('#projects [data-gallery], #projects [data-stack]')).to_have_count(0)
-                    assert not snapshot(page)['spacer'] and not any(c['inert'] or c['style'] for c in snapshot(page)['cards'])
-                    page.emulate_media(reduced_motion='no-preference')
-                    expect(page.locator('.pin-spacer-projects-orbit')).to_have_count(1)
-            elif current['orbit']:
-                verify_orbit(page, (width, height))
-            else:
-                assert current['stack'] and not current['spacer']
-                page.locator('#projects').evaluate("el => el.scrollIntoView({behavior:'instant'})")
-                page.screenshot(path=SHOTS / f'{width}x{height}-stack.png')
-                if width == 390:
-                    baggage = page.get_by_role('link', name='Open Baggage Recovery Copilot')
-                    baggage.evaluate("el => el.scrollIntoView({block:'center',behavior:'instant'})")
-                    page.wait_for_timeout(150)
-                    page.screenshot(path=SHOTS / '390x844-baggage-cover.png')
-                    for slug, title in zip(PROJECTS, TITLES):
-                        page.locator('#projects').evaluate("el => el.scrollIntoView({behavior:'instant'})")
-                        link = page.get_by_role('link', name=f'Open {title}', exact=True)
-                        link.evaluate("el => window.scrollTo({top:el.closest('[data-project]').getBoundingClientRect().top + scrollY - 310,behavior:'instant'})")
-                        page.wait_for_timeout(100)
-                        with page.expect_navigation() as nav:
-                            link.click()
-                        assert nav.value and nav.value.status == 200 and page.url == f'{base}/projects/{slug}/'
-                        assert page.locator('h1').is_visible()
-                        assert page.locator('link[rel=canonical]').get_attribute('href') == f'https://haidangtrih.me/projects/{slug}/'
-                        page.go_back(wait_until='load')
-                        expect(page.locator('#project-cards')).to_have_count(1)
-            assert not errors, (width, height, errors)
-            print(f'{width}x{height}: {"orbit" if current["orbit"] else "stack"} passed', flush=True)
-            context.close()
-
-        for options in ({'reduced_motion': 'reduce'}, {'java_script_enabled': False}):
-            context = browser.new_context(viewport={'width':1440,'height':900}, **options)
-            page = context.new_page()
-            setup(page, base)
-            state = snapshot(page)
-            assert not state['orbit'] and not state['stack'] and not state['spacer']
-            assert not any(c['inert'] or c['style'] for c in state['cards'])
-            assert all(not overlap(a,b) for a,b in combinations(state['cards'],2))
-            if 'reduced_motion' in options:
-                page.locator('#projects').evaluate("el => el.scrollIntoView({behavior:'instant'})")
-                page.screenshot(path=SHOTS / '1440x900-reduced-motion.png')
-            context.close()
-        print('Reduced motion and no-JavaScript fallback passed.', flush=True)
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            verify_orbit(page, base, (width, height))
+            assert not errors, errors
+            page.close()
+        for label, options in (
+            ("mobile", {"viewport": {"width": 390, "height": 844}, "has_touch": True}),
+            ("tablet", {"viewport": {"width": 820, "height": 1024}, "has_touch": True}),
+            ("reduced-motion", {"viewport": {"width": 1440, "height": 900}, "reduced_motion": "reduce"}),
+            ("no-javascript", {"viewport": {"width": 1440, "height": 900}, "java_script_enabled": False}),
+        ):
+            page = browser.new_page(**options)
+            verify_static(page, base, label)
+            page.close()
         browser.close()
 
 
-if __name__ == '__main__':
-    if sys.stdout.encoding != 'utf-8':
-        sys.stdout.reconfigure(encoding='utf-8')
+if __name__ == "__main__":
     main()

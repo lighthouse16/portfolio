@@ -124,11 +124,79 @@ const BAGGAGE_PROJECT: ProjectData = {
 };
 
 export const PROJECT_REFERENCES = [AI_MMI_PROJECT, CANDYYDATE_PROJECT, BAGGAGE_PROJECT];
-export const PROJECTS = [APPLYNK_PROJECT, AI_MMI_PROJECT, CANDYYDATE_PROJECT, DEEPFLOOD_PROJECT, BAGGAGE_PROJECT].map((project) => ({
-  ...project,
-  galleryCover: {
-    src: `/projects/${project.slug}/covers/homepage-detail.webp`,
-    width: 1280,
-    height: 768,
+
+type ProjectPreview = {
+  slug: string;
+  title: string;
+  href: string;
+  year: string;
+  credit: string;
+  category: string;
+  summary: string;
+  technical: string;
+  evidence: [string, string];
+  tags: string[];
+  image: { src: string; width: number; height: number; alt: string };
+};
+
+function homepagePreview(slug: string, alt: string): ProjectPreview["image"] {
+  return { src: `/projects/${slug}/covers/homepage-detail.webp`, width: 1280, height: 768, alt };
+}
+
+export const PROJECTS: ProjectPreview[] = [
+  {
+    slug: APPLYNK_PROJECT.slug, title: APPLYNK_PROJECT.title, href: APPLYNK_PROJECT.href,
+    year: "2026",
+    credit: "Independent product",
+    category: "Applied AI / Full-stack Engineering",
+    summary: "Discover academic and career opportunities in Vietnamese and English.",
+    technical: "PostgreSQL-backed workers handle asynchronous processing, schema-guided LLM extraction, and semantic retrieval with human review.",
+    evidence: ["7 worker roles", "768-d semantic retrieval"],
+    tags: ["Applied AI", "Backend", "Data Engineering", "Full-stack"],
+    image: homepagePreview(APPLYNK_PROJECT.slug, "AppLynk landing page and opportunity discovery entry point"),
   },
-}));
+  {
+    slug: CANDYYDATE_PROJECT.slug, title: CANDYYDATE_PROJECT.title, href: CANDYYDATE_PROJECT.href,
+    year: "2026",
+    credit: "Wealthskey project",
+    category: "Full-stack Engineering / Events",
+    summary: "Find and book in-person events as a member or guest.",
+    technical: "Contributed React and TypeScript registration flows, Stripe payments, and PostgreSQL booking locks for the Events workstream.",
+    evidence: ["Member + guest registration", "Stripe event payments"],
+    tags: ["React", "TypeScript", "PostgreSQL", "Payments"],
+    image: homepagePreview(CANDYYDATE_PROJECT.slug, "Candyydate public homepage and join options"),
+  },
+  {
+    slug: DEEPFLOOD_PROJECT.slug, title: DEEPFLOOD_PROJECT.title, href: DEEPFLOOD_PROJECT.href,
+    year: "2025–2026",
+    credit: "Research project",
+    category: "Time-series ML / Research Engineering",
+    summary: "Same-day streamflow estimates for Vietnam’s Long Dai basin.",
+    technical: "Independently extended a SEAS team prototype with hydrological features, Conv1D, BiLSTM, and temporal attention. Results use chronological validation.",
+    evidence: ["52.6% lower RMSE vs. persistence", "NSE 0.726"],
+    tags: ["Machine Learning", "Time Series", "Research", "Evaluation"],
+    image: homepagePreview(DEEPFLOOD_PROJECT.slug, "DeepFlood observed and predicted streamflow chart for the validation period"),
+  },
+  {
+    slug: BAGGAGE_PROJECT.slug, title: BAGGAGE_PROJECT.title, href: BAGGAGE_PROJECT.href,
+    year: "2026",
+    credit: "Hackathon team project",
+    category: "Enterprise Systems / Operational Analytics",
+    summary: "Helps ground staff investigate at-risk baggage transfers.",
+    technical: "Contributed staff flight investigation, recovery analytics, Copilot integration, and Android NFC pairing. The public demo uses synthetic data.",
+    evidence: ["Enterprise workflows", "Operational analytics"],
+    tags: ["Enterprise Systems", "IoT", "Analytics"],
+    image: homepagePreview(BAGGAGE_PROJECT.slug, "Cathay hackathon demo showing a flight risk queue populated with synthetic data"),
+  },
+  {
+    slug: AI_MMI_PROJECT.slug, title: AI_MMI_PROJECT.title, href: AI_MMI_PROJECT.href,
+    year: "2026",
+    credit: "Wealthskey project",
+    category: "Applied AI / Commercial Engineering",
+    summary: "Helps users explore study, work, and migration options overseas.",
+    technical: "Contributed Laravel and MySQL engineering for commercial workflows, including visa-assistance checkout and server-side pricing.",
+    evidence: ["Visa-assistance checkout", "Server-side pricing"],
+    tags: ["Laravel", "MySQL", "Applied AI", "Payments"],
+    image: homepagePreview(AI_MMI_PROJECT.slug, "AI-mmi public landing page for overseas study, work, and migration"),
+  },
+];

@@ -91,7 +91,7 @@ def run_verification():
         projects_section = page.locator("#projects")
         assert projects_section.count() == 1, "Projects section not found"
         assert projects_section.locator("h3").all_text_contents() == [
-            "AppLynk", "AI-mmi", "Candyydate", "DeepFlood", "Baggage Recovery Copilot",
+            "AppLynk", "Candyydate", "DeepFlood", "Baggage Recovery Copilot", "AI-mmi",
         ], "Project cards missing or out of order"
         # Historical metrics now live in the AppLynk case study only (verified below).
 
