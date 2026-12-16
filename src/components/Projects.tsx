@@ -200,10 +200,12 @@ export const Projects = () => {
 
   return (
     <section id="projects" className={styles.section} aria-labelledby="projects-title">
-      <header className={`container ${styles.header}`}>
+      <div className={`container ${styles.headerGrid}`}>
         <p className="eyebrow">04 / Projects</p>
-        <h2 id="projects-title" className={styles.heading}>Selected <span>work.</span></h2>
-      </header>
+        <h2 id="projects-title" className={styles.heading}>
+          Selected <span className={styles.headingAccent}>work.</span>
+        </h2>
+      </div>
 
       <div ref={stageRef} className={`container ${styles.stage}`} onKeyDown={handleKeys}>
         <ul className={styles.cards} id="project-cards" role="list">

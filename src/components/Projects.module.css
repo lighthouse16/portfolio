@@ -9,31 +9,25 @@
   letter-spacing: normal;
 }
 
-.header {
+.headerGrid {
   display: grid;
-  justify-items: center;
-  gap: 12px;
-  margin-bottom: clamp(28px, 5vw, 58px);
-  text-align: center;
+  grid-template-columns: minmax(140px, 0.35fr) minmax(0, 1.65fr);
+  align-items: start;
+  gap: 48px;
+  margin-bottom: clamp(40px, 6vw, 80px);
 }
 
 .heading {
-  color: var(--project-ink);
-  font-size: clamp(2.8rem, 6vw, 5.6rem);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 1;
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  font-weight: 550;
+  line-height: 0.9;
+  color: var(--ink);
 }
 
-.heading span { color: var(--link-blue); }
-
-.header::after {
-  width: 58px;
-  height: 3px;
-  margin-top: 6px;
-  border-radius: 3px;
-  background: var(--blue);
-  content: "";
+.headingAccent {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+  background-clip: text;
+  color: transparent;
 }
 
 .cards {
@@ -362,6 +356,7 @@
 }
 
 @media (max-width: 720px) {
+  .headerGrid { grid-template-columns: 1fr; gap: 16px; }
   .cards { grid-template-columns: 1fr; }
   .stage { max-width: 560px; }
 }
