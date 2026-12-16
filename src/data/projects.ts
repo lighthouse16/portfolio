@@ -127,8 +127,8 @@ export const PROJECT_REFERENCES = [AI_MMI_PROJECT, CANDYYDATE_PROJECT, BAGGAGE_P
 export const PROJECTS = [APPLYNK_PROJECT, AI_MMI_PROJECT, CANDYYDATE_PROJECT, DEEPFLOOD_PROJECT, BAGGAGE_PROJECT].map((project) => ({
   ...project,
   galleryCover: {
-    src: `/projects/${project.slug}/covers/homepage.webp`,
-    width: 1600,
-    height: 1000,
+    src: `/projects/${project.slug}/covers/homepage-detail.webp`,
+    width: 1280,
+    height: 768,
   },
 }));

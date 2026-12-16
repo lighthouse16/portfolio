@@ -72,11 +72,11 @@ def setup(page, base):
     assert page.locator('#project-cards h3').all_text_contents() == TITLES
     covers = page.locator('#project-cards img')
     assert covers.evaluate_all("""els => els.every(i =>
-      i.complete && i.naturalWidth === 1600 && i.naturalHeight === 1000 &&
+      i.complete && i.naturalWidth === 1280 && i.naturalHeight === 768 &&
       new URL(i.currentSrc).origin === location.origin
     )""")
     assert covers.evaluate_all("els => els.map(i => new URL(i.currentSrc).pathname)") == [
-        f'/projects/{slug}/covers/homepage.webp' for slug in PROJECTS
+        f'/projects/{slug}/covers/homepage-detail.webp' for slug in PROJECTS
     ]
     assert page.locator('#project-cards a').evaluate_all("els => els.map(el => el.getAttribute('href'))") == [f'/projects/{slug}/' for slug in PROJECTS]
     assert snapshot(page)['xOverflow'] == 0
