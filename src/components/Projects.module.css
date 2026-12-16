@@ -1,12 +1,7 @@
 .section {
-  --project-ink: #202033;
-  --project-muted: #595365;
   padding: clamp(72px, 8vw, 112px) 0;
   scroll-margin-top: calc(-1 * clamp(48px, 5vw, 72px));
   background: var(--paper);
-  color: var(--project-ink);
-  font-family: "Google Sans Flex", "Segoe UI", system-ui, sans-serif;
-  letter-spacing: normal;
 }
 
 .headerGrid {
@@ -86,15 +81,14 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  color: var(--project-ink);
+  color: var(--ink);
 }
 
 .cardTitle h3 {
-  font-size: clamp(1.7rem, 2.4vw, 2.35rem);
-  font-weight: 700;
-  font-stretch: 104%;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .cardTitle svg {
@@ -108,8 +102,8 @@
 
 .meta {
   margin-top: 6px;
-  color: var(--project-muted);
-  font-size: 0.81rem;
+  color: var(--muted);
+  font-size: 0.8rem;
   font-weight: 400;
   line-height: 1.35;
 }
@@ -121,9 +115,9 @@
 }
 
 .summary {
-  margin-top: 14px;
-  font-size: 1rem;
-  font-weight: 600;
+  margin-top: 10px;
+  font-size: 0.92rem;
+  font-weight: 450;
   line-height: 1.4;
 }
 
@@ -148,13 +142,13 @@
   margin-top: 15px;
   padding-top: 13px;
   border-top: 1px solid var(--line);
-  color: var(--project-muted);
+  color: var(--muted);
 }
 
 .proof svg { flex: none; margin-top: 2px; }
 
 .evidence li {
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   font-weight: 400;
   line-height: 1.4;
 }
@@ -175,9 +169,8 @@
 .controls, .sideSelect { display: none; }
 
 .stage[data-gallery="orbit"] {
-  width: min(1510px, calc(100% - 40px));
-  --card-width: min(clamp(292px, 29vw, 420px), calc((100svh - 278px) / 1.34));
-  --fan-tail: clamp(40px, calc(40px + (100svh - 700px) * 0.25), 90px);
+  --card-width: min(clamp(308px, 28vw, 388px), calc((100svh - 278px) / 1.34));
+  --fan-tail: clamp(36px, calc(36px + (100svh - 700px) * 0.18), 68px);
   isolation: isolate;
 }
 
@@ -202,8 +195,8 @@
   display: flex;
   flex-direction: column;
   border: 2px solid rgb(255 255 255 / 90%);
-  border-radius: clamp(20px, 2.5vw, 36px);
-  background: #fffdfd;
+  border-radius: 24px;
+  background: var(--white);
   box-shadow: 0 17px 38px rgb(52 34 44 / 13%);
 }
 
@@ -214,10 +207,10 @@
 .stage[data-gallery="orbit"] .media {
   position: relative;
   flex: none;
-  height: 51%;
+  height: 50%;
   padding: 0;
   overflow: hidden;
-  border-radius: clamp(18px, 2.4vw, 34px) clamp(18px, 2.4vw, 34px) 20px 20px;
+  border-radius: 22px 22px 18px 18px;
 }
 
 .stage[data-gallery="orbit"] .media img {
@@ -238,15 +231,17 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
-  padding: clamp(15px, 2vw, 34px);
+  padding: clamp(12px, calc(var(--card-width) * 0.045), 18px)
+    clamp(14px, calc(var(--card-width) * 0.055), 22px);
 }
 
-.stage[data-gallery="orbit"] .meta { font-size: clamp(0.75rem, 1.05vw, 0.97rem); }
-.stage[data-gallery="orbit"] .summary {
-  padding-bottom: 12px;
-  font-size: clamp(0.92rem, 1.27vw, 1.16rem);
+.stage[data-gallery="orbit"] .cardTitle h3 {
+  font-size: clamp(1.3rem, calc(var(--card-width) * 0.066), 1.65rem);
 }
-.stage[data-gallery="orbit"] .proof { margin-top: auto; padding-top: 15px; }
+
+.stage[data-gallery="orbit"] .summary { padding-bottom: 8px; }
+.stage[data-gallery="orbit"] .proof { margin-top: auto; padding-top: 8px; }
+.stage[data-gallery="orbit"] .evidence { row-gap: 2px; }
 
 .stage[data-gallery="orbit"] .slot[data-active="false"] .caption {
   width: var(--side-caption);
@@ -258,28 +253,15 @@
   margin-left: auto;
 }
 
-.stage[data-gallery="orbit"] .cardTitle h3 {
-  font-size: clamp(1.45rem, 2.45vw, 2rem);
-  line-height: 1.12;
-}
-.stage[data-gallery="orbit"] .slot[data-active="false"] h3 { font-size: clamp(0.98rem, 1.35vw, 1.14rem); }
-.stage[data-gallery="orbit"] .slot[data-project="baggage-recovery-copilot"][data-active="false"] h3 { font-size: clamp(0.98rem, 1.35vw, 1.14rem); }
+.stage[data-gallery="orbit"] .slot[data-active="false"] h3 { font-size: 1.05rem; }
 .stage[data-gallery="orbit"] .slot[data-active="false"] .cardTitle svg { width: 13px; height: 13px; }
 .stage[data-gallery="orbit"] .slot[data-active="false"] .meta { font-size: 0.73rem; }
-.stage[data-gallery="orbit"] .slot[data-active="true"] .meta { font-size: clamp(0.75rem, 0.95vw, 0.88rem); }
 .stage[data-gallery="orbit"] .slot[data-active="false"] .summary {
-  margin-top: 9px;
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-.stage[data-gallery="orbit"] .slot[data-active="true"] .summary {
-  margin-top: 10px;
-  padding-bottom: 8px;
-  font-size: clamp(0.88rem, 1.08vw, 1rem);
-  line-height: 1.35;
+  margin-top: 8px;
+  font-size: 0.8rem;
 }
 
-.stage[data-gallery="orbit"] .slot[data-active="false"] .proof { gap: 5px; padding-top: 8px; }
+.stage[data-gallery="orbit"] .slot[data-active="false"] .proof { gap: 5px; }
 .stage[data-gallery="orbit"] .slot[data-active="false"] .proof svg { width: 12px; height: 12px; }
 .stage[data-gallery="orbit"] .slot[data-active="false"] .evidence li { font-size: 0.68rem; }
 .stage[data-gallery="orbit"] .slot[data-active="false"] .evidence li + li { display: none; }
@@ -352,7 +334,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  color: var(--project-muted);
+  color: var(--muted);
   font-size: 0.87rem;
   font-weight: 400;
 }

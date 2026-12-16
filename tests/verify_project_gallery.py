@@ -64,6 +64,10 @@ def verify_orbit(page, base, size):
     cards = open_home(page, base)
     stage = page.locator('#projects [data-gallery="orbit"]')
     expect(stage).to_have_count(1)
+    assert stage.evaluate("""el => el.clientWidth === document.querySelector('#projects-title').parentElement.clientWidth""")
+    assert cards.first.locator("h3").evaluate("""el =>
+        getComputedStyle(el).fontFamily === getComputedStyle(document.body).fontFamily
+        && getComputedStyle(el).fontStretch === getComputedStyle(document.body).fontStretch""")
     controls = page.get_by_role("navigation", name="Project gallery")
     expect(controls).to_be_visible()
     expect(controls.get_by_text("Scroll to explore projects")).to_be_visible()
@@ -89,15 +93,14 @@ def verify_orbit(page, base, size):
     page.mouse.wheel(0, -260)
     active_card(page, "AppLynk")
 
-    controls.get_by_role("button", name="Show Candyydate").click()
-    active_card(page, "Candyydate")
-    controls.get_by_role("button", name="Show AppLynk").click()
-    active_card(page, "AppLynk")
-    controls.get_by_role("button", name="Show DeepFlood").click()
-    active_card(page, "DeepFlood")
+    for name in PROJECTS:
+        controls.get_by_role("button", name=f"Show {name}").click()
+        active = active_card(page, name)
+        assert active.get_by_role("list", name="Project evidence").evaluate("""el => {
+            const card = el.closest('a').getBoundingClientRect();
+            return card.bottom - el.getBoundingClientRect().bottom >= 8;
+        }"""), f"Evidence reaches the bottom of {name} at {size}"
     expect(cards.nth(2).get_by_text("52.6% lower RMSE vs. persistence")).to_be_visible()
-    controls.get_by_role("button", name="Show AI-mmi").click()
-    active_card(page, "AI-mmi")
 
     if size[0] == 1440:
         link = page.get_by_role("link", name="Open AI-mmi")
@@ -109,7 +112,10 @@ def verify_orbit(page, base, size):
         active_card(page, "Candyydate")
         expect(page.get_by_role("link", name="Open Candyydate")).to_be_focused()
         page.set_viewport_size({"width": 1200, "height": size[1]})
-        page.wait_for_function("() => document.querySelector('[data-gallery=orbit]')?.clientWidth === 1160")
+        page.wait_for_function("""() => {
+            const stage = document.querySelector('[data-gallery=orbit]');
+            return stage?.clientWidth === document.querySelector('#projects-title').parentElement.clientWidth;
+        }""")
         active_card(page, "Candyydate")
         page.get_by_role("link", name="Open Candyydate").click()
         page.wait_for_url("**/projects/candyydate/")
@@ -162,7 +168,7 @@ def main():
     SHOTS.mkdir(parents=True, exist_ok=True)
     with static_server() as base, sync_playwright() as p:
         browser = p.chromium.launch(**({"executable_path": str(CHROME)} if CHROME.is_file() else {}))
-        for width, height in ((1440, 900), (1366, 768), (1920, 1080)):
+        for width, height in ((1000, 700), (1366, 768), (1440, 900), (1920, 1080)):
             page = browser.new_page(viewport={"width": width, "height": height})
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
