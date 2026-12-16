@@ -153,7 +153,12 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "PostgreSQL-backed workers handle asynchronous processing, schema-guided LLM extraction, and semantic retrieval with human review.",
     evidence: ["7 worker roles", "768-d semantic retrieval"],
     tags: ["Applied AI", "Backend", "Data Engineering", "Full-stack"],
-    image: homepagePreview(APPLYNK_PROJECT.slug, "AppLynk landing page and opportunity discovery entry point"),
+    image: {
+      src: "/projects/applynk/covers/homepage-hero.png",
+      width: 1052,
+      height: 780,
+      alt: "AppLynk homepage hero with the Explore opportunities button",
+    },
   },
   {
     slug: CANDYYDATE_PROJECT.slug, title: CANDYYDATE_PROJECT.title, href: CANDYYDATE_PROJECT.href,
@@ -186,7 +191,12 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "Contributed staff flight investigation, recovery analytics, Copilot integration, and Android NFC pairing. The public demo uses synthetic data.",
     evidence: ["Enterprise workflows", "Operational analytics"],
     tags: ["Enterprise Systems", "IoT", "Analytics"],
-    image: homepagePreview(BAGGAGE_PROJECT.slug, "Cathay hackathon demo showing a flight risk queue populated with synthetic data"),
+    image: {
+      src: "/projects/baggage-recovery-copilot/covers/operations-performance.png",
+      width: 1905,
+      height: 963,
+      alt: "Cathay hackathon demo showing the baggage recovery funnel, performance chart, and risk breakdown with synthetic data",
+    },
   },
   {
     slug: AI_MMI_PROJECT.slug, title: AI_MMI_PROJECT.title, href: AI_MMI_PROJECT.href,

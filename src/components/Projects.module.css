@@ -69,7 +69,7 @@
   border-radius: 9px;
 }
 
-.slot[data-project="deepflood"] .media img {
+.slot:is([data-project="applynk"], [data-project="deepflood"]) .media img {
   object-fit: contain;
   background: var(--white);
 }
@@ -223,6 +223,8 @@
   box-shadow: 0 9px 24px rgb(23 39 76 / 14%);
   transform: rotate(var(--preview-tilt));
 }
+
+.stage[data-gallery="orbit"] .slot[data-project="applynk"] .media img { top: 20%; }
 
 .stage[data-gallery="orbit"] .details { display: none; }
 

@@ -44,7 +44,8 @@ def open_home(page, base):
     assert cards.locator("h3").all_text_contents() == PROJECTS
     assert cards.locator("a").evaluate_all("els => els.map(el => el.getAttribute('href'))") == HREFS
     assert cards.locator("img").evaluate_all("""els => els.every(img =>
-        img.complete && img.naturalWidth >= 1200 && new URL(img.currentSrc).origin === location.origin)""")
+        img.complete && img.naturalWidth === Number(img.getAttribute('width'))
+        && new URL(img.currentSrc).origin === location.origin)""")
     assert page.evaluate("() => document.documentElement.scrollWidth === document.documentElement.clientWidth")
     return cards
 
@@ -72,7 +73,7 @@ def verify_orbit(page, base, size):
     expect(controls).to_be_visible()
     expect(controls.get_by_text("Scroll to explore projects")).to_be_visible()
     assert controls.get_by_role("button").evaluate_all("els => els.map(el => el.getAttribute('aria-label'))") == [
-        "Show Baggage Recovery Copilot", "Show AI-mmi", "Show AppLynk", "Show Candyydate", "Show DeepFlood"
+        f"Show {name}" for name in PROJECTS
     ]
     active_card(page, "AppLynk")
     start = stage.evaluate("el => el.getBoundingClientRect().top + scrollY - 84")
@@ -87,11 +88,27 @@ def verify_orbit(page, base, size):
     ]
 
     page.mouse.move(size[0] / 2, size[1] / 2)
-    page.mouse.wheel(0, 260)
-    active_card(page, "Candyydate")
-    expect(cards.nth(1).get_by_text("Member + guest registration")).to_be_visible()
-    page.mouse.wheel(0, -260)
-    active_card(page, "AppLynk")
+    scroll_step = round(max(220, min(300, size[1] / 3)))
+    for name in PROJECTS[1:]:
+        page.mouse.wheel(0, scroll_step)
+        active_card(page, name)
+
+    page.mouse.wheel(0, scroll_step)
+    page.wait_for_function("""() =>
+        document.querySelector('[data-gallery=orbit]').getBoundingClientRect().top < 70""")
+    active_card(page, PROJECTS[-1])
+    page.mouse.wheel(0, -(scroll_step + 10))
+    page.wait_for_function("""() =>
+        Math.abs(document.querySelector('[data-gallery=orbit]').getBoundingClientRect().top - 84) < 2""")
+    active_card(page, PROJECTS[-1])
+    for name in reversed(PROJECTS[:-1]):
+        page.mouse.wheel(0, -scroll_step)
+        active_card(page, name)
+
+    page.mouse.wheel(0, -scroll_step)
+    page.wait_for_function("""() =>
+        document.querySelector('[data-gallery=orbit]').getBoundingClientRect().top > 100""")
+    active_card(page, PROJECTS[0])
 
     for name in PROJECTS:
         controls.get_by_role("button", name=f"Show {name}").click()

@@ -15,7 +15,6 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const pinTop = 84;
 const travel = 0.93;
 const last = PROJECTS.length - 1;
-const dotOrder = [3, 4, 0, 1, 2];
 
 export const Projects = () => {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -249,14 +248,11 @@ export const Projects = () => {
         </ul>
         <nav ref={controlsRef} className={styles.controls} aria-label="Project gallery">
           <div className={styles.pagination}>
-            {dotOrder.map((index) => {
-              const { slug, title } = PROJECTS[index];
-              return (
-                <button key={slug} type="button" className={styles.dot}
-                  aria-label={`Show ${title}`} aria-current={index === active ? "true" : undefined}
-                  aria-controls="project-cards" onClick={() => select(index)} />
-              );
-            })}
+            {PROJECTS.map(({ slug, title }, index) => (
+              <button key={slug} type="button" className={styles.dot}
+                aria-label={`Show ${title}`} aria-current={index === active ? "true" : undefined}
+                aria-controls="project-cards" onClick={() => select(index)} />
+            ))}
           </div>
           <p className={styles.scrollCue}><Mouse size={23} strokeWidth={1.4} aria-hidden="true" /> Scroll to explore projects</p>
           <span className={styles.status} aria-live="polite">{PROJECTS[active].title}, {active + 1} of {PROJECTS.length}</span>
