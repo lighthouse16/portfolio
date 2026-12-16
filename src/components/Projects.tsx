@@ -15,7 +15,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 // Clear the compact fixed header, with room for the card focus outline.
 const pinTop = 80;
-const unfold = 0.78;
+const unfold = 0.9;
 
 export const Projects = () => {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -106,22 +106,20 @@ export const Projects = () => {
 
       const scope = gsap.context(() => {
         draw();
-        // Map the pinned scroll position directly onto the orbital pose. No
-        // independent tween clock: reversing scroll reproduces the same deck.
-        const sync = (trigger: ScrollTrigger) => {
-          cursor.progress = Math.min(1, trigger.progress / unfold);
-          draw();
-        };
-        triggerRef.current = ScrollTrigger.create({
-          id: "projects-orbit",
-          trigger: stage,
-          start: `top ${pinTop}px`,
-          end: () => `+=${Math.round(Math.max(840, window.innerHeight * 1.12))}`,
-          pin: true,
-          anticipatePin: 1,
-          onUpdate: sync,
-          onRefresh: sync,
+        const timeline = gsap.timeline({
+          onUpdate: draw,
+          scrollTrigger: {
+            id: "projects-orbit",
+            trigger: stage,
+            start: `top ${pinTop}px`,
+            end: () => `+=${Math.round(Math.max(840, window.innerHeight * 1.12))}`,
+            pin: true,
+            scrub: 0.16,
+          },
         });
+        timeline.to(cursor, { progress: 1, duration: unfold, ease: "none" });
+        timeline.to(cursor, { progress: 1, duration: 1 - unfold });
+        triggerRef.current = timeline.scrollTrigger!;
       }, stage);
 
       disposeOrbit = () => {
@@ -140,6 +138,7 @@ export const Projects = () => {
         trigger.refresh();
         window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * previousProgress, behavior: "instant" });
         ScrollTrigger.update();
+        trigger.getTween()?.progress(1);
       }
       refresh();
     }
@@ -175,6 +174,7 @@ export const Projects = () => {
     if (!trigger) return;
     window.scrollTo({ top: Math.ceil(trigger.start + (trigger.end - trigger.start) * unfold), behavior: "instant" });
     ScrollTrigger.update();
+    trigger.getTween()?.progress(1);
     stageRef.current?.querySelector("a")?.focus({ preventScroll: true });
   }
 

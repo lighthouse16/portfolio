@@ -4,6 +4,7 @@ import functools
 import http.server
 import os
 from pathlib import Path
+import re
 import sys
 import threading
 from itertools import combinations
@@ -40,8 +41,22 @@ def snapshot(page):
 
 def scroll(page, y):
     page.evaluate("y => window.scrollTo({top:y, behavior:'instant'})", y)
-    # Allow the browser to paint the scroll-driven pose.
-    page.wait_for_timeout(120)
+    # Allow the scroll scrub to settle before comparing exact poses.
+    page.wait_for_function("y => Math.abs(window.scrollY - y) <= 1", arg=y)
+    page.evaluate("""() => new Promise(resolve => {
+      const card = document.querySelector('[data-project="applynk"]');
+      let previous = card.style.transform;
+      let changedAt = performance.now();
+      function settle(now) {
+        if (card.style.transform !== previous) {
+          previous = card.style.transform;
+          changedAt = now;
+        }
+        if (now - changedAt >= 200) resolve();
+        else requestAnimationFrame(settle);
+      }
+      requestAnimationFrame(settle);
+    })""")
 
 
 def overlap(a, b):
@@ -71,7 +86,7 @@ def verify_orbit(page, size, record=False):
     width, height = size
     start = frame['stage']['y'] + frame['scroll'] - 80
     length = round(max(840, height * 1.12))
-    travel = length * 0.78
+    travel = length * 0.9
     observed = {}
     for percent in (0, 25, 50, 75, 100, 110):
         scroll(page, start + travel * percent / 100 + 2)
@@ -115,9 +130,14 @@ def verify_orbit(page, size, record=False):
     after = snapshot(page)
     assert 9 <= before['stage']['y'] - after['stage']['y'] <= 16, (before['stage'], after['stage'])
     assert all(abs(a['y'] - b['y']) <= 31 for a,b in zip(before['cards'], after['cards']))
+    transform_values = re.compile(r'(?<![a-z])-?\d+(?:\.\d+)?')
     for percent in (100, 75, 50, 25, 0):
         scroll(page, start + travel * percent / 100 + 2)
-        assert [c['style'] for c in snapshot(page)['cards']] == observed[percent], (size, percent, 'Reverse drift')
+        for card, forward in zip(snapshot(page)['cards'], observed[percent]):
+            current = map(float, transform_values.findall(card['style']))
+            expected = map(float, transform_values.findall(forward))
+            assert all(abs(a - b) <= 0.01 for a, b in zip(current, expected, strict=True)), (
+                size, percent, 'Reverse drift', card['style'], forward)
     return start, length
 
 

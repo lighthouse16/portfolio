@@ -197,6 +197,7 @@
 .stage[data-gallery="orbit"] .slot:nth-child(4) { z-index: 2; }
 .stage[data-gallery="orbit"][data-expanded="true"] .slot:is(:hover, :focus-within) { z-index: 6; }
 .stage[data-gallery="orbit"] .card {
+  translate: none;
   border-radius: calc(14px + var(--deck-compact, 0) * 13px);
   overflow: hidden;
   box-shadow: 0 5px 16px rgb(0 0 0 / 6%);
@@ -216,8 +217,6 @@
   font-size: calc(0.8rem * (1 + var(--deck-compact, 0) * 0.18));
 }
 
-.stage[data-gallery="orbit"][data-expanded="false"] .card { translate: none; }
-.stage[data-gallery="orbit"][data-expanded="false"] .card img { scale: none; }
 .stage[data-gallery="orbit"] .media {
   --open-media-ratio: 1.65;
   position: relative;
@@ -225,10 +224,11 @@
   border-radius: 0;
   background: color-mix(in srgb, var(--deck-tint) calc(var(--deck-compact, 0) * 100%), var(--paper));
 }
-.stage[data-gallery="orbit"] .media img {
+.stage[data-gallery="orbit"] .card .media img {
   --frame-side: calc(var(--deck-compact, 0) * 9%);
   --frame-top: calc(var(--deck-compact, 0) * 12%);
   position: absolute;
+  scale: none;
   top: var(--frame-top);
   left: var(--frame-side);
   width: calc(100% - 2 * var(--frame-side));

@@ -3,7 +3,6 @@ const sideInset = 32;
 const verticalInset = 11;
 const gap = 12;
 const deckWidth = 250;
-const deckHold = 0.08;
 // Match the reference fan: successive edges step down/right and turn clockwise.
 const stack = [
   { rotation: -8, tilt: 21 },
@@ -34,8 +33,8 @@ type Orbit = NonNullable<ReturnType<typeof fitOrbit>>;
 
 export function orbitPose(orbit: Orbit, index: number, progress: number) {
   const start = stack[index];
-  const opening = Math.max(0, (progress - deckHold) / (1 - deckHold));
-  const eased = opening * opening * (3 - 2 * opening);
+  // Begin opening as soon as the gallery pins, then ease to rest.
+  const eased = progress * (0.5 + progress * (2 - 1.5 * progress));
   const u = eased * (1 - index * 0.055 * (1 - eased));
   const compact = 1 - eased;
   const scale = 1 - (1 - Math.min(1, deckWidth / orbit.cardWidth)) * compact;

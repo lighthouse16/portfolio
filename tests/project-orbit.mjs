@@ -6,7 +6,7 @@ for (const [width, height, cardWidth, cardHeight] of [[1380, 990, 344, 272], [13
   assert.ok(orbit, `Orbit must fit ${width} × ${height}`);
   const frame = (progress) => Array.from({ length: 5 }, (_, i) => orbitPose(orbit, i, progress));
   const stacked = frame(0);
-  assert.deepEqual(frame(0.08), stacked, "The compact deck holds briefly at the start");
+  assert.notDeepEqual(frame(0.01), stacked, "The deck responds at the start of the scroll");
   assert.ok(stacked.every(({ scale }) => cardWidth * scale <= 250), "Stacked cards are compact");
   assert.ok(stacked[0].rotation <= -6 && stacked[4].rotation >= 6, "Deck fans from left tilt to right tilt");
   for (let i = 1; i < stacked.length; i++) {
