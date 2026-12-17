@@ -22,10 +22,12 @@
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 500;
+  transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 .primary { background: #1f2937; color: var(--white); border-color: #1f2937; }
 .secondary { background: var(--white); }
-.actions a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.actions .primary:hover { background: #374151; border-color: #374151; box-shadow: 0 4px 12px rgb(17 24 39 / 12%); }
+.actions .secondary:hover { background: var(--paper); border-color: var(--muted); box-shadow: 0 4px 12px rgb(17 24 39 / 6%); }
 
 .results { padding-block: 16px; border-block: 1px solid var(--line); }
 .metricsGrid, .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -36,7 +38,7 @@
 .metric strong { font: 600 clamp(1.35rem, 3vw, 1.85rem) / 1.1 var(--font-mono); }
 .metric span, .flow span { color: var(--muted); font-size: 0.8rem; }
 
-.gallery, .galleryControls { max-width: 36rem; }
+.gallery, .galleryControls { max-width: 36rem; margin-inline: auto; }
 .gallery { padding: 8px; margin-top: 8px; background: var(--white); border-radius: 16px; }
 .gallery a { display: block; border-radius: 10px; }
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: inherit; background: var(--paper); }
@@ -70,7 +72,8 @@
 .panel p, .panel ul { margin-top: 6px; font-size: 0.92rem; color: var(--muted); }
 .panel ul { padding-left: 1.15rem; }
 .stack, .flow { list-style: none; }
-.stack li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font-size: 0.82rem; }
+.stack li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font-size: 0.82rem; }
+.stack li img { flex: none; }
 .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; }
 .flow li { position: relative; font-size: 0.9rem; }
 .flowArrow { position: absolute; right: -21px; }

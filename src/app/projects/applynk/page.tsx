@@ -27,7 +27,16 @@ const screenshots = [
   { src: "/projects/applynk/covers/search-results.webp", width: 1023, height: 682, label: "Filtered search" },
 ];
 
-const stack = ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "pgvector", "Docker", "GitHub Actions"];
+const stack = [
+  { name: "Next.js", icon: "nextdotjs" },
+  { name: "TypeScript", icon: "typescript" },
+  { name: "Python", icon: "python" },
+  { name: "FastAPI", icon: "fastapi" },
+  { name: "PostgreSQL", icon: "postgresql" },
+  { name: "pgvector", icon: null },
+  { name: "Docker", icon: "docker" },
+  { name: "GitHub Actions", icon: "githubactions" },
+];
 const architecture = [
   { title: "Sources", detail: "Websites, posts and PDFs", Icon: Layers },
   { title: "Ingestion", detail: "Raw records and provenance", Icon: Database },
@@ -62,7 +71,7 @@ export default function AppLynkCaseStudy() {
             <p className={styles.meta}>Full-stack · Data Engineering · LLM Integration</p>
             <div className={styles.actions}>
               <a href={APPLYNK_PROJECT.liveUrl} target="_blank" rel="noreferrer" className={styles.primary}>
-                <ArrowUpRight size={14} aria-hidden="true" /> Live Demo
+                <ArrowUpRight size={14} aria-hidden="true" /> Live Website
               </a>
               <a href="#system" className={styles.secondary}><ArrowDown size={16} aria-hidden="true" /> View architecture</a>
             </div>
@@ -126,7 +135,12 @@ export default function AppLynkCaseStudy() {
           <section aria-labelledby="tech-stack">
             <h2 id="tech-stack">Tech stack</h2>
             <ul className={styles.stack} role="list">
-              {stack.map((item) => <li key={item}>{item}</li>)}
+              {stack.map(({ name, icon }) => (
+                <li key={name}>
+                  {icon && <Image src={`/icons/tech/${icon}.svg`} alt="" width={16} height={16} />}
+                  {name}
+                </li>
+              ))}
             </ul>
           </section>
 
