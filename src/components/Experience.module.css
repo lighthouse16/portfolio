@@ -116,6 +116,7 @@
 }
 
 .card {
+  position: relative;
   width: 100%;
   min-height: 214px;
   display: flex;
@@ -136,6 +137,32 @@
 
 .cardOpen {
   background: #f2f4f6;
+}
+
+.wealthskeyCard.cardOpen {
+  padding-bottom: calc(clamp(26px, 3vw, 36px) + 34px + 16px);
+}
+
+.wealthskeyCard.cardOpen .cardFooter {
+  margin-top: 0;
+}
+
+.wealthskeyCard .expanded {
+  margin-top: 28px;
+}
+
+.wealthskeyCard .detailsBody {
+  padding-top: 28px;
+}
+
+.wealthskeyCard .metrics {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.wealthskeyCard .metrics > div + div {
+  border: 0;
+  padding: 0;
 }
 
 .cardTop {
@@ -246,6 +273,7 @@
 .toggleCircle {
   width: 34px;
   height: 34px;
+  margin-left: auto;
   flex-shrink: 0;
   border-radius: 50%;
   background: rgba(17, 17, 17, 0.06);
@@ -263,6 +291,12 @@
 
 .cardOpen .toggleCircle {
   background: rgba(17, 17, 17, 0.12);
+}
+
+.wealthskeyCard.cardOpen .toggleCircle {
+  position: absolute;
+  right: clamp(26px, 3vw, 36px);
+  bottom: clamp(26px, 3vw, 36px);
 }
 
 /* ── More experience control ── */
@@ -531,6 +565,15 @@
     border-radius: 22px;
   }
 
+  .wealthskeyCard.cardOpen {
+    padding-bottom: calc(24px + 36px + 16px);
+  }
+
+  .wealthskeyCard.cardOpen .toggleCircle {
+    right: 24px;
+    bottom: 24px;
+  }
+
   .cardTop {
     gap: 14px;
     justify-content: flex-start;
@@ -625,15 +668,14 @@
 }
 
 .metricHeading {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+  margin-top: 4px;
   font-size: 0.92rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.35;
 }
 
 .metricValue {
+  margin: 0;
   font: 500 1.5rem / 1.1 var(--font-mono);
 }
 
@@ -645,6 +687,14 @@
 }
 .projects { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 .projects span { color: var(--muted); }
+.projectLinks { display: contents; }
+.wealthskeyProjects { justify-content: flex-start; }
+.wealthskeyProjects .projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px 24px;
+}
 .projects a {
   display: inline-flex;
   align-items: center;

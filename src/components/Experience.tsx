@@ -52,7 +52,7 @@ const primaryEntries: PrimaryExperience[] = [
     ],
   },
   {
-    summary: "Contributed to payment workflows, applied AI integration and release reliability.",
+    summary: "Developed commercial software across customer-facing products, supporting product expansion, monetization, and operational efficiency.",
     projects: [{ name: "AI-mmi", href: "/projects/ai-mmi/" }, { name: "Candyydate", href: "/projects/candyydate/" }],
     id: "wealthskey",
     period: "May – Aug 2026",
@@ -60,12 +60,9 @@ const primaryEntries: PrimaryExperience[] = [
     color: "blue",
     org: "Wealthskey Limited",
     role: "Software Engineering Intern",
-    supportingText: "Full-stack development & applied AI",
+    supportingText: "",
     details: [
-      "Contributed full-stack engineering across commercial web platforms, including AI-mmi (PHP/Laravel, MySQL) and Candyydate (React, TypeScript, PostgreSQL), spanning internship work and follow-on releases into late 2026.",
-      "Built Stripe checkout, webhook verification, server-side pricing and GST workflows, atomic PostgreSQL booking locks, and durable callback notification delivery.",
-      "Prototyped multilingual voice recognition and reply-language routing (Cantonese and Mandarin disambiguation), streaming/TTS integration, and spend-guarded provider fallbacks in staging.",
-      "Supported hosting migration database checks, immutable release packaging, rollback safeguards, and isolated regression suites.",
+      "Advanced customer onboarding, payment infrastructure, and multilingual AI capabilities across AI-mmi and Candyydate, while supporting mobile product expansion and infrastructure modernization.",
     ],
   },
   {
@@ -282,7 +279,7 @@ export const Experience = () => {
 
                   <div className={styles.cardSlot}>
                     <div
-                      className={`${styles.card} ${isOpen ? styles.cardOpen : ""}`}
+                      className={`${styles.card} ${entry.id === "wealthskey" ? styles.wealthskeyCard : ""} ${isOpen ? styles.cardOpen : ""}`}
                       onClick={(event) => {
                         if (event.target instanceof Element && event.target.closest("a, button")) return;
                         if (window.getSelection()?.type === "Range") return;
@@ -327,12 +324,14 @@ export const Experience = () => {
                       <p className={styles.summary}>{entry.summary}</p>
 
                       <div className={styles.cardFooter}>
-                        <p className={styles.supporting}>
-                          {entry.supportingStrong && (
-                            <><strong>{entry.supportingStrong}</strong>{" "}</>
-                          )}
-                          {entry.supportingText}
-                        </p>
+                        {(entry.supportingStrong || entry.supportingText) && (
+                          <p className={styles.supporting}>
+                            {entry.supportingStrong && (
+                              <><strong>{entry.supportingStrong}</strong>{" "}</>
+                            )}
+                            {entry.supportingText}
+                          </p>
+                        )}
                         <button
                           type="button"
                           className={styles.toggleCircle}
@@ -354,38 +353,36 @@ export const Experience = () => {
                         onTransitionEnd={handleTransitionEnd}
                       >
                         <div className={styles.expandableInner}>
-                          {entry.id === "wealthskey" && (
-                            <div className={styles.metrics}>
-                              <div>
-                                <p className={styles.metricHeading}>
-                                  <span className={styles.metricValue}>2</span>
-                                  <span>Payment journeys</span>
-                                </p>
-                                <p className={styles.metricDetail}>Visa assistance · Event booking</p>
-                              </div>
-                              <div>
-                                <p className={styles.metricHeading}>
-                                  <span className={styles.metricValue}>4</span>
-                                  <span>Release-critical workflows validated</span>
-                                </p>
-                                <p className={styles.metricDetail}>Payment · Profile · Voice chat · Rollback</p>
-                              </div>
-                            </div>
-                          )}
                           <div className={styles.detailsBody}>
                             {entry.details.map((text) => (
                               <p key={text}>{text}</p>
                             ))}
                           </div>
+                          {entry.id === "wealthskey" && (
+                            <div className={styles.metrics}>
+                              <div>
+                                <p className={styles.metricValue}>+14.3 pp</p>
+                                <p className={styles.metricHeading}>Language identification accuracy</p>
+                                <p className={styles.metricDetail}>42-sample multilingual model benchmark</p>
+                              </div>
+                              <div>
+                                <p className={styles.metricValue}>2 → 1</p>
+                                <p className={styles.metricHeading}>Post-payment activation steps</p>
+                                <p className={styles.metricDetail}>Simplified customer onboarding</p>
+                              </div>
+                            </div>
+                          )}
                           {entry.projects && (
-                            <div className={styles.projects}>
+                            <div className={`${styles.projects} ${entry.id === "wealthskey" ? styles.wealthskeyProjects : ""}`}>
                               <span>Associated projects</span>
-                              {entry.projects.map((project) => (
-                                <Link key={project.href} href={project.href}>
-                                  {project.name}
-                                  <ArrowUpRight size={16} aria-hidden="true" />
-                                </Link>
-                              ))}
+                              <div className={styles.projectLinks}>
+                                {entry.projects.map((project) => (
+                                  <Link key={project.href} href={project.href}>
+                                    {project.name}
+                                    <ArrowUpRight size={16} aria-hidden="true" />
+                                  </Link>
+                                ))}
+                              </div>
                             </div>
                           )}
                         </div>
