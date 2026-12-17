@@ -1,339 +1,197 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-
+import { ArrowDown, ArrowRight, ArrowUpRight, ChartNoAxesColumnIncreasing, Database, Layers, Lightbulb, Monitor, Search, Target, Users } from "lucide-react";
+import LineSidebar from "@/components/LineSidebar";
+import { APPLYNK_METRICS, APPLYNK_PROJECT } from "@/data/projects";
+import shared from "../deepflood/DeepFlood.module.css";
 import styles from "./AppLynk.module.css";
 
 const sections = [
   { label: "Context", id: "context" },
   { label: "Results", id: "results" },
-  { label: "Tech stack", id: "tech-stack" },
-  { label: "Architecture", id: "architecture" },
-  { label: "My contribution", id: "my-contribution" },
-  { label: "Lessons & next steps", id: "lessons" },
+  { label: "System", id: "system" },
+  { label: "Pipeline", id: "pipeline" },
+  { label: "Product", id: "product" },
+  { label: "Reliability", id: "reliability" },
+  { label: "Decisions", id: "decisions" },
+  { label: "Ownership", id: "ownership" },
 ];
 
-const techBadges = [
-  { icon: "N", label: "Next.js", subtitle: "(Frontend)" },
-  { icon: "P", label: "Python", subtitle: "(Backend)" },
-  { icon: "TS", label: "TypeScript", subtitle: "" },
-  { icon: "S", label: "Supabase", subtitle: "" },
-  { icon: "PG", label: "PostgreSQL", subtitle: "" },
-  { icon: "D", label: "Docker", subtitle: "" },
-  { icon: "V", label: "Vercel", subtitle: "" },
+const screenshots = [
+  { src: "/projects/applynk/covers/homepage-hero.png", width: 1052, height: 780, label: "Discovery homepage" },
+  { src: "/projects/applynk/covers/discovery-desktop.webp", width: 1023, height: 682, label: "Opportunity listings" },
+  { src: "/projects/applynk/covers/opportunity-detail.webp", width: 1023, height: 682, label: "Opportunity detail" },
+  { src: "/projects/applynk/covers/search-results.webp", width: 1023, height: 682, label: "Filtered search" },
 ];
 
-const archItems = [
-  {
-    number: "1",
-    title: "System design",
-    subtitle: "Defined product scope, features and overall architecture.",
-  },
-  {
-    number: "2",
-    title: "Full-stack development",
-    subtitle: "Built the web app with Next.js and TypeScript.",
-  },
-  {
-    number: "3",
-    title: "Data pipeline",
-    subtitle: "Automated opportunity collection, cleaning and dedup.",
-  },
-  {
-    number: "4",
-    title: "AI integration",
-    subtitle: "Added LLM-based summarisation and personalised recommendation.",
-  },
-  {
-    number: "5",
-    title: "Deployment",
-    subtitle: "Containerised with Docker and deployed on Vercel.",
-  },
+const stack = ["Next.js", "TypeScript", "Python", "FastAPI", "PostgreSQL", "pgvector", "Docker", "GitHub Actions"];
+const architecture = [
+  { title: "Sources", detail: "Websites, posts and PDFs", Icon: Layers },
+  { title: "Ingestion", detail: "Raw records and provenance", Icon: Database },
+  { title: "Processing", detail: "Filter, extract and validate", Icon: Search },
+  { title: "AppLynk", detail: "Search and discover", Icon: Monitor },
+];
+const contributions = [
+  ["System design", "Separated raw source evidence from validated, published opportunities."],
+  ["Full-stack development", "Built the bilingual application, discovery interface and structured filters."],
+  ["Data pipeline", "Automated ingestion, relevance filtering, duplicate control and normalization."],
+  ["AI integration", "Built schema-constrained extraction and combined semantic retrieval with SQL filters."],
+  ["Delivery", "Built deployment automation and PostgreSQL-backed worker coordination."],
 ];
 
-const contributionRows = [
-  ["System design", "Defined product scope, features and overall architecture."],
-  ["Full-stack development", "Built the web app with Next.js and TypeScript."],
-  ["Data pipeline", "Automated opportunity collection, cleaning and dedup."],
-  ["AI integration", "Added LLM-based summarisation and personalised recommendation."],
-  ["Deployment", "Containerised with Docker and deployed on Vercel."],
-];
-
-const lessons = [
-  "End-to-end product development and system design.",
-  "Practical use of LLMs for real-world information tasks.",
-  "Balancing product usability with technical complexity.",
-];
-
-const nextSteps = [
-  "Expand data sources and improve coverage.",
-  "Add user profiles (preferences, saved searches, alerts).",
-  "Explore a mobile app (React Native) for broader access.",
-];
-
-const productCards = [
-  {
-    label: "Discover opportunities for your next step.",
-    alt: "AppLynk product screenshot showing the discovery interface",
-    src: "/projects/applynk/covers/applynk-cover.png",
-    width: 627,
-    height: 418,
-  },
-  {
-    label: "Structured opportunity records.",
-    alt: "AppLynk product screenshot showing opportunity detail",
-    src: "/projects/applynk/covers/applynk-cover.png",
-    width: 627,
-    height: 418,
-  },
-  {
-    label: "AI-assisted summarisation and recommendation.",
-    alt: "AppLynk product screenshot showing AI features",
-    src: "/projects/applynk/covers/applynk-cover.png",
-    width: 627,
-    height: 418,
-  },
-];
-
+/** Renders the AppLynk case study with the original portfolio sidebar. */
 export default function AppLynkCaseStudy() {
+  const metrics = APPLYNK_METRICS;
+  const [activeScreenshot, setActiveScreenshot] = useState(0);
+  const { label, ...image } = screenshots[activeScreenshot];
   return (
-    <main className={styles.page}>
-      <div className={`container ${styles.gridContainer}`}>
-        <div className={styles.mainContent}>
-          <Link href="/#projects" className={styles.backLink}>
-            <ArrowLeft size={16} /> Back
-          </Link>
-
+    <div className={shared.page}>
+      <div className={`container ${shared.gridContainer}`}>
+        <article className={`${shared.mainContent} ${styles.content}`}>
           <header className={styles.hero}>
-            <p className={styles.eyebrow}>Projects / AppLynk</p>
-            <h1 className={styles.title}>AppLynk</h1>
-            <p className={styles.subtitle}>
-              A platform for discovering and managing academic, career and
-              exchange opportunities.
-            </p>
-            <div className={styles.metaRow}>
-              <span>Full-Stack · Data Engineering · LLM Integration</span>
-              <span className={styles.metaDot}>·</span>
-              <span>Independent project · 2026 · Vietnam</span>
-            </div>
+            <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+              <Link href="/#projects" prefetch={false}>Projects</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">AppLynk</span>
+            </nav>
+            <h1>AppLynk</h1>
+            <p className={styles.lead}>A bilingual platform for discovering academic, career and exchange opportunities.</p>
+            <p className={styles.meta}>Full-stack · Data Engineering · LLM Integration</p>
             <div className={styles.actions}>
-              <a
-                href="https://applynk.io.vn/en"
-                target="_blank"
-                rel="noreferrer"
-                className={styles.primaryBtn}
-              >
-                ↗ Live Demo
+              <a href={APPLYNK_PROJECT.liveUrl} target="_blank" rel="noreferrer" className={styles.primary}>
+                <ArrowUpRight size={14} aria-hidden="true" /> Live Demo
               </a>
-              <a
-                href="https://github.com/lighthouse16/applynk"
-                target="_blank"
-                rel="noreferrer"
-                className={styles.secondaryBtn}
-              >
-                Source Code
-              </a>
+              <a href="#system" className={styles.secondary}><ArrowDown size={16} aria-hidden="true" /> View architecture</a>
             </div>
           </header>
 
-          <div className={styles.metrics}>
-            <div className={styles.metricCard}>
-              <div className={styles.metricValue}>1,200+</div>
-              <div className={styles.metricLabel}>Registered users</div>
-            </div>
-            <div className={styles.metricCard}>
-              <div className={styles.metricValue}>15+</div>
-              <div className={styles.metricLabel}>Opportunity sources</div>
-            </div>
-            <div className={styles.metricCard}>
-              <div className={styles.metricValue}>3</div>
-              <div className={styles.metricLabel}>Core features</div>
-            </div>
-          </div>
-
-          <div className={styles.sectionHeader}>
-            <div className={styles.sectionIcon}>P</div>
-            <div>
-              <h2 className={styles.sectionTitle}>Product</h2>
-              <p className={styles.sectionSubtitle}>
-                Key features that help students discover, track and act on
-                opportunities.
-              </p>
-            </div>
-          </div>
-
-          <div className={styles.productGrid}>
-            {productCards.map((card, index) => (
-              <div key={index} className={styles.productCard}>
-                <img
-                  src={card.src}
-                  alt={card.alt}
-                  width={card.width}
-                  height={card.height}
-                  className={styles.productImage}
-                  loading="eager"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className={styles.sectionHeader}>
-            <div className={styles.sectionIcon}>C</div>
-            <div>
-              <h2 className={styles.sectionTitle}>Context &amp; solution</h2>
-              <p className={styles.sectionSubtitle}>
-                A personal project to address the fragmented and time-consuming
-                process of finding academic and career opportunities.
-              </p>
-            </div>
-          </div>
-
-          <div className={styles.contextSolution}>
-            <div className={styles.card}>
-              <div className={styles.cardIcon}>⚠</div>
-              <h3 className={styles.cardTitle}>The problem</h3>
-              <p className={styles.cardText}>
-                Students have to check multiple websites and manual sources to
-                find relevant opportunities, which is inefficient and easy to
-                miss.
-              </p>
-            </div>
-            <div className={styles.card}>
-              <div className={styles.cardIcon}>✨</div>
-              <h3 className={styles.cardTitle}>The solution</h3>
-              <p className={styles.cardText}>
-                A unified platform that aggregates, organises and
-                personalises opportunities with AI-assisted search and
-                recommendation.
-              </p>
-            </div>
-          </div>
-
-                          <section className={styles.techStack} id="tech-stack">
-            <div className={styles.sectionHeader}>
-              <div className={styles.sectionIcon}>T</div>
-              <div>
-                <h2 className={styles.sectionTitle}>Tech stack</h2>
-                <p className={styles.sectionSubtitle}>
-                  Tools and technologies used to build and deploy AppLynk.
-                </p>
-              </div>
-            </div>
-            <div className={styles.badges}>
-              {techBadges.map((badge) => (
-                <span key={badge.icon} className={styles.badge}>
-                  {badge.icon}
-                  {badge.label}
-                  {badge.subtitle && (
-                    <>
-                      <span className={styles.metaDot}>·</span>
-                      <span className={styles.metaSubtitle}>{badge.subtitle}</span>
-                    </>
-                  )}
-                </span>
-              ))}
-            </div>
-          </section>
-
-                              <section className={styles.architecture} id="architecture">
-            <div className={styles.sectionHeader}>
-              <div className={styles.sectionIcon}>A</div>
-              <div>
-                <h2 className={styles.sectionTitle}>Architecture</h2>
-                <p className={styles.sectionSubtitle}>
-                  A high-level view of the system design.
-                </p>
-              </div>
-            </div>
-            <div className={styles.archGrid}>
-              {archItems.map((item) => (
-                <div key={item.number} className={styles.archCard}>
-                  <div className={styles.archBadge}>{item.number}</div>
-                  <h3 className={styles.archTitle}>{item.title}</h3>
-                  <p className={styles.archSubtitle}>{item.subtitle}</p>
+          <section className={styles.results} aria-labelledby="results">
+            <h2 id="results">Results</h2>
+            <p className={styles.meta}>{metrics.reportingPeriod} · {metrics.source}</p>
+            <div className={styles.metricsGrid}>
+              {[
+                { value: metrics.uniqueVisitors, label: "Unique visitors", Icon: Users },
+                { value: metrics.pageviews, label: "Pageviews", Icon: ChartNoAxesColumnIncreasing },
+              ].map(({ value, label, Icon }) => (
+                <div key={label} className={styles.metric}>
+                  <Icon size={22} aria-hidden="true" />
+                  <div><strong>{value}</strong><span>{label}</span></div>
                 </div>
               ))}
             </div>
-            <div className={styles.archFlow}>
-              {archItems.map((item, index) => (
-                <React.Fragment key={item.number}>
-                  <div className={styles.flowIcon}>{item.number}</div>
-                  {index < archItems.length - 1 && (
-                    <div className={styles.flowLine} />
-                  )}
-                </React.Fragment>
+            <p className={styles.meta}>{metrics.secondaryNote}</p>
+          </section>
+
+          <section aria-labelledby="product">
+            <h2 id="product">Product</h2>
+            <p>Browse opportunities, refine the search and review the details before applying.</p>
+            <figure className={styles.gallery} id="applynk-screenshots">
+              <a href={image.src} target="_blank" rel="noreferrer" aria-label={`Open full-size ${label.toLowerCase()} screenshot`}>
+                <Image {...image} alt={`AppLynk ${label.toLowerCase()}`} sizes="(max-width: 1040px) 100vw, 75vw" />
+              </a>
+              <figcaption aria-live="polite">{label}</figcaption>
+            </figure>
+            <div className={styles.galleryControls} role="group" aria-label="Product screenshots">
+              {screenshots.map(({ label }, index) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={`Show ${label.toLowerCase()}`}
+                  aria-controls="applynk-screenshots"
+                  aria-pressed={activeScreenshot === index}
+                  onClick={() => setActiveScreenshot(index)}
+                />
               ))}
             </div>
           </section>
 
-                              <section className={styles.contribution} id="my-contribution">
-            <div className={styles.sectionHeader}>
-              <div className={styles.sectionIcon}>M</div>
-              <div>
-                <h2 className={styles.sectionTitle}>My contribution</h2>
-                <p className={styles.sectionSubtitle}>
-                  Led the end-to-end development from design to deployment.
-                </p>
+          <section aria-labelledby="context">
+            <h2 id="context">Context &amp; solution</h2>
+            <p>Finding an opportunity often depends on seeing the right announcement before its deadline.</p>
+            <div className={styles.pair}>
+              <div className={styles.panel}>
+                <h3><Target size={18} aria-hidden="true" /> The problem</h3>
+                <p>Scholarships, internships and competitions are scattered across websites, social posts and PDFs. Deadlines can be buried in prose, and the same announcement can appear in several places.</p>
+              </div>
+              <div className={`${styles.panel} ${styles.accent}`}>
+                <h3><Search size={18} aria-hidden="true" /> The solution</h3>
+                <p>AppLynk turns fragmented announcements into structured records and combines semantic search with explicit filters for criteria such as deadlines and eligibility.</p>
               </div>
             </div>
-            <table className={styles.contributionTable}>
-              <thead>
-                <tr>
-                  <th>Area</th>
-                  <th>What I did</th>
-                </tr>
-              </thead>
-              <tbody>
-                {contributionRows.map((row) => (
-                  <tr key={row[0]}>
-                    <td>{row[0]}</td>
-                    <td>{row[1]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </section>
 
-                              <section className={styles.lessons} id="lessons">
-            <div className={styles.lessonCard}>
-              <h2 className={styles.lessonTitle}>Key takeaways</h2>
-              <ul className={styles.lessonList}>
-                {lessons.map((lesson) => (
-                  <li key={lesson}>{lesson}</li>
-                ))}
-              </ul>
-            </div>
-            <div className={styles.lessonCard}>
-              <h2 className={styles.lessonTitle}>Next steps</h2>
-              <ul className={styles.lessonList}>
-                {nextSteps.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ul>
+          <section aria-labelledby="tech-stack">
+            <h2 id="tech-stack">Tech stack</h2>
+            <ul className={styles.stack} role="list">
+              {stack.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+
+          <section aria-labelledby="system">
+            <h2 id="system">Architecture</h2>
+            <p>Raw crawler output is evidence, not product content. Only validated records enter the published dataset and search index.</p>
+            <ol className={styles.flow} role="list">
+              {architecture.map(({ title, detail, Icon }, index) => (
+                <li key={title}>
+                  <Icon size={18} aria-hidden="true" />
+                  <div><strong>{title}</strong><span>{detail}</span></div>
+                  {index < architecture.length - 1 && <ArrowRight className={styles.flowArrow} size={16} aria-hidden="true" />}
+                </li>
+              ))}
+            </ol>
+            <div className={styles.pair}>
+              <div className={styles.panel}>
+                <h3 id="pipeline">Pipeline</h3>
+                <p>TF-IDF and MinHash LSH screen raw records before LLM extraction. Validated records feed PostgreSQL filters and a 768-dimensional pgvector index.</p>
+              </div>
+              <div className={styles.panel}>
+                <h3 id="reliability">Reliability</h3>
+                <p>Seven asynchronous worker roles coordinate through PostgreSQL leases and heartbeats. Stale leases are released so another worker can reclaim abandoned tasks.</p>
+              </div>
             </div>
           </section>
-        </div>
 
-                        <aside className={styles.sidebar} aria-label="Table of contents">
-          <div className={styles.tocHeader}>Overview</div>
-          <nav className={styles.tocNav}>
-            {sections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className={styles.tocLink}
-              >
-                {section.label}
-              </a>
-            ))}
-          </nav>
+          <section aria-labelledby="ownership">
+            <h2 id="ownership">My contribution</h2>
+            <p>Independent end-to-end build, from product design to deployment automation.</p>
+            <dl className={styles.contributions}>
+              {contributions.map(([area, description]) => (
+                <div key={area}><dt>{area}</dt><dd>{description}</dd></div>
+              ))}
+            </dl>
+          </section>
+
+          <section aria-labelledby="decisions">
+            <h2 id="decisions">Lessons &amp; next steps</h2>
+            <div className={styles.pair}>
+              <div className={styles.panel}>
+                <h3><Lightbulb size={18} aria-hidden="true" /> Key takeaways</h3>
+                <ul>
+                  <li>Filter obvious noise before running inference.</li>
+                  <li>Retain source provenance and validate before publishing.</li>
+                  <li>Keep semantic relevance distinct from strict eligibility filters.</li>
+                </ul>
+              </div>
+              <div className={`${styles.panel} ${styles.accent}`}>
+                <h3><ArrowUpRight size={18} aria-hidden="true" /> Next steps</h3>
+                <ul>
+                  <li>Broaden source coverage without weakening validation.</li>
+                  <li>Revisit task coordination if throughput outgrows PostgreSQL.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+        </article>
+
+        <aside className={`${shared.sidebar} ${styles.sidebar}`} aria-label="Table of contents">
+          <div className={shared.tocHeader}>On This Page</div>
+          <LineSidebar items={sections.map(({ label }) => label)} accentColor="var(--ink)" textColor="var(--muted)" markerColor="var(--line)" showIndex={false} itemGap={12} fontSize={0.85} onItemClick={(index) => document.getElementById(sections[index].id)?.scrollIntoView({ behavior: "smooth" })} />
         </aside>
       </div>
-    </main>
+    </div>
   );
 }
-
-import React from "react";
-
-React;
