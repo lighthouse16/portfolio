@@ -222,7 +222,7 @@
   object-position: center;
   border-radius: 18px;
   box-shadow: 0 9px 24px rgb(23 39 76 / 14%);
-  transform: rotate(var(--preview-tilt));
+  transform: none;
 }
 
 .stage[data-gallery="orbit"] .details { display: none; }
