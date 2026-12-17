@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChartNoAxesColumnIncreasing, Database, Layers, Lightbulb, Monitor, Search, Target, Users } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChartNoAxesColumnIncreasing, Database, Layers, Lightbulb, Monitor, Search, Target, Users } from "lucide-react";
 import LineSidebar from "@/components/LineSidebar";
 import { APPLYNK_METRICS, APPLYNK_PROJECT } from "@/data/projects";
 import shared from "../deepflood/DeepFlood.module.css";
@@ -61,11 +61,9 @@ export default function AppLynkCaseStudy() {
       <div className={`container ${shared.gridContainer}`}>
         <article className={`${shared.mainContent} ${styles.content}`}>
           <header className={styles.hero}>
-            <nav className={styles.breadcrumb} aria-label="Breadcrumb">
-              <Link href="/#projects" prefetch={false}>Projects</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">AppLynk</span>
-            </nav>
+            <Link href="/#projects" prefetch={false} className={shared.backLink}>
+              <ArrowLeft size={16} aria-hidden="true" /> Back
+            </Link>
             <h1>AppLynk</h1>
             <p className={styles.lead}>A bilingual platform for discovering academic, career and exchange opportunities.</p>
             <p className={styles.meta}>Full-stack · Data Engineering · LLM Integration</p>
