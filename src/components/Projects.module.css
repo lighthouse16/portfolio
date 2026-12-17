@@ -27,7 +27,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
   gap: clamp(16px, 2vw, 24px);
   list-style: none;
 }
@@ -169,8 +169,8 @@
 .controls, .sideSelect { display: none; }
 
 .stage[data-gallery="orbit"] {
-  --card-width: min(clamp(308px, 28vw, 388px), calc((100svh - 278px) / 1.34));
-  --fan-tail: clamp(36px, calc(36px + (100svh - 700px) * 0.18), 68px);
+  --card-width: min(clamp(340px, 30vw, 460px), calc((100svh - 250px) / 1.34));
+  --fan-tail: clamp(40px, calc(40px + (100svh - 700px) * 0.18), 72px);
   isolation: isolate;
 }
 
@@ -215,16 +215,14 @@
 
 .stage[data-gallery="orbit"] .media img {
   position: absolute;
-  top: 16%;
-  left: 8%;
-  width: 84%;
+  top: 5%;
+  left: 4%;
+  width: 92%;
   height: auto;
   border-radius: 18px;
   box-shadow: 0 9px 24px rgb(23 39 76 / 14%);
   transform: rotate(var(--preview-tilt));
 }
-
-.stage[data-gallery="orbit"] .slot[data-project="applynk"] .media img { top: 20%; }
 
 .stage[data-gallery="orbit"] .details { display: none; }
 

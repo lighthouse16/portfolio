@@ -54,7 +54,7 @@ export const APPLYNK_PROJECT: ProjectData = {
     "A bilingual opportunity discovery platform that turns fragmented web and social posts into structured, searchable listings.",
   context: "Independent product · 2026",
   origin: "independent",
-  cover: { src: "/projects/applynk/covers/discovery-desktop.webp", width: 1023, height: 682, position: "50% 12%", alt: "AppLynk opportunity discovery interface" },
+  cover: { src: "/projects/applynk/covers/applynk-cover.png", width: 627, height: 418, position: "50% 20%", alt: "AppLynk opportunity discovery interface" },
   href: "/projects/applynk/",
   liveUrl: "https://applynk.io.vn/en",
   status: "Live web application",
@@ -72,7 +72,7 @@ export const DEEPFLOOD_PROJECT: ProjectData = {
     "A basin-specific machine learning system for same-day streamflow nowcasting using temporal modeling, leakage-aware validation, and peak-sensitive training.",
   context: "Originated at SEAS · Independent continuation",
   origin: "seas",
-  cover: { src: "/projects/deepflood/covers/streamflow-evaluation.webp", width: 1023, height: 682, position: "50% 58%", alt: "DeepFlood observed and predicted streamflow evaluation dashboard" },
+  cover: { src: "/projects/deepflood/covers/deepflood-cover.png", width: 627, height: 418, position: "50% 20%", alt: "DeepFlood cover" },
   href: "/projects/deepflood/",
   liveUrl: "https://deepflood.haidangtrih.me/",
   status: "Research prototype · Evaluation dashboard",
@@ -88,7 +88,7 @@ const AI_MMI_PROJECT: ProjectData = {
   cardDescription: "Applied AI integration, commercial application engineering, and platform reliability.",
   context: wealthskeyContext,
   origin: "wealthskey",
-  cover: { src: "/projects/ai-mmi/covers/visa-assistance.webp", width: 1023, height: 682, position: "50% 44%", alt: "Public AI-mmi visa assistance page with its assistant panel" },
+  cover: { src: "/projects/ai-mmi/covers/ai-mmi-cover.png", width: 627, height: 418, position: "50% 20%", alt: "AI-mmi cover" },
   href: "/projects/ai-mmi/",
   liveUrl: "https://ai-mmi.com/en",
   status: "Public product",
@@ -102,7 +102,7 @@ const CANDYYDATE_PROJECT: ProjectData = {
   cardDescription: "Full-stack engineering for a relationship and community platform. The cover shows its public Events workstream.",
   context: wealthskeyContext,
   origin: "wealthskey",
-  cover: { src: "/projects/candyydate/covers/events-discovery.webp", width: 1023, height: 682, position: "50% 30%", alt: "Candyydate public Events discovery page" },
+  cover: { src: "/projects/candyydate/covers/candyydate-cover.png", width: 627, height: 418, position: "50% 20%", alt: "Candyydate cover" },
   href: "/projects/candyydate/",
   liveUrl: "https://candyydate.com/",
   status: "Public product",
@@ -116,7 +116,7 @@ const BAGGAGE_PROJECT: ProjectData = {
   cardDescription: "A team hackathon prototype integrating a staff workbench, passenger mobile NFC, and physical hardware. The public demo uses synthetic data.",
   context: "Cathay Hackathon · Team project",
   origin: "cathay-hackathon",
-  cover: { src: "/projects/baggage-recovery-copilot/hardware/smarttag-prototype.webp", width: 768, height: 1024, position: "50% 40%", alt: "Physical SmartTag e-paper display, NFC board, and prototype wiring" },
+  cover: { src: "/projects/baggage-recovery-copilot/covers/cathay-cover.png", width: 627, height: 418, position: "50% 20%", alt: "Baggage Recovery Copilot cover" },
   href: "/projects/baggage-recovery-copilot/",
   liveUrl: "https://cathay.haidangtrih.me/",
   status: "Static demo · Synthetic data",
@@ -139,10 +139,6 @@ type ProjectPreview = {
   image: { src: string; width: number; height: number; alt: string };
 };
 
-function homepagePreview(slug: string, alt: string): ProjectPreview["image"] {
-  return { src: `/projects/${slug}/covers/homepage-detail.webp`, width: 1280, height: 768, alt };
-}
-
 export const PROJECTS: ProjectPreview[] = [
   {
     slug: APPLYNK_PROJECT.slug, title: APPLYNK_PROJECT.title, href: APPLYNK_PROJECT.href,
@@ -153,12 +149,7 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "PostgreSQL-backed workers handle asynchronous processing, schema-guided LLM extraction, and semantic retrieval with human review.",
     evidence: ["7 worker roles", "768-d semantic retrieval"],
     tags: ["Applied AI", "Backend", "Data Engineering", "Full-stack"],
-    image: {
-      src: "/projects/applynk/covers/homepage-hero.png",
-      width: 1052,
-      height: 780,
-      alt: "AppLynk homepage hero with the Explore opportunities button",
-    },
+    image: APPLYNK_PROJECT.cover,
   },
   {
     slug: CANDYYDATE_PROJECT.slug, title: CANDYYDATE_PROJECT.title, href: CANDYYDATE_PROJECT.href,
@@ -169,7 +160,7 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "Contributed React and TypeScript registration flows, Stripe payments, and PostgreSQL booking locks for the Events workstream.",
     evidence: ["Member + guest registration", "Stripe event payments"],
     tags: ["React", "TypeScript", "PostgreSQL", "Payments"],
-    image: homepagePreview(CANDYYDATE_PROJECT.slug, "Candyydate public homepage and join options"),
+    image: CANDYYDATE_PROJECT.cover,
   },
   {
     slug: DEEPFLOOD_PROJECT.slug, title: DEEPFLOOD_PROJECT.title, href: DEEPFLOOD_PROJECT.href,
@@ -180,7 +171,7 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "Independently extended a SEAS team prototype with hydrological features, Conv1D, BiLSTM, and temporal attention. Results use chronological validation.",
     evidence: ["52.6% lower RMSE vs. persistence", "NSE 0.726"],
     tags: ["Machine Learning", "Time Series", "Research", "Evaluation"],
-    image: homepagePreview(DEEPFLOOD_PROJECT.slug, "DeepFlood observed and predicted streamflow chart for the validation period"),
+    image: DEEPFLOOD_PROJECT.cover,
   },
   {
     slug: BAGGAGE_PROJECT.slug, title: BAGGAGE_PROJECT.title, href: BAGGAGE_PROJECT.href,
@@ -191,12 +182,7 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "Contributed staff flight investigation, recovery analytics, Copilot integration, and Android NFC pairing. The public demo uses synthetic data.",
     evidence: ["Enterprise workflows", "Operational analytics"],
     tags: ["Enterprise Systems", "IoT", "Analytics"],
-    image: {
-      src: "/projects/baggage-recovery-copilot/covers/operations-performance.png",
-      width: 1905,
-      height: 963,
-      alt: "Cathay hackathon demo showing the baggage recovery funnel, performance chart, and risk breakdown with synthetic data",
-    },
+    image: BAGGAGE_PROJECT.cover,
   },
   {
     slug: AI_MMI_PROJECT.slug, title: AI_MMI_PROJECT.title, href: AI_MMI_PROJECT.href,
@@ -207,6 +193,6 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "Contributed Laravel and MySQL engineering for commercial workflows, including visa-assistance checkout and server-side pricing.",
     evidence: ["Visa-assistance checkout", "Server-side pricing"],
     tags: ["Laravel", "MySQL", "Applied AI", "Payments"],
-    image: homepagePreview(AI_MMI_PROJECT.slug, "AI-mmi public landing page for overseas study, work, and migration"),
+    image: AI_MMI_PROJECT.cover,
   },
 ];
