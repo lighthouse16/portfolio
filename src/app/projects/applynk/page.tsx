@@ -10,7 +10,7 @@ import shared from "../deepflood/DeepFlood.module.css";
 import styles from "./AppLynk.module.css";
 
 const sections = [
-  { label: "Context", id: "context" },
+  { label: "Context & solution", id: "context" },
   { label: "Results", id: "results" },
   { label: "System", id: "system" },
   { label: "Pipeline", id: "pipeline" },
@@ -78,7 +78,7 @@ export default function AppLynkCaseStudy() {
           </header>
 
           <section className={styles.results} aria-labelledby="results">
-            <h2 id="results">Results</h2>
+            <h2 id="results"><a href="#results" className={shared.headingAnchor}>link</a>Results</h2>
             <p className={styles.meta}>{metrics.reportingPeriod} · {metrics.source}</p>
             <div className={styles.metricsGrid}>
               {[
@@ -95,7 +95,7 @@ export default function AppLynkCaseStudy() {
           </section>
 
           <section aria-labelledby="product">
-            <h2 id="product">Product</h2>
+            <h2 id="product"><a href="#product" className={shared.headingAnchor}>link</a>Product</h2>
             <p>Browse opportunities, refine the search and review the details before applying.</p>
             <figure className={styles.gallery} id="applynk-screenshots">
               <a href={image.src} target="_blank" rel="noreferrer" aria-label={`Open full-size ${label.toLowerCase()} screenshot`}>
@@ -118,7 +118,7 @@ export default function AppLynkCaseStudy() {
           </section>
 
           <section aria-labelledby="context">
-            <h2 id="context">Context &amp; solution</h2>
+            <h2 id="context"><a href="#context" className={shared.headingAnchor}>link</a>Context &amp; solution</h2>
             <p>Finding an opportunity often depends on seeing the right announcement before its deadline.</p>
             <div className={styles.pair}>
               <div className={styles.panel}>
@@ -133,7 +133,7 @@ export default function AppLynkCaseStudy() {
           </section>
 
           <section aria-labelledby="tech-stack">
-            <h2 id="tech-stack">Tech stack</h2>
+            <h2 id="tech-stack"><a href="#tech-stack" className={shared.headingAnchor}>link</a>Tech stack</h2>
             <ul className={styles.stack} role="list">
               {stack.map(({ name, icon }) => (
                 <li key={name}>
@@ -145,7 +145,7 @@ export default function AppLynkCaseStudy() {
           </section>
 
           <section aria-labelledby="system">
-            <h2 id="system">Architecture</h2>
+            <h2 id="system"><a href="#system" className={shared.headingAnchor}>link</a>Architecture</h2>
             <p>Raw crawler output is evidence, not product content. Only validated records enter the published dataset and search index.</p>
             <ol className={styles.flow} role="list">
               {architecture.map(({ title, detail, Icon }, index) => (
@@ -169,7 +169,7 @@ export default function AppLynkCaseStudy() {
           </section>
 
           <section aria-labelledby="ownership">
-            <h2 id="ownership">My contribution</h2>
+            <h2 id="ownership"><a href="#ownership" className={shared.headingAnchor}>link</a>My contribution</h2>
             <p>Independent end-to-end build, from product design to deployment automation.</p>
             <dl className={styles.contributions}>
               {contributions.map(([area, description]) => (
@@ -179,7 +179,7 @@ export default function AppLynkCaseStudy() {
           </section>
 
           <section aria-labelledby="decisions">
-            <h2 id="decisions">Lessons &amp; next steps</h2>
+            <h2 id="decisions"><a href="#decisions" className={shared.headingAnchor}>link</a>Lessons &amp; next steps</h2>
             <div className={styles.pair}>
               <div className={styles.panel}>
                 <h3><Lightbulb size={18} aria-hidden="true" /> Key takeaways</h3>

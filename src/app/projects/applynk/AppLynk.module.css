@@ -10,7 +10,7 @@
 .breadcrumb, .meta { color: var(--muted); font-size: 0.86rem; }
 .breadcrumb a { color: var(--link-blue); }
 .breadcrumb a:hover { text-decoration: underline; }
-.lead { max-width: 52ch; font-size: clamp(1.05rem, 2vw, 1.25rem); margin-bottom: 8px; }
+.lead { max-width: none; white-space: nowrap; border-left: 2px solid var(--ink); padding: 8px 0 8px 20px; font-size: clamp(1.05rem, 2vw, 1.25rem); margin-bottom: 8px; }
 .actions { margin-top: 16px; }
 .actions a {
   display: inline-flex;
@@ -85,6 +85,10 @@
 /* Keep the existing item markers, without extra separator strokes. */
 .sidebar > div { border-bottom: 0; }
 .sidebar :global(.line-sidebar__item)::after { display: none; }
+
+@media (max-width: 760px) {
+  .lead { white-space: normal; }
+}
 
 @media (max-width: 760px) {
   .flow { grid-template-columns: 1fr; }
