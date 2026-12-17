@@ -215,10 +215,11 @@
 
 .stage[data-gallery="orbit"] .media img {
   position: absolute;
-  top: 5%;
-  left: 4%;
-  width: 92%;
-  height: auto;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
   border-radius: 18px;
   box-shadow: 0 9px 24px rgb(23 39 76 / 14%);
   transform: rotate(var(--preview-tilt));
