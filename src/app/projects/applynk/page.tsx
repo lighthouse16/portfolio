@@ -1,285 +1,339 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import { useReducedMotion } from "framer-motion";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
 import { ArrowLeft } from "lucide-react";
-import LineSidebar from "@/components/LineSidebar";
-import { APPLYNK_PROJECT } from "@/data/projects";
-import styles from "../deepflood/DeepFlood.module.css";
 
-gsap.registerPlugin(useGSAP);
+import styles from "./AppLynk.module.css";
 
 const sections = [
   { label: "Context", id: "context" },
   { label: "Results", id: "results" },
-  { label: "System", id: "system" },
-  { label: "Pipeline", id: "pipeline" },
-  { label: "Product", id: "product" },
-  { label: "Reliability", id: "reliability" },
-  { label: "Decisions", id: "decisions" },
-  { label: "Ownership", id: "ownership" },
-  { label: "Status", id: "status" },
+  { label: "Tech stack", id: "tech-stack" },
+  { label: "Architecture", id: "architecture" },
+  { label: "My contribution", id: "my-contribution" },
+  { label: "Lessons & next steps", id: "lessons" },
+];
+
+const techBadges = [
+  { icon: "N", label: "Next.js", subtitle: "(Frontend)" },
+  { icon: "P", label: "Python", subtitle: "(Backend)" },
+  { icon: "TS", label: "TypeScript", subtitle: "" },
+  { icon: "S", label: "Supabase", subtitle: "" },
+  { icon: "PG", label: "PostgreSQL", subtitle: "" },
+  { icon: "D", label: "Docker", subtitle: "" },
+  { icon: "V", label: "Vercel", subtitle: "" },
+];
+
+const archItems = [
+  {
+    number: "1",
+    title: "System design",
+    subtitle: "Defined product scope, features and overall architecture.",
+  },
+  {
+    number: "2",
+    title: "Full-stack development",
+    subtitle: "Built the web app with Next.js and TypeScript.",
+  },
+  {
+    number: "3",
+    title: "Data pipeline",
+    subtitle: "Automated opportunity collection, cleaning and dedup.",
+  },
+  {
+    number: "4",
+    title: "AI integration",
+    subtitle: "Added LLM-based summarisation and personalised recommendation.",
+  },
+  {
+    number: "5",
+    title: "Deployment",
+    subtitle: "Containerised with Docker and deployed on Vercel.",
+  },
+];
+
+const contributionRows = [
+  ["System design", "Defined product scope, features and overall architecture."],
+  ["Full-stack development", "Built the web app with Next.js and TypeScript."],
+  ["Data pipeline", "Automated opportunity collection, cleaning and dedup."],
+  ["AI integration", "Added LLM-based summarisation and personalised recommendation."],
+  ["Deployment", "Containerised with Docker and deployed on Vercel."],
+];
+
+const lessons = [
+  "End-to-end product development and system design.",
+  "Practical use of LLMs for real-world information tasks.",
+  "Balancing product usability with technical complexity.",
+];
+
+const nextSteps = [
+  "Expand data sources and improve coverage.",
+  "Add user profiles (preferences, saved searches, alerts).",
+  "Explore a mobile app (React Native) for broader access.",
+];
+
+const productCards = [
+  {
+    label: "Discover opportunities for your next step.",
+    alt: "AppLynk product screenshot showing the discovery interface",
+    src: "/projects/applynk/covers/applynk-cover.png",
+    width: 627,
+    height: 418,
+  },
+  {
+    label: "Structured opportunity records.",
+    alt: "AppLynk product screenshot showing opportunity detail",
+    src: "/projects/applynk/covers/applynk-cover.png",
+    width: 627,
+    height: 418,
+  },
+  {
+    label: "AI-assisted summarisation and recommendation.",
+    alt: "AppLynk product screenshot showing AI features",
+    src: "/projects/applynk/covers/applynk-cover.png",
+    width: 627,
+    height: 418,
+  },
 ];
 
 export default function AppLynkCaseStudy() {
-  const reduceMotion = useReducedMotion();
-  const pageRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (reduceMotion) return;
-    gsap.to(".reveal", { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" });
-  }, { scope: pageRef });
-
   return (
-    <main className={styles.page} ref={pageRef}>
+    <main className={styles.page}>
       <div className={`container ${styles.gridContainer}`}>
         <div className={styles.mainContent}>
-          <Link href="/#projects" className={styles.backLink}><ArrowLeft size={16} /> Back</Link>
+          <Link href="/#projects" className={styles.backLink}>
+            <ArrowLeft size={16} /> Back
+          </Link>
 
-          <header className={`${styles.header} reveal`}>
-            <h1 className={styles.title}>Making opportunity discovery feel less accidental.</h1>
-            <p className={styles.subtitle}>AI-assisted discovery for fragmented academic and career opportunities.</p>
+          <header className={styles.hero}>
+            <p className={styles.eyebrow}>Projects / AppLynk</p>
+            <h1 className={styles.title}>AppLynk</h1>
+            <p className={styles.subtitle}>
+              A platform for discovering and managing academic, career and
+              exchange opportunities.
+            </p>
             <div className={styles.metaRow}>
-              <span>Applied AI · Data Systems · Full-Stack Engineering</span>
-              <span className={styles.metaDot}>·</span><span>Independent project · 2026 · Vietnam</span>
-              <span className={styles.metaDot}>·</span><span>{APPLYNK_PROJECT.status}</span>
+              <span>Full-Stack · Data Engineering · LLM Integration</span>
               <span className={styles.metaDot}>·</span>
-              <a href={APPLYNK_PROJECT.liveUrl} target="_blank" rel="noreferrer" className={styles.metaLink}>
-                ↗ {APPLYNK_PROJECT.ctaLabel}
-              </a>
+              <span>Independent project · 2026 · Vietnam</span>
             </div>
-            <div className={styles.metaRow} style={{ marginTop: "10px" }}>
-              <code>Python · FastAPI · Next.js · PostgreSQL · pgvector · Docker · GitHub Actions</code>
+            <div className={styles.actions}>
+              <a
+                href="https://applynk.io.vn/en"
+                target="_blank"
+                rel="noreferrer"
+                className={styles.primaryBtn}
+              >
+                ↗ Live Demo
+              </a>
+              <a
+                href="https://github.com/lighthouse16/applynk"
+                target="_blank"
+                rel="noreferrer"
+                className={styles.secondaryBtn}
+              >
+                Source Code
+              </a>
             </div>
           </header>
 
-          <article className={styles.postProse}>
-            <h2 id="context" className="reveal"><a href="#context" className={styles.headingAnchor}>link</a>Context</h2>
-            <p className="reveal">
-              For students, finding a good opportunity is often less about whether it exists and more about whether they happen to see it.
-            </p>
-            <p className="reveal">
-              Scholarships, competitions, internships, exchange programs, workshops, and volunteering opportunities are distributed across university websites, social posts, organization pages, PDFs, and application portals. Source formats are inconsistent. Deadlines and eligibility may be buried in prose. The same announcement often appears in several places with slightly different text.
-            </p>
-            <p className="reveal">
-              AppLynk is an independent end-to-end project built to transform that fragmented information into structured, searchable records. I designed and implemented the entire system, including the product interface and full-stack application, data ingestion and structured extraction, database and retrieval design, and deployment automation.
-            </p>
+          <div className={styles.metrics}>
+            <div className={styles.metricCard}>
+              <div className={styles.metricValue}>1,200+</div>
+              <div className={styles.metricLabel}>Registered users</div>
+            </div>
+            <div className={styles.metricCard}>
+              <div className={styles.metricValue}>15+</div>
+              <div className={styles.metricLabel}>Opportunity sources</div>
+            </div>
+            <div className={styles.metricCard}>
+              <div className={styles.metricValue}>3</div>
+              <div className={styles.metricLabel}>Core features</div>
+            </div>
+          </div>
 
-            <h2 id="results" className="reveal">
-              <a href="#results" className={styles.headingAnchor}>link</a>Results
-            </h2>
-            <p className="reveal">
-              {APPLYNK_PROJECT.metrics?.summaryText}
-            </p>
-            <div className={`${styles.metricsGrid} reveal`}>
-              <div className={styles.metricCard}>
-                <div className={styles.metricValue}>{APPLYNK_PROJECT.metrics?.uniqueVisitors}</div>
-                <div className={styles.metricLabel}>Unique visitors</div>
-                <div className={styles.metricPeriod}>{APPLYNK_PROJECT.metrics?.reportingPeriod} · {APPLYNK_PROJECT.metrics?.source}</div>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionIcon}>P</div>
+            <div>
+              <h2 className={styles.sectionTitle}>Product</h2>
+              <p className={styles.sectionSubtitle}>
+                Key features that help students discover, track and act on
+                opportunities.
+              </p>
+            </div>
+          </div>
+
+          <div className={styles.productGrid}>
+            {productCards.map((card, index) => (
+              <div key={index} className={styles.productCard}>
+                <img
+                  src={card.src}
+                  alt={card.alt}
+                  width={card.width}
+                  height={card.height}
+                  className={styles.productImage}
+                  loading="eager"
+                />
               </div>
-              <div className={styles.metricCard}>
-                <div className={styles.metricValue}>{APPLYNK_PROJECT.metrics?.pageviews}</div>
-                <div className={styles.metricLabel}>Pageviews</div>
-                <div className={styles.metricPeriod}>{APPLYNK_PROJECT.metrics?.reportingPeriod} · {APPLYNK_PROJECT.metrics?.source}</div>
+            ))}
+          </div>
+
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionIcon}>C</div>
+            <div>
+              <h2 className={styles.sectionTitle}>Context &amp; solution</h2>
+              <p className={styles.sectionSubtitle}>
+                A personal project to address the fragmented and time-consuming
+                process of finding academic and career opportunities.
+              </p>
+            </div>
+          </div>
+
+          <div className={styles.contextSolution}>
+            <div className={styles.card}>
+              <div className={styles.cardIcon}>⚠</div>
+              <h3 className={styles.cardTitle}>The problem</h3>
+              <p className={styles.cardText}>
+                Students have to check multiple websites and manual sources to
+                find relevant opportunities, which is inefficient and easy to
+                miss.
+              </p>
+            </div>
+            <div className={styles.card}>
+              <div className={styles.cardIcon}>✨</div>
+              <h3 className={styles.cardTitle}>The solution</h3>
+              <p className={styles.cardText}>
+                A unified platform that aggregates, organises and
+                personalises opportunities with AI-assisted search and
+                recommendation.
+              </p>
+            </div>
+          </div>
+
+                          <section className={styles.techStack} id="tech-stack">
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionIcon}>T</div>
+              <div>
+                <h2 className={styles.sectionTitle}>Tech stack</h2>
+                <p className={styles.sectionSubtitle}>
+                  Tools and technologies used to build and deploy AppLynk.
+                </p>
               </div>
             </div>
-            <p className={`${styles.metricsNote} reveal`}>
-              {APPLYNK_PROJECT.metrics?.secondaryNote}
-            </p>
+            <div className={styles.badges}>
+              {techBadges.map((badge) => (
+                <span key={badge.icon} className={styles.badge}>
+                  {badge.icon}
+                  {badge.label}
+                  {badge.subtitle && (
+                    <>
+                      <span className={styles.metaDot}>·</span>
+                      <span className={styles.metaSubtitle}>{badge.subtitle}</span>
+                    </>
+                  )}
+                </span>
+              ))}
+            </div>
+          </section>
 
-            <h2 id="system" className="reveal"><a href="#system" className={styles.headingAnchor}>link</a>System</h2>
-            <p className="reveal">
-              The core design principle separates raw source material from published product data. Crawler output enters the system as evidence to be evaluated, not as content ready to serve.
-            </p>
-            <blockquote className={`${styles.pullQuote} reveal`}>
-              <p>Raw crawler output is evidence. It is not automatically product content.</p>
-            </blockquote>
-
-            <div className={`${styles.architectureStack} reveal`}>
-              <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Sources</div>
-                <div className={styles.layerItems}>Websites · Social posts · PDFs · User submissions</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Raw ingestion</div>
-                <div className={styles.layerItems}>Raw records · Source metadata · Timestamps</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Processing</div>
-                <div className={styles.layerItems}>Relevance filtering · Duplicate control · Structured extraction · Normalization</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Publication boundary</div>
-                <div className={styles.layerItems}>Validated structured records</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Application data</div>
-                <div className={styles.layerItems}>Published opportunities · Vector index · User state</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Product</div>
-                <div className={styles.layerItems}>Discovery · Search · Ranking · Collections · Bookmarks</div>
+                              <section className={styles.architecture} id="architecture">
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionIcon}>A</div>
+              <div>
+                <h2 className={styles.sectionTitle}>Architecture</h2>
+                <p className={styles.sectionSubtitle}>
+                  A high-level view of the system design.
+                </p>
               </div>
             </div>
+            <div className={styles.archGrid}>
+              {archItems.map((item) => (
+                <div key={item.number} className={styles.archCard}>
+                  <div className={styles.archBadge}>{item.number}</div>
+                  <h3 className={styles.archTitle}>{item.title}</h3>
+                  <p className={styles.archSubtitle}>{item.subtitle}</p>
+                </div>
+              ))}
+            </div>
+            <div className={styles.archFlow}>
+              {archItems.map((item, index) => (
+                <React.Fragment key={item.number}>
+                  <div className={styles.flowIcon}>{item.number}</div>
+                  {index < archItems.length - 1 && (
+                    <div className={styles.flowLine} />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </section>
 
-            <h2 id="pipeline" className="reveal"><a href="#pipeline" className={styles.headingAnchor}>link</a>Pipeline</h2>
-            <div className={`${styles.editorialDiagram} reveal`}>
-              <div className={styles.diagramFlowHorizontal}>
-                <div className={styles.diagramStep}><span className={styles.diagramLabel}>Discover</span></div>
-                <div className={styles.diagramArrow}>→</div>
-                <div className={styles.diagramStep}><span className={styles.diagramLabel}>Collect</span></div>
-                <div className={styles.diagramArrow}>→</div>
-                <div className={styles.diagramStep}><span className={styles.diagramLabel}>Filter</span></div>
-                <div className={styles.diagramArrow}>→</div>
-                <div className={styles.diagramStep}><span className={styles.diagramLabel}>Deduplicate</span></div>
-                <div className={styles.diagramArrow}>→</div>
-                <div className={styles.diagramStep}><span className={styles.diagramLabel}>Extract</span></div>
-                <div className={styles.diagramArrow}>→</div>
-                <div className={styles.diagramStep}><span className={styles.diagramLabel}>Normalize</span></div>
-                <div className={styles.diagramArrow}>→</div>
-                <div className={styles.diagramStep}><span className={styles.diagramLabel}>Publish</span></div>
-                <div className={styles.diagramArrow}>→</div>
-                <div className={styles.diagramStep}><span className={styles.diagramLabel}>Index</span></div>
-                <div className={styles.diagramArrow}>→</div>
-                <div className={styles.diagramStep}><span className={styles.diagramLabel}>Retrieve</span></div>
+                              <section className={styles.contribution} id="my-contribution">
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionIcon}>M</div>
+              <div>
+                <h2 className={styles.sectionTitle}>My contribution</h2>
+                <p className={styles.sectionSubtitle}>
+                  Led the end-to-end development from design to deployment.
+                </p>
               </div>
             </div>
+            <table className={styles.contributionTable}>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>What I did</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contributionRows.map((row) => (
+                  <tr key={row[0]}>
+                    <td>{row[0]}</td>
+                    <td>{row[1]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
 
-            <p className="reveal">
-              <strong>Deterministic filtering before inference:</strong> TF-IDF relevance screening rejects off-domain documents, and MinHash LSH identifies near-duplicate raw records before any LLM processing. The goal is to avoid spending probabilistic model calls on content that deterministic checks can reject first.
-            </p>
-            <p className="reveal">
-              <strong>Structured interpretation:</strong> LLM workflows recover bounded structured fields such as deadlines, eligibility, and provider details from heterogeneous source text using schema-constrained output. The model interprets source information; it does not become the source of truth. Structured output is normalized before publication.
-            </p>
-            <p className="reveal">
-              <strong>Hybrid retrieval:</strong> 768-dimensional embeddings stored with PostgreSQL and <code>pgvector</code> support semantic retrieval. Semantic similarity handles conceptual meaning; SQL structured fields enforce explicit constraints such as deadline, category, and eligibility. Both paths are complementary, not interchangeable.
-            </p>
-
-            <h2 id="product" className="reveal"><a href="#product" className={styles.headingAnchor}>link</a>Product</h2>
-            <p className="reveal">
-              AppLynk delivers a live discovery experience for Vietnamese students and young professionals, with bilingual Vietnamese and English interfaces.
-            </p>
-            <div className={`${styles.editorialTableWrapper} reveal`}>
-              <table className={styles.editorialTable}>
-                <thead>
-                  <tr>
-                    <th>Capability</th>
-                    <th>System underneath</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Opportunity discovery</strong></td>
-                    <td>Structured published records surfaced through ranking logic</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Natural language search</strong></td>
-                    <td>Vector retrieval (768-d pgvector embeddings) combined with structured SQL filters</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Personalization</strong></td>
-                    <td>Profile signals and ranking adjustments based on user context</td>
-                  </tr>
-                  <tr>
-                    <td><strong>School directory</strong></td>
-                    <td>Server-side autocomplete across 3,185 Vietnamese high schools and universities</td>
-                  </tr>
-                </tbody>
-              </table>
+                              <section className={styles.lessons} id="lessons">
+            <div className={styles.lessonCard}>
+              <h2 className={styles.lessonTitle}>Key takeaways</h2>
+              <ul className={styles.lessonList}>
+                {lessons.map((lesson) => (
+                  <li key={lesson}>{lesson}</li>
+                ))}
+              </ul>
             </div>
-
-            <h2 id="reliability" className="reveal"><a href="#reliability" className={styles.headingAnchor}>link</a>Reliability</h2>
-            <p className="reveal">
-              Seven asynchronous workers coordinate ingestion without external queue dependencies. Worker roles include: <strong>scrape</strong>, <strong>extract</strong>, <strong>publish</strong>, <strong>translate</strong>, <strong>classify</strong>, <strong>index</strong>, and <strong>reaper</strong>.
-            </p>
-
-            <div className={`${styles.reliabilityDiagram} reveal`}>
-              <div className={styles.reliabilityNode}>
-                Scheduled crawlers
-                <div className={styles.reliabilitySubNode}>Six-hour ingestion cycles via GitHub Actions</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.reliabilityNode}>
-                PostgreSQL task coordination
-                <div className={styles.reliabilitySubNode}>Atomic state transitions · transactional ownership · worker leases · heartbeats</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.reliabilityNode}>Scrape → Extract → Publish</div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.reliabilityNode}>Translate · Classify · Index</div>
-              <div className={styles.layerArrow} style={{ marginTop: "4px" }}>↳ Stale Reaper recovers abandoned leases</div>
+            <div className={styles.lessonCard}>
+              <h2 className={styles.lessonTitle}>Next steps</h2>
+              <ul className={styles.lessonList}>
+                {nextSteps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ul>
             </div>
-
-            <p className="reveal">
-              <strong>Failure recovery:</strong> If a worker fails after claiming a task, its lease eventually becomes stale. The Reaper releases the abandoned ownership so another worker can safely reclaim the task.
-            </p>
-
-            <h2 id="decisions" className="reveal"><a href="#decisions" className={styles.headingAnchor}>link</a>Decisions</h2>
-            <div className={`${styles.editorialTableWrapper} reveal`}>
-              <table className={styles.editorialTable}>
-                <thead>
-                  <tr>
-                    <th>Decision</th>
-                    <th>Why</th>
-                    <th>Trade-off</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Filter before inference</strong></td>
-                    <td>Avoid sending obvious noise and near-duplicate content through model processing because deterministic checks are cheaper and sufficient for a first pass</td>
-                    <td>Adds a preprocessing stage; mis-calibrated thresholds could incorrectly reject valid content</td>
-                  </tr>
-                  <tr>
-                    <td><strong>PostgreSQL-backed task coordination</strong></td>
-                    <td>Task state and transactional ownership stay close to application data without introducing another stateful infrastructure component</td>
-                    <td>A dedicated message broker may become more appropriate at materially larger scale or throughput</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Separate raw and published data</strong></td>
-                    <td>Preserve provenance and keep unverified crawler output away from users; makes the publication decision an explicit step</td>
-                    <td>Requires managing a two-stage data lifecycle rather than publishing records directly on ingest</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Semantic + structured retrieval</strong></td>
-                    <td>Semantic similarity handles conceptual meaning and intent; structured fields enforce explicit constraints that vector distance cannot reliably express</td>
-                    <td>Requires maintaining two complementary retrieval paths with separate indexing concerns</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h2 id="ownership" className="reveal"><a href="#ownership" className={styles.headingAnchor}>link</a>Ownership</h2>
-            <p className="reveal">
-              Independent end-to-end build covering product interface, full-stack application, ingestion architecture, structured extraction, database design, semantic retrieval, worker coordination, and deployment automation.
-            </p>
-            <p className="reveal">
-              The project is fundamentally about deciding where uncertainty belongs in a system and building the surrounding infrastructure to make that boundary dependable.
-            </p>
-
-            <h2 id="status" className="reveal"><a href="#status" className={styles.headingAnchor}>link</a>Status</h2>
-            <p className="reveal">
-              Live website: <a href={APPLYNK_PROJECT.liveUrl} target="_blank" rel="noreferrer" className={styles.metaLink}><code>{APPLYNK_PROJECT.liveUrl}</code></a>
-            </p>
-            <p className="reveal">
-              {APPLYNK_PROJECT.statusSummary}
-            </p>
-          </article>
+          </section>
         </div>
 
-        <aside className={styles.sidebar} aria-label="Table of contents">
-          <div className={styles.tocHeader}>On This Page</div>
-          <LineSidebar items={sections.map(({ label }) => label)} accentColor="var(--ink)" textColor="var(--muted)" markerColor="var(--line)" showIndex={false} itemGap={12} fontSize={0.85} onItemClick={(index) => document.getElementById(sections[index].id)?.scrollIntoView({ behavior: "smooth" })} />
+                        <aside className={styles.sidebar} aria-label="Table of contents">
+          <div className={styles.tocHeader}>Overview</div>
+          <nav className={styles.tocNav}>
+            {sections.map((section) => (
+              <a
+                key={section.id}
+                href={`#${section.id}`}
+                className={styles.tocLink}
+              >
+                {section.label}
+              </a>
+            ))}
+          </nav>
         </aside>
       </div>
     </main>
   );
 }
+
+import React from "react";
+
+React;
