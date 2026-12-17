@@ -46,7 +46,7 @@ export default function DeepFloodCaseStudy() {
         
         {/* Main Content Column */}
         <div className={styles.mainContent}>
-          <Link href="/#projects" className={styles.backLink}>
+          <Link target="_blank" rel="noopener noreferrer" href="/#projects" className={styles.backLink}>
             <ArrowLeft size={16} /> Back
           </Link>
           
@@ -75,7 +75,7 @@ export default function DeepFloodCaseStudy() {
 
           <article className={styles.postProse}>
             <h2 id="origin" className="reveal">
-              <a href="#origin" className={styles.headingAnchor}>link</a>Origin
+              <a target="_blank" rel="noopener noreferrer" href="#origin" className={styles.headingAnchor}>link</a>Origin
             </h2>
             <p className="reveal">
               DeepFlood began as a team project at SEAS. After the program, I continued the project independently, refining the data pipeline, validation design, peak-sensitive training strategy, baseline comparison, and evaluation dashboard. This led to a more rigorous research question:
@@ -90,7 +90,7 @@ export default function DeepFloodCaseStudy() {
             </p>
 
             <h2 id="problem" className="reveal">
-              <a href="#problem" className={styles.headingAnchor}>link</a>Problem
+              <a target="_blank" rel="noopener noreferrer" href="#problem" className={styles.headingAnchor}>link</a>Problem
             </h2>
             <p className="reveal">
               Extreme hydrological events create an imbalanced regression problem. Most observations represent normal flow conditions, while the most important events are rare peaks.
@@ -100,7 +100,7 @@ export default function DeepFloodCaseStudy() {
             </p>
 
             <h2 id="data-method" className="reveal">
-              <a href="#data-method" className={styles.headingAnchor}>link</a>Data &amp; Method
+              <a target="_blank" rel="noopener noreferrer" href="#data-method" className={styles.headingAnchor}>link</a>Data &amp; Method
             </h2>
             <p className="reveal">
               Each prediction uses a seven-day input window of hydrometeorological observations. The model estimates streamflow on day <Math math="t" /> using meteorological observations available through day <Math math="t" /> and streamflow observations available before day <Math math="t" />.
@@ -147,7 +147,7 @@ export default function DeepFloodCaseStudy() {
             </blockquote>
 
             <h2 id="refinement" className="reveal">
-              <a href="#refinement" className={styles.headingAnchor}>link</a>Refinement
+              <a target="_blank" rel="noopener noreferrer" href="#refinement" className={styles.headingAnchor}>link</a>Refinement
             </h2>
             <p className="reveal">
               The continued work focused on controlling future data leakage risk, refining feature generation, enforcing chronological validation, testing peak-sensitive weighting, and evaluating reproducible artifacts.
@@ -166,7 +166,7 @@ export default function DeepFloodCaseStudy() {
             </p>
 
             <h2 id="validation" className="reveal">
-              <a href="#validation" className={styles.headingAnchor}>link</a>Validation
+              <a target="_blank" rel="noopener noreferrer" href="#validation" className={styles.headingAnchor}>link</a>Validation
             </h2>
             <p className="reveal">
               To prevent temporal leakage, evaluation enforces a strict chronological split:
@@ -212,7 +212,7 @@ export default function DeepFloodCaseStudy() {
             </div>
 
             <h2 id="results" className="reveal">
-              <a href="#results" className={styles.headingAnchor}>link</a>Results
+              <a target="_blank" rel="noopener noreferrer" href="#results" className={styles.headingAnchor}>link</a>Results
             </h2>
             <p className="reveal">
               Performance comparison across the 107-observation validation period:
@@ -286,7 +286,7 @@ export default function DeepFloodCaseStudy() {
             </p>
 
             <h2 id="interpretation" className="reveal">
-              <a href="#interpretation" className={styles.headingAnchor}>link</a>Interpretation
+              <a target="_blank" rel="noopener noreferrer" href="#interpretation" className={styles.headingAnchor}>link</a>Interpretation
             </h2>
             <p className="reveal">
               DeepFlood does not outperform persistence on every metric. Persistence achieves slightly lower MAE because streamflow often changes gradually between consecutive days, so the persistence assumption remains competitive under normal conditions.
@@ -296,7 +296,7 @@ export default function DeepFloodCaseStudy() {
             </p>
 
             <h2 id="limitations" className="reveal">
-              <a href="#limitations" className={styles.headingAnchor}>link</a>Limitations
+              <a target="_blank" rel="noopener noreferrer" href="#limitations" className={styles.headingAnchor}>link</a>Limitations
             </h2>
             <div className={`${styles.editorialTableWrapper} reveal`}>
               <table className={styles.editorialTable}>
@@ -336,7 +336,7 @@ export default function DeepFloodCaseStudy() {
             </div>
 
             <h2 id="artifact" className="reveal">
-              <a href="#artifact" className={styles.headingAnchor}>link</a>Artifact
+              <a target="_blank" rel="noopener noreferrer" href="#artifact" className={styles.headingAnchor}>link</a>Artifact
             </h2>
             <p className="reveal">
               Status: <strong>{DEEPFLOOD_PROJECT.status}</strong>

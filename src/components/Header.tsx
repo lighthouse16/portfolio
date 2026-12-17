@@ -25,25 +25,18 @@ export const Header = () => {
     return () => window.removeEventListener("scroll", update);
   }, []);
 
-  const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNav = () => {
     setOpen(false);
-    if (pathname === "/" && href.startsWith("#")) {
-      e.preventDefault();
-      const id = href.replace("#", "");
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-      window.history.replaceState(null, "", "/");
-    }
   };
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={`container ${styles.nav}`}>
-        <Link 
+        <Link target="_blank" rel="noopener noreferrer"
           href={pathname === "/" ? "#top" : "/#top"} 
           className={styles.logo} 
           aria-label="Home"
-          onClick={(e) => handleNav(e, "#top")}
+          onClick={handleNav}
         >
           <span className={styles.mark} aria-hidden="true">
             <i />
@@ -56,17 +49,17 @@ export const Header = () => {
 
         <nav id="primary-navigation" className={`${styles.links} ${open ? styles.open : ""}`} aria-label="Primary navigation">
           {links.map(([label, href]) => (
-            <Link 
+            <Link target="_blank" rel="noopener noreferrer"
               key={href} 
               href={pathname === "/" ? href : `/${href}`} 
-              onClick={(e) => handleNav(e, href)}
+              onClick={handleNav}
             >
               {label}
             </Link>
           ))}
         </nav>
 
-        <Link href="/contact" prefetch={false} className={styles.contact}>
+        <Link target="_blank" rel="noopener noreferrer" href="/contact" prefetch={false} className={styles.contact}>
           Let&apos;s work together <span aria-hidden="true">↗</span>
         </Link>
 

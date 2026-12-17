@@ -212,7 +212,7 @@ export const Projects = () => {
             const isActive = !orbit || index === active;
             return (
               <li key={slug} className={styles.slot} data-project={slug} data-active={isActive} aria-hidden={!isActive || undefined}>
-                <a href={href} className={styles.card} aria-label={`Open ${title}`} tabIndex={isActive ? undefined : -1}>
+                <a target="_blank" rel="noopener noreferrer" href={href} className={styles.card} aria-label={`Open ${title}`} tabIndex={isActive ? undefined : -1}>
                   <div className={styles.media}>
                     <Image src={image.src} alt={image.alt} width={image.width} height={image.height}
                       sizes="(max-width: 700px) calc(100vw - 32px), 500px" loading="eager" />

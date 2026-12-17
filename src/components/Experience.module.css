@@ -139,28 +139,28 @@
   background: #f2f4f6;
 }
 
-.wealthskeyCard.cardOpen {
-  padding-bottom: calc(clamp(26px, 3vw, 36px) + 34px + 16px);
+.metricsCard:not(.cardOpen) .cardFooter {
+  margin-top: 8px;
 }
 
-.wealthskeyCard.cardOpen .cardFooter {
+.metricsCard.cardOpen .cardFooter {
   margin-top: 0;
 }
 
-.wealthskeyCard .expanded {
+.metricsCard .expanded {
   margin-top: 28px;
 }
 
-.wealthskeyCard .detailsBody {
+.metricsCard .detailsBody {
   padding-top: 28px;
 }
 
-.wealthskeyCard .metrics {
+.metricsCard .metrics {
   margin-top: 24px;
   margin-bottom: 0;
 }
 
-.wealthskeyCard .metrics > div + div {
+.metricsCard .metrics > div + div {
   border: 0;
   padding: 0;
 }
@@ -265,11 +265,6 @@
   color: var(--muted);
 }
 
-.supporting strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
 .toggleCircle {
   width: 34px;
   height: 34px;
@@ -291,12 +286,6 @@
 
 .cardOpen .toggleCircle {
   background: rgba(17, 17, 17, 0.12);
-}
-
-.wealthskeyCard.cardOpen .toggleCircle {
-  position: absolute;
-  right: clamp(26px, 3vw, 36px);
-  bottom: clamp(26px, 3vw, 36px);
 }
 
 /* ── More experience control ── */
@@ -379,6 +368,7 @@
 }
 
 .additionalButton {
+  position: relative;
   width: 100%;
   display: flex;
   justify-content: space-between;
@@ -390,6 +380,29 @@
   text-align: left;
   cursor: pointer;
   transition: opacity 200ms var(--ease-out);
+}
+
+.additionalToggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.orgWebsite {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 0.4em;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+.orgWebsite:is(:hover, :focus-visible) {
+  color: var(--ink);
 }
 
 .additionalButton:hover .additionalOrg {
@@ -565,15 +578,6 @@
     border-radius: 22px;
   }
 
-  .wealthskeyCard.cardOpen {
-    padding-bottom: calc(24px + 36px + 16px);
-  }
-
-  .wealthskeyCard.cardOpen .toggleCircle {
-    right: 24px;
-    bottom: 24px;
-  }
-
   .cardTop {
     gap: 14px;
     justify-content: flex-start;
@@ -676,7 +680,10 @@
 
 .metricValue {
   margin: 0;
-  font: 500 1.5rem / 1.1 var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 550;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
 }
 
 .metricDetail {
@@ -685,10 +692,24 @@
   font-size: 0.85rem;
   line-height: 1.45;
 }
-.projects { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px 24px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
 .projects span { color: var(--muted); }
 .projectLinks { display: contents; }
-.wealthskeyProjects { justify-content: flex-start; }
+.projectContent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 34px;
+  gap: 12px 24px;
+}
 .wealthskeyProjects .projectLinks {
   display: flex;
   flex-wrap: wrap;

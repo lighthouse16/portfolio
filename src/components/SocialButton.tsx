@@ -25,7 +25,7 @@ export default function SocialButton() {
       <div className={styles.button}>
         <span className={styles.text}>Find me online</span>
         <div className={styles.icons}>
-          <a 
+          <a target="_blank" rel="noopener noreferrer"
             href="mailto:haidangtrih@gmail.com" 
             className={styles.iconLink}
             aria-label="Email"

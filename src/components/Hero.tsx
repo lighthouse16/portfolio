@@ -9,13 +9,6 @@ import styles from "./Hero.module.css";
 export const Hero = () => {
   const reduceMotion = useReducedMotion();
 
-  const handleExplore = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const el = document.getElementById("about");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-    window.history.replaceState(null, "", "/");
-  };
-
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-title">
       <div className={`container ${styles.frame}`}>
@@ -53,7 +46,7 @@ export const Hero = () => {
             className={styles.explore}
             variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.8 } } }}
           >
-            <Link href="/#about" aria-label="Explore about me" onClick={handleExplore}>
+            <Link target="_blank" rel="noopener noreferrer" href="/#about" aria-label="Explore about me">
               <span className={styles.exploreText}>Explore</span>
               <ArrowDown className={styles.exploreIcon} />
             </Link>

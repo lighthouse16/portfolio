@@ -18,9 +18,10 @@ interface PrimaryExperience {
   location?: string;
   color: "green" | "blue" | "yellow";
   org: string;
+  website?: string;
   role: string;
-  supportingStrong?: string;
   supportingText: string;
+  metrics?: { value: string; label: string; detail: string }[];
   details: string[];
   summary: string;
   projects?: { name: string; href: string }[];
@@ -29,6 +30,7 @@ interface PrimaryExperience {
 interface AdditionalExperience {
   id: string;
   org: string;
+  website?: string;
   role: string;
   period: string;
   detail: string;
@@ -36,19 +38,22 @@ interface AdditionalExperience {
 
 const primaryEntries: PrimaryExperience[] = [
   {
-    summary: "Contributed to a collaborative flood-modeling prototype during an intensive machine learning program.",
+    summary: "Completed an intensive machine learning program guided by researchers and engineers affiliated with MIT, Harvard, CERN, NVIDIA, and Ericsson Research.",
     projects: [{ name: "DeepFlood", href: "/projects/deepflood/" }],
     id: "seas",
     period: "Jul – Aug 2025",
     location: "Quảng Bình, Vietnam",
     color: "green",
     org: "Summer in Engineering and Applied Sciences (SEAS)",
-    role: "Participant · AI/ML Summer Program",
-    supportingStrong: "43 of 400+",
-    supportingText: "applicants selected",
+    website: "https://seas-cvn.com/about",
+    role: "Selected Participant · Applied Machine Learning",
+    supportingText: "",
     details: [
-      "Completed an intensive machine learning program adapted from MIT coursework, contributing to a collaborative flood-modeling prototype through exploratory data analysis, feature engineering, and temporal modeling.",
-      "Presented the project to an international panel and subsequently continued its development independently as DeepFlood.",
+      "Co-developed a machine learning prototype for flood prediction in Central Vietnam, presented research findings to an international panel, and subsequently advanced the project through independent research.",
+    ],
+    metrics: [
+      { value: "43 of 400+", label: "Applicants selected", detail: "Nationwide selection" },
+      { value: "39", label: "Engineered features", detail: "Independent research extension" },
     ],
   },
   {
@@ -59,8 +64,13 @@ const primaryEntries: PrimaryExperience[] = [
     location: "Hong Kong SAR",
     color: "blue",
     org: "Wealthskey Limited",
+    website: "https://www.wealthskey.io/",
     role: "Software Engineering Intern",
     supportingText: "",
+    metrics: [
+      { value: "+14.3 pp", label: "Language identification accuracy", detail: "42-sample multilingual model benchmark" },
+      { value: "2 → 1", label: "Post-payment activation steps", detail: "Simplified customer onboarding" },
+    ],
     details: [
       "Advanced customer onboarding, payment infrastructure, and multilingual AI capabilities across AI-mmi and Candyydate, while supporting mobile product expansion and infrastructure modernization.",
     ],
@@ -72,6 +82,7 @@ const primaryEntries: PrimaryExperience[] = [
     location: "Hong Kong",
     color: "yellow",
     org: "PolyU Micro Fund",
+    website: "https://www.polyu.edu.hk/kteo/entrepreneurship/funding_investment/polyu-micro-fund-scheme/",
     role: "STEM Pitch Platform · Project team",
     supportingText: "AI-assisted STEM education",
     details: [
@@ -85,6 +96,7 @@ const additionalEntries: AdditionalExperience[] = [
   {
     id: "symposium",
     org: "PolyU Symposium on Innovations for a Sustainable Future",
+    website: "https://www.polyu.edu.hk/sao/student-resources-and-support-section/residential-life/residential-education/event-highlights/polyu-hall-festival/symposium/",
     role: "Research Proposal Presenter",
     period: "Nov 2025",
     detail:
@@ -93,6 +105,7 @@ const additionalEntries: AdditionalExperience[] = [
   {
     id: "funix",
     org: "FUNiX",
+    website: "https://funix.edu.vn/",
     role: "Part-time Academic Mentor",
     period: "Nov 2023 – Oct 2025",
     detail:
@@ -101,6 +114,7 @@ const additionalEntries: AdditionalExperience[] = [
   {
     id: "tekmonk",
     org: "TekMonk Technology Academy",
+    website: "https://tekmonk.edu.vn/",
     role: "Project Collaborator & Mentor",
     period: "Jun 2025",
     detail:
@@ -114,6 +128,14 @@ const colorMap: Record<PrimaryExperience["color"], string> = {
   yellow: "var(--yellow)",
 };
 
+function OrganizationWebsite({ org, website }: { org: string; website: string }) {
+  return (
+    <a target="_blank" rel="noopener noreferrer" className={styles.orgWebsite} href={website} aria-label={`Official website for ${org}`}>
+      <ArrowUpRight size={14} aria-hidden="true" />
+    </a>
+  );
+}
+
 export const Experience = () => {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -122,6 +144,7 @@ export const Experience = () => {
   const refreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const restoreToggleFocus = useRef<string | null>(null);
   const [showMore, setShowMore] = useState(false);
   const [expandedExtraIds, setExpandedExtraIds] = useState<Record<string, boolean>>({});
 
@@ -254,6 +277,30 @@ export const Experience = () => {
                 setExpandedIds((prev) => ({ ...prev, [entry.id]: !prev[entry.id] }));
                 scheduleScrollRefresh();
               };
+              const toggleInProjects = Boolean(isOpen && entry.metrics && entry.projects);
+              const toggle = (
+                <button
+                  ref={(button) => {
+                    if (button && restoreToggleFocus.current === entry.id) {
+                      restoreToggleFocus.current = null;
+                      button.focus({ preventScroll: true });
+                    }
+                  }}
+                  type="button"
+                  className={styles.toggleCircle}
+                  onClick={(event) => {
+                    if (entry.metrics && entry.projects && document.activeElement === event.currentTarget) {
+                      restoreToggleFocus.current = entry.id;
+                    }
+                    toggleCard();
+                  }}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  aria-label={`${isOpen ? "Collapse" : "Expand"} ${entry.org}`}
+                >
+                  <ToggleIcon size={16} aria-hidden="true" />
+                </button>
+              );
 
               return (
                 <div
@@ -279,7 +326,7 @@ export const Experience = () => {
 
                   <div className={styles.cardSlot}>
                     <div
-                      className={`${styles.card} ${entry.id === "wealthskey" ? styles.wealthskeyCard : ""} ${isOpen ? styles.cardOpen : ""}`}
+                      className={`${styles.card} ${entry.metrics ? styles.metricsCard : ""} ${isOpen ? styles.cardOpen : ""}`}
                       onClick={(event) => {
                         if (event.target instanceof Element && event.target.closest("a, button")) return;
                         if (window.getSelection()?.type === "Range") return;
@@ -316,7 +363,10 @@ export const Experience = () => {
                           />
                         )}
                         <div className={styles.cardHeading}>
-                          <h3 className={styles.org}>{entry.org}</h3>
+                          <h3 className={styles.org}>
+                            {entry.org}
+                            {entry.website && <OrganizationWebsite org={entry.org} website={entry.website} />}
+                          </h3>
                           <p className={styles.role}>{entry.role}</p>
                         </div>
                       </div>
@@ -324,24 +374,10 @@ export const Experience = () => {
                       <p className={styles.summary}>{entry.summary}</p>
 
                       <div className={styles.cardFooter}>
-                        {(entry.supportingStrong || entry.supportingText) && (
-                          <p className={styles.supporting}>
-                            {entry.supportingStrong && (
-                              <><strong>{entry.supportingStrong}</strong>{" "}</>
-                            )}
-                            {entry.supportingText}
-                          </p>
+                        {entry.supportingText && (
+                          <p className={styles.supporting}>{entry.supportingText}</p>
                         )}
-                        <button
-                          type="button"
-                          className={styles.toggleCircle}
-                          onClick={toggleCard}
-                          aria-expanded={isOpen}
-                          aria-controls={panelId}
-                          aria-label={`${isOpen ? "Collapse" : "Expand"} ${entry.org}`}
-                        >
-                          <ToggleIcon size={16} aria-hidden="true" />
-                        </button>
+                        {!toggleInProjects && toggle}
                       </div>
 
                       <div
@@ -358,31 +394,31 @@ export const Experience = () => {
                               <p key={text}>{text}</p>
                             ))}
                           </div>
-                          {entry.id === "wealthskey" && (
+                          {entry.metrics && (
                             <div className={styles.metrics}>
-                              <div>
-                                <p className={styles.metricValue}>+14.3 pp</p>
-                                <p className={styles.metricHeading}>Language identification accuracy</p>
-                                <p className={styles.metricDetail}>42-sample multilingual model benchmark</p>
-                              </div>
-                              <div>
-                                <p className={styles.metricValue}>2 → 1</p>
-                                <p className={styles.metricHeading}>Post-payment activation steps</p>
-                                <p className={styles.metricDetail}>Simplified customer onboarding</p>
-                              </div>
+                              {entry.metrics.map(({ value, label, detail }) => (
+                                <div key={label}>
+                                  <p className={styles.metricValue}>{value}</p>
+                                  <p className={styles.metricHeading}>{label}</p>
+                                  <p className={styles.metricDetail}>{detail}</p>
+                                </div>
+                              ))}
                             </div>
                           )}
                           {entry.projects && (
-                            <div className={`${styles.projects} ${entry.id === "wealthskey" ? styles.wealthskeyProjects : ""}`}>
-                              <span>Associated projects</span>
-                              <div className={styles.projectLinks}>
-                                {entry.projects.map((project) => (
-                                  <Link key={project.href} href={project.href}>
-                                    {project.name}
-                                    <ArrowUpRight size={16} aria-hidden="true" />
-                                  </Link>
-                                ))}
+                            <div className={`${styles.projects} ${entry.id === "wealthskey" ? styles.wealthskeyProjects : styles.seasProjects}`}>
+                              <div className={styles.projectContent}>
+                                <span>Associated projects:</span>
+                                <div className={styles.projectLinks}>
+                                  {entry.projects.map((project) => (
+                                    <Link target="_blank" rel="noopener noreferrer" key={project.href} href={project.href}>
+                                      {project.name}
+                                      <ArrowUpRight size={16} aria-hidden="true" />
+                                    </Link>
+                                  ))}
+                                </div>
                               </div>
+                              {toggleInProjects && toggle}
                             </div>
                           )}
                         </div>
@@ -436,14 +472,7 @@ export const Experience = () => {
 
                 return (
                   <div key={item.id} className={styles.additionalRow}>
-                    <button
-                      type="button"
-                      className={styles.additionalButton}
-                      onClick={() => toggleExtra(item.id)}
-                      aria-expanded={isDetailOpen}
-                      aria-controls={detailId}
-                      tabIndex={showMore ? 0 : -1}
-                    >
+                    <div className={styles.additionalButton}>
                       <div className={styles.additionalLead}>
                         <span
                           className={styles.additionalBrand}
@@ -480,7 +509,10 @@ export const Experience = () => {
                           )}
                         </span>
                         <div className={styles.additionalMain}>
-                          <h3 className={styles.additionalOrg}>{item.org}</h3>
+                          <h3 className={styles.additionalOrg}>
+                            {item.org}
+                            {item.website && <OrganizationWebsite org={item.org} website={item.website} />}
+                          </h3>
                           <p className={styles.additionalRole}>{item.role}</p>
                         </div>
                       </div>
@@ -497,7 +529,16 @@ export const Experience = () => {
                           aria-hidden="true"
                         />
                       </div>
-                    </button>
+                      <button
+                        type="button"
+                        className={styles.additionalToggle}
+                        onClick={() => toggleExtra(item.id)}
+                        aria-expanded={isDetailOpen}
+                        aria-controls={detailId}
+                        aria-label={`${isDetailOpen ? "Collapse" : "Expand"} ${item.org}`}
+                        tabIndex={showMore ? 0 : -1}
+                      />
+                    </div>
 
                     <div
                       id={detailId}
