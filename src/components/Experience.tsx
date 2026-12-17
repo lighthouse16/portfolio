@@ -2,11 +2,12 @@
 
 import { useRef, useState, useCallback, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Plus, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Plus, Minus, ChevronDown } from "lucide-react";
 import styles from "./Experience.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -21,6 +22,8 @@ interface PrimaryExperience {
   supportingStrong?: string;
   supportingText: string;
   details: string[];
+  summary: string;
+  projects?: { name: string; href: string }[];
 }
 
 interface AdditionalExperience {
@@ -33,6 +36,8 @@ interface AdditionalExperience {
 
 const primaryEntries: PrimaryExperience[] = [
   {
+    summary: "Contributed to a collaborative flood-modeling prototype during an intensive machine learning program.",
+    projects: [{ name: "DeepFlood", href: "/projects/deepflood/" }],
     id: "seas",
     period: "Jul – Aug 2025",
     location: "Quảng Bình, Vietnam",
@@ -47,6 +52,8 @@ const primaryEntries: PrimaryExperience[] = [
     ],
   },
   {
+    summary: "Contributed to payment workflows, applied AI integration and release reliability.",
+    projects: [{ name: "AI-mmi", href: "/projects/ai-mmi/" }, { name: "Candyydate", href: "/projects/candyydate/" }],
     id: "wealthskey",
     period: "May – Aug 2026",
     location: "Hong Kong SAR",
@@ -62,6 +69,7 @@ const primaryEntries: PrimaryExperience[] = [
     ],
   },
   {
+    summary: "Collaborated on an AI-assisted STEM education concept for the PolyU Micro Fund.",
     id: "micro-fund",
     period: "Nov 2026",
     location: "Hong Kong",
@@ -133,14 +141,6 @@ export const Experience = () => {
       if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current);
     };
   }, []);
-
-  const togglePrimary = useCallback(
-    (id: string) => {
-      setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
-      scheduleScrollRefresh();
-    },
-    [scheduleScrollRefresh]
-  );
 
   const toggleMore = useCallback(() => {
     setShowMore((prev) => {
@@ -249,15 +249,19 @@ export const Experience = () => {
           <div ref={spineRef} className={styles.spine} aria-hidden="true" />
 
           <div className={styles.rows}>
-            {primaryEntries.map((entry, index) => {
+            {primaryEntries.map((entry) => {
               const isOpen = Boolean(expandedIds[entry.id]);
-              const side = index % 2 === 0 ? "left" : "right";
+              const ToggleIcon = isOpen ? Minus : Plus;
               const panelId = `exp-panel-${entry.id}`;
+              const toggleCard = () => {
+                setExpandedIds((prev) => ({ ...prev, [entry.id]: !prev[entry.id] }));
+                scheduleScrollRefresh();
+              };
 
               return (
                 <div
                   key={entry.id}
-                  className={`${styles.row} ${styles[side]}`}
+                  className={styles.row}
                   data-exp-row
                 >
                   <div
@@ -277,12 +281,13 @@ export const Experience = () => {
                   </div>
 
                   <div className={styles.cardSlot}>
-                    <button
-                      type="button"
+                    <div
                       className={`${styles.card} ${isOpen ? styles.cardOpen : ""}`}
-                      onClick={() => togglePrimary(entry.id)}
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
+                      onClick={(event) => {
+                        if (event.target instanceof Element && event.target.closest("a, button")) return;
+                        if (window.getSelection()?.type === "Range") return;
+                        toggleCard();
+                      }}
                     >
                       <div className={styles.cardTop}>
                         {entry.id === "seas" ? (
@@ -319,40 +324,74 @@ export const Experience = () => {
                         </div>
                       </div>
 
+                      <p className={styles.summary}>{entry.summary}</p>
+
+                      <div className={styles.cardFooter}>
+                        <p className={styles.supporting}>
+                          {entry.supportingStrong && (
+                            <><strong>{entry.supportingStrong}</strong>{" "}</>
+                          )}
+                          {entry.supportingText}
+                        </p>
+                        <button
+                          type="button"
+                          className={styles.toggleCircle}
+                          onClick={toggleCard}
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          aria-label={`${isOpen ? "Collapse" : "Expand"} ${entry.org}`}
+                        >
+                          <ToggleIcon size={16} aria-hidden="true" />
+                        </button>
+                      </div>
+
                       <div
                         id={panelId}
+                        inert={!isOpen}
                         className={`${styles.expandable} ${
                           isOpen ? styles.expanded : ""
                         }`}
                         onTransitionEnd={handleTransitionEnd}
                       >
                         <div className={styles.expandableInner}>
+                          {entry.id === "wealthskey" && (
+                            <div className={styles.metrics}>
+                              <div>
+                                <p className={styles.metricHeading}>
+                                  <span className={styles.metricValue}>2</span>
+                                  <span>Payment journeys</span>
+                                </p>
+                                <p className={styles.metricDetail}>Visa assistance · Event booking</p>
+                              </div>
+                              <div>
+                                <p className={styles.metricHeading}>
+                                  <span className={styles.metricValue}>4</span>
+                                  <span>Release-critical workflows validated</span>
+                                </p>
+                                <p className={styles.metricDetail}>Payment · Profile · Voice chat · Rollback</p>
+                              </div>
+                            </div>
+                          )}
                           <div className={styles.detailsBody}>
                             {entry.details.map((text) => (
                               <p key={text}>{text}</p>
                             ))}
                           </div>
+                          {entry.projects && (
+                            <div className={styles.projects}>
+                              <span>Associated projects</span>
+                              {entry.projects.map((project) => (
+                                <Link key={project.href} href={project.href}>
+                                  {project.name}
+                                  <ArrowUpRight size={16} aria-hidden="true" />
+                                </Link>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       </div>
 
-                      <div className={styles.cardFooter}>
-                        <p className={styles.supporting}>
-                          {entry.supportingStrong && (
-                            <>
-                              <strong>{entry.supportingStrong}</strong>{" "}
-                            </>
-                          )}
-                          {entry.supportingText}
-                        </p>
-                        <span className={styles.toggleCircle} aria-hidden="true">
-                          <Plus
-                            size={16}
-                            strokeWidth={1.85}
-                            className={styles.toggleIcon}
-                          />
-                        </span>
-                      </div>
-                    </button>
+                    </div>
                   </div>
                 </div>
               );

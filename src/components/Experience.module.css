@@ -29,14 +29,17 @@
 
 /* ── Timeline container ── */
 .timeline {
+  --date-width: clamp(132px, 15vw, 200px);
+  --marker-width: clamp(44px, 5vw, 64px);
+  --marker-top: 36px;
   position: relative;
 }
 
 .spineTrack,
 .spine {
   position: absolute;
-  left: 50%;
-  top: 40px;
+  left: calc(var(--date-width) + var(--marker-width) / 2);
+  top: var(--marker-top);
   bottom: 20px;
   width: 1px;
   translate: -50% 0;
@@ -58,11 +61,11 @@
   gap: clamp(36px, 5vw, 60px);
 }
 
-/* ── Row (alternating desktop grid) ── */
+/* ── Timeline row ── */
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(52px, 6vw, 80px) minmax(0, 1fr);
+  grid-template-columns: var(--date-width) var(--marker-width) minmax(0, 1fr);
   align-items: start;
 }
 
@@ -70,7 +73,7 @@
   grid-column: 2;
   grid-row: 1;
   justify-self: center;
-  margin-top: 38px;
+  margin-top: calc(var(--marker-top) - 5px);
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -80,32 +83,12 @@
   z-index: 2;
 }
 
-.left .cardSlot {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.left .metaSlot {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: start;
-  text-align: left;
-}
-
-.right .cardSlot {
-  grid-column: 3;
-  grid-row: 1;
-}
-
-.right .metaSlot {
+.metaSlot {
   grid-column: 1;
   grid-row: 1;
   justify-self: end;
   text-align: right;
-}
-
-.metaSlot {
-  padding-top: 31px;
+  padding-top: calc(var(--marker-top) - 0.66rem);
   min-width: 0;
 }
 
@@ -127,6 +110,8 @@
 
 /* ── Primary card ── */
 .cardSlot {
+  grid-column: 3;
+  grid-row: 1;
   min-width: 0;
 }
 
@@ -280,20 +265,13 @@
   background: rgba(17, 17, 17, 0.12);
 }
 
-.toggleIcon {
-  transition: transform 260ms var(--ease-out);
-}
-
-.cardOpen .toggleIcon {
-  transform: rotate(45deg);
-}
-
 /* ── More experience control ── */
 .moreControl {
   position: relative;
   z-index: 2;
   display: flex;
   justify-content: center;
+  padding-inline-start: calc(var(--date-width) + var(--marker-width));
   margin-top: clamp(36px, 5vw, 56px);
 }
 
@@ -530,8 +508,7 @@
     box-shadow: 0 0 0 4px var(--white);
   }
 
-  .left .metaSlot,
-  .right .metaSlot {
+  .metaSlot {
     grid-column: 2;
     grid-row: 1;
     justify-self: start;
@@ -539,10 +516,13 @@
     padding-top: 0;
   }
 
-  .left .cardSlot,
-  .right .cardSlot {
+  .cardSlot {
     grid-column: 2;
     grid-row: 2;
+  }
+
+  .moreControl {
+    padding-inline-start: 40px;
   }
 
   .card {
@@ -620,7 +600,6 @@
   .card,
   .expandable,
   .toggleCircle,
-  .toggleIcon,
   .moreButton,
   .moreChevron,
   .additionalCollapse,
@@ -631,4 +610,60 @@
   .additionalDetailWrap {
     transition: none;
   }
+}
+.summary { margin-top: 24px; color: var(--ink); font-size: 1rem; line-height: 1.5; }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metrics > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+
+.metricHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.metricValue {
+  font: 500 1.5rem / 1.1 var(--font-mono);
+}
+
+.metricDetail {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.projects { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.projects span { color: var(--muted); }
+.projects a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.projects a svg {
+  flex: none;
+  color: var(--link-blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projects a svg { transition: translate 180ms var(--ease-out); }
+  .projects a:is(:hover, :focus-visible) svg { translate: 2px -2px; }
+}
+.toggleCircle { border: 0; cursor: pointer; }
+@media (max-width: 600px) {
+  .metrics { grid-template-columns: 1fr; }
+  .metrics > div + div { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0; }
 }
