@@ -18,10 +18,11 @@ interface PrimaryExperience {
   location?: string;
   color: "green" | "blue" | "yellow";
   org: string;
+  orgQualifier?: string;
   website?: string;
   role: string;
   supportingText: string;
-  metrics?: { value: string; label: string; detail: string }[];
+  metrics?: { value: string; label: string; detail: string; href?: string }[];
   details: string[];
   summary: string;
   projects?: { name: string; href: string }[];
@@ -76,18 +77,26 @@ const primaryEntries: PrimaryExperience[] = [
     ],
   },
   {
-    summary: "Collaborated on an AI-assisted STEM education concept for the PolyU Micro Fund.",
-    id: "micro-fund",
-    period: "Nov 2026",
-    location: "Hong Kong",
+    summary: "Lead the technical development of a bilingual AI-powered EdTech platform, bridging STEM education and presentation skills.",
+    id: "stem-pitch",
+    period: "Oct 2026 – Present",
+    location: "Hong Kong SAR",
     color: "yellow",
-    org: "PolyU Micro Fund",
-    website: "https://www.polyu.edu.hk/kteo/entrepreneurship/funding_investment/polyu-micro-fund-scheme/",
-    role: "STEM Pitch Platform · Project team",
-    supportingText: "AI-assisted STEM education",
+    org: "STEM Pitch",
+    orgQualifier: "Early-stage Startup",
+    role: "Technical Lead",
+    supportingText: "",
     details: [
-      "Collaborated on the STEM Pitch Platform team, proposing an AI-assisted STEM education concept built around interactive video-based pitch evaluation and AI chatbot guidance.",
-      "Selected as a Category A Semi-Final Winner in the PolyU Micro Fund 2026/27 (Cohort 1), advancing through pitch-deck evaluation.",
+      "Define product architecture, MVP strategy and AI-powered assessment workflows, translating educational requirements into a scalable, cost-efficient platform.",
+    ],
+    metrics: [
+      {
+        value: "HK$20,000",
+        label: "Startup funding awarded",
+        detail: "PolyU Micro Fund 2026/27",
+        href: "https://www.polyu.edu.hk/kteo/entrepreneurship/funding_investment/polyu-micro-fund-scheme/",
+      },
+      { value: "150", label: "Target MVP capacity", detail: "Students at pilot scale" },
     ],
   },
 ];
@@ -352,19 +361,22 @@ export const Experience = () => {
                             className={styles.cardLogo}
                             aria-hidden="true"
                           />
-                        ) : (
+                        ) : entry.id === "stem-pitch" ? (
                           <Image
-                            src="/micro-fund-logo.svg"
+                            src="/stem-pitch-logo.png"
                             alt=""
-                            width={84}
-                            height={22}
-                            className={`${styles.cardLogo} ${styles.cardLogoMicroFund}`}
+                            width={52}
+                            height={52}
+                            className={styles.cardLogo}
                             aria-hidden="true"
                           />
-                        )}
+                        ) : null}
                         <div className={styles.cardHeading}>
                           <h3 className={styles.org}>
                             {entry.org}
+                            {entry.orgQualifier && (
+                              <span className={styles.orgQualifier}> · {entry.orgQualifier}</span>
+                            )}
                             {entry.website && <OrganizationWebsite org={entry.org} website={entry.website} />}
                           </h3>
                           <p className={styles.role}>{entry.role}</p>
@@ -373,7 +385,7 @@ export const Experience = () => {
 
                       <p className={styles.summary}>{entry.summary}</p>
 
-                      <div className={styles.cardFooter}>
+                      <div className={`${styles.cardFooter} ${isOpen && entry.metrics && !entry.projects ? styles.footerAfterDetails : ""}`}>
                         {entry.supportingText && (
                           <p className={styles.supporting}>{entry.supportingText}</p>
                         )}
@@ -396,11 +408,18 @@ export const Experience = () => {
                           </div>
                           {entry.metrics && (
                             <div className={styles.metrics}>
-                              {entry.metrics.map(({ value, label, detail }) => (
+                              {entry.metrics.map(({ value, label, detail, href }) => (
                                 <div key={label}>
                                   <p className={styles.metricValue}>{value}</p>
                                   <p className={styles.metricHeading}>{label}</p>
-                                  <p className={styles.metricDetail}>{detail}</p>
+                                  <p className={styles.metricDetail}>
+                                    {href ? (
+                                      <a className={styles.metricLink} href={href} target="_blank" rel="noopener noreferrer">
+                                        {detail}
+                                        <ArrowUpRight size={14} aria-hidden="true" />
+                                      </a>
+                                    ) : detail}
+                                  </p>
                                 </div>
                               ))}
                             </div>

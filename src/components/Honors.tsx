@@ -16,6 +16,17 @@ interface HonorGroup {
 
 const honorGroups: HonorGroup[] = [
   {
+    category: "Academic Excellence",
+    items: [
+      {
+        title: "PolyU Academic Entry Scholarship",
+        details: ["The Hong Kong Polytechnic University"],
+        outcome: "Full-ride",
+        date: "2025\u20132029",
+      },
+    ],
+  },
+  {
     category: "Innovation & Entrepreneurship",
     items: [
       {
@@ -56,17 +67,6 @@ const honorGroups: HonorGroup[] = [
         title: "Newton Spark Young Informatics Olympiad",
         outcome: "Finalist",
         date: "2025",
-      },
-    ],
-  },
-  {
-    category: "Academic Excellence",
-    items: [
-      {
-        title: "PolyU Academic Entry Scholarship",
-        details: ["The Hong Kong Polytechnic University"],
-        outcome: "Full-ride",
-        date: "2025\u20132029",
       },
     ],
   },

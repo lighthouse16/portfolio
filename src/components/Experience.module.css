@@ -147,6 +147,11 @@
   margin-top: 0;
 }
 
+.metricsCard.cardOpen .footerAfterDetails {
+  order: 1;
+  margin-top: 12px;
+}
+
 .metricsCard .expanded {
   margin-top: 28px;
 }
@@ -188,12 +193,6 @@
   margin-top: 0;
 }
 
-.cardLogoMicroFund {
-  width: 110px;
-  height: 29px;
-  margin-top: 5px;
-}
-
 .cardHeading {
   flex: 1;
   min-width: 0;
@@ -206,6 +205,10 @@
   letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;
+}
+
+.orgQualifier {
+  font-weight: 450;
 }
 
 .role {
@@ -595,12 +598,6 @@
     margin-top: 0;
   }
 
-  .cardLogoMicroFund {
-    width: 90px;
-    height: 22px;
-    margin-top: 4px;
-  }
-
   .cardFooter {
     margin-top: 22px;
   }
@@ -692,6 +689,16 @@
   font-size: 0.85rem;
   line-height: 1.45;
 }
+.metricLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metricLink:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
 .projects {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
