@@ -1,28 +1,17 @@
 "use client";
 
-import { KeyboardEvent, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  Braces,
-  BrainCircuit,
-  Database,
-  Languages,
-  Activity,
-  Search,
-  MessageCircle,
-  type LucideIcon,
-} from "lucide-react";
+import { Activity, Database, MessageCircle, Search, type LucideIcon } from "lucide-react";
 import styles from "./Skills.module.css";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type SkillGroup = {
   id: string;
   label: string;
-  accent: string;
-  icon: LucideIcon;
   items: { name: string; note: string; devicon?: string; simpleicon?: string; src?: string; Lucide?: LucideIcon }[];
 };
 
@@ -30,8 +19,6 @@ const groups: SkillGroup[] = [
   {
     id: "programming",
     label: "Programming",
-    accent: "var(--blue)",
-    icon: Braces,
     items: [
       { name: "Python", note: "ML & backend", devicon: "python" },
       { name: "TypeScript", note: "Web & application dev", devicon: "typescript" },
@@ -44,8 +31,6 @@ const groups: SkillGroup[] = [
   {
     id: "ml-data",
     label: "ML & Data",
-    accent: "var(--red)",
-    icon: BrainCircuit,
     items: [
       { name: "TensorFlow / Keras", note: "Neural networks", devicon: "tensorflow" },
       { name: "Scikit-learn", note: "Classical ML & evaluation", devicon: "scikitlearn" },
@@ -57,8 +42,6 @@ const groups: SkillGroup[] = [
   {
     id: "systems",
     label: "Systems",
-    accent: "var(--green)",
-    icon: Database,
     items: [
       { name: "PostgreSQL", note: "Relational database", devicon: "postgresql" },
       { name: "pgvector", note: "Vector retrieval", Lucide: Search },
@@ -72,8 +55,6 @@ const groups: SkillGroup[] = [
   {
     id: "languages",
     label: "Languages",
-    accent: "var(--yellow)",
-    icon: Languages,
     items: [
       { name: "English", note: "IELTS 7.5", Lucide: MessageCircle },
       { name: "Vietnamese", note: "Native", Lucide: MessageCircle },
@@ -84,119 +65,74 @@ const groups: SkillGroup[] = [
 
 export const Skills = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const indicatorRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  useGSAP(
-    () => {
-      const stage = stageRef.current;
-      if (!stage) return;
+  useGSAP(() => {
+    const section = sectionRef.current;
+    if (!section) return;
 
-      const panels = gsap.utils.toArray<HTMLElement>("[data-skill-panel]", stage);
-      const progress = stage.querySelector<HTMLElement>("[data-skill-progress]");
-      const mm = gsap.matchMedia();
+    const media = gsap.matchMedia();
+    media.add("(min-width: 861px) and (prefers-reduced-motion: no-preference)", () => {
+      const syncTab = ({ progress }: ScrollTrigger) => {
+        setActiveIndex(Math.min(Math.floor(progress * groups.length), groups.length - 1));
+      };
 
-      mm.add("(min-width: 861px) and (prefers-reduced-motion: no-preference)", () => {
-        gsap.set(panels, { autoAlpha: 0, y: 24, pointerEvents: "none" });
-        gsap.set(panels[0], { autoAlpha: 1, y: 0, pointerEvents: "auto" });
-
-        // Position indicator under active tab initially
-        const firstTab = tabRefs.current[0];
-        if (firstTab && indicatorRef.current) {
-          gsap.set(indicatorRef.current, {
-            x: firstTab.offsetLeft,
-            y: firstTab.offsetTop,
-            width: firstTab.offsetWidth,
-            height: firstTab.offsetHeight,
-          });
-        }
-
-        const N = groups.length - 1;
-        const timeline = gsap.timeline({ paused: true });
-        for (let i = 0; i < N; i++) {
-          const switchTime = i + 1;
-          timeline
-            .to(panels[i], { autoAlpha: 0, y: -20, pointerEvents: "none", duration: 0.2 }, switchTime - 0.2)
-            .to(panels[i + 1], { autoAlpha: 1, y: 0, pointerEvents: "auto", duration: 0.2 }, switchTime);
-        }
-
-        triggerRef.current = ScrollTrigger.create({
-          id: "skills-tabs",
-          trigger: sectionRef.current,
-          start: () => {
-            const sm = parseFloat(window.getComputedStyle(sectionRef.current!).scrollMarginTop) || 0;
-            return `top ${sm + 92}px`;
-          },
-          end: () => `+=${window.innerHeight * 1.2}`,
-          pin: true,
-          scrub: 0.5,
-          animation: timeline,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const t = self.progress * (groups.length - 1);
-            let next = 0;
-            if (t >= 2.9) next = 3;
-            else if (t >= 1.9) next = 2;
-            else if (t >= 0.9) next = 1;
-
-            tabRefs.current.forEach((tab, idx) => {
-              if (!tab) return;
-              if (idx === next) {
-                tab.classList.add(styles.tabActive);
-                tab.setAttribute("aria-selected", "true");
-
-                if (indicatorRef.current) {
-                  gsap.to(indicatorRef.current, {
-                    x: tab.offsetLeft,
-                    y: tab.offsetTop,
-                    width: tab.offsetWidth,
-                    height: tab.offsetHeight,
-                    duration: 0.25,
-                    ease: "power2.out",
-                    overwrite: "auto",
-                  });
-                }
-              } else {
-                tab.classList.remove(styles.tabActive);
-                tab.setAttribute("aria-selected", "false");
-              }
-            });
-
-            if (progress) gsap.set(progress, { scaleX: self.progress });
-          },
-        });
-
-        return () => {
-          triggerRef.current = null;
-        };
+      triggerRef.current = ScrollTrigger.create({
+        id: "skills-tabs",
+        trigger: section,
+        start: () => `top ${92 + parseFloat(getComputedStyle(section).scrollMarginTop)}px`,
+        end: () => `+=${window.innerHeight * 1.2}`,
+        pin: true,
+        refreshPriority: 1,
+        onUpdate: syncTab,
+        onRefresh: syncTab,
       });
 
-      mm.add("(max-width: 860px), (prefers-reduced-motion: reduce)", () => {
-        gsap.set(panels, { clearProps: "all" });
-        if (progress) gsap.set(progress, { clearProps: "all" });
-      });
+      return () => { triggerRef.current = null; };
+    });
 
-      return () => mm.revert();
-    },
-    { scope: sectionRef }
-  );
+    return () => media.revert();
+  }, { scope: sectionRef });
 
-  const selectTab = (index: number) => {
-    const trigger = triggerRef.current;
-    if (trigger) {
-      const target = trigger.start + (trigger.end - trigger.start) * (index / (groups.length - 1));
-      window.scrollTo({ top: target, behavior: "smooth" });
-      return;
-    }
+  useEffect(() => {
+    if (!triggerRef.current) ScrollTrigger.refresh(true);
+  }, [activeIndex]);
 
+  useLayoutEffect(() => {
+    const indicator = indicatorRef.current;
+    const tab = tabRefs.current[activeIndex];
+    if (!indicator || !tab) return;
+
+    const positionIndicator = () => {
+      const tabs = indicator.parentElement;
+      if (!tabs) return;
+      const tabRect = tab.getBoundingClientRect();
+      const tabsRect = tabs.getBoundingClientRect();
+      indicator.style.setProperty("--indicator-x", `${tabRect.left - tabsRect.left + tabRect.width / 2}px`);
+      indicator.style.setProperty("--indicator-y", `${tabRect.bottom - tabsRect.top - 7}px`);
+      indicator.dataset.ready = "true";
+    };
+
+    positionIndicator();
+    const observer = new ResizeObserver(positionIndicator);
+    if (indicator.parentElement) observer.observe(indicator.parentElement);
+    tabRefs.current.forEach((button) => { if (button) observer.observe(button); });
+    return () => observer.disconnect();
+  }, [activeIndex]);
+
+  function selectTab(index: number) {
     setActiveIndex(index);
-    setTimeout(() => {
-      document.getElementById(`skills-panel-${groups[index].id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 10);
-  };
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+
+    const progress = (index + 0.5) / groups.length;
+    const top = trigger.start + (trigger.end - trigger.start) * progress;
+    window.scrollTo({ top, behavior: "instant" });
+    ScrollTrigger.update();
+  }
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next = index;
@@ -207,33 +143,30 @@ export const Skills = () => {
     else return;
 
     event.preventDefault();
-    tabRefs.current[next]?.focus();
+    tabRefs.current[next]?.focus({ preventScroll: true });
     selectTab(next);
   };
 
   return (
-    <section id="skills" ref={sectionRef} className={styles.section} aria-labelledby="skills-title">
-      <div className={`container ${styles.header}`}>
-        <p className="eyebrow">02 / Skills</p>
-        <h2 id="skills-title" className={styles.title}>
-          How I <span>build.</span>
-        </h2>
-      </div>
+    <section ref={sectionRef} id="skills" className={styles.section} aria-labelledby="skills-title">
+      <div className={`container ${styles.layout}`}>
+        <div className={styles.header}>
+          <p className="eyebrow">02 / Skills</p>
+          <h2 id="skills-title" className={styles.title}>
+            How I <span>build.</span>
+          </h2>
+        </div>
 
-      <div ref={stageRef} className={`container ${styles.stage}`}>
-        <div className={styles.tabRail}>
+        <div className={styles.stage}>
           <div className={styles.tabs} role="tablist" aria-label="Skill groups">
-            <div className={styles.tabIndicator} ref={indicatorRef} />
             {groups.map((group, index) => {
-              const Icon = group.icon;
               const active = index === activeIndex;
               return (
                 <button
                   key={group.id}
                   ref={(node) => { tabRefs.current[index] = node; }}
                   id={`skills-tab-${group.id}`}
-                  className={`${styles.tab} ${active ? styles.tabActive : ""}`}
-                  style={{ "--accent": group.accent } as React.CSSProperties}
+                  className={styles.tab}
                   type="button"
                   role="tab"
                   aria-selected={active}
@@ -242,35 +175,27 @@ export const Skills = () => {
                   onClick={() => selectTab(index)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                 >
-                  <span className={styles.tabNumber}>0{index + 1}</span>
-                  <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-                  <span>{group.label}</span>
+                  {group.label}
                 </button>
               );
             })}
+            <span ref={indicatorRef} className={styles.tabIndicator} aria-hidden="true" />
           </div>
-          <div className={styles.progressTrack} aria-hidden="true">
-            <span data-skill-progress className={styles.progressFill} />
-          </div>
-        </div>
 
-        <div className={styles.panelStack}>
-          {groups.map((group, groupIndex) => {
-            return (
+          <div className={styles.panels}>
+            {groups.map((group, index) => (
               <article
                 key={group.id}
                 id={`skills-panel-${group.id}`}
-                className={styles.panel}
-                style={{ "--accent": group.accent } as React.CSSProperties}
                 role="tabpanel"
                 aria-labelledby={`skills-tab-${group.id}`}
-                aria-hidden={groupIndex !== activeIndex}
-                data-skill-panel
+                hidden={index !== activeIndex}
+                tabIndex={index === activeIndex ? 0 : -1}
               >
-                <div className={styles.skillGrid}>
+                <ul className={styles.skillList} role="list">
                   {group.items.map((item) => (
-                    <div key={item.name} className={styles.skillItem}>
-                      <div className={styles.itemLogo} aria-hidden="true">
+                    <li key={item.name} className={styles.skillItem}>
+                      <span className={styles.itemLogo} aria-hidden="true">
                         {item.src ? (
                           <img src={item.src} alt="" loading="lazy" />
                         ) : item.devicon ? (
@@ -280,15 +205,15 @@ export const Skills = () => {
                         ) : item.Lucide ? (
                           <item.Lucide strokeWidth={1.75} />
                         ) : null}
-                      </div>
+                      </span>
                       <strong>{item.name}</strong>
-                      <span>{item.note}</span>
-                    </div>
+                      <span className={styles.note}>{item.note}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </article>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>

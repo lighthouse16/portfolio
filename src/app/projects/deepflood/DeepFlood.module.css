@@ -222,7 +222,6 @@
   text-align: center;
   color: var(--muted);
   font-size: 0.9rem;
-  user-select: none;
   margin: -4px 0;
 }
 
@@ -262,7 +261,6 @@
 .diagramArrow {
   color: var(--muted);
   font-size: 0.95rem;
-  user-select: none;
   flex-shrink: 0;
 }
 

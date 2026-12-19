@@ -6,7 +6,6 @@
   align-items: center;
   flex-wrap: nowrap;
   outline: none;
-  user-select: none;
 }
 
 .word {
@@ -18,7 +17,6 @@
   cursor: pointer;
   transition: filter 0.3s ease, color 0.3s ease;
   outline: none;
-  user-select: none;
 }
 
 .word.active {

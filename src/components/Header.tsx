@@ -32,7 +32,7 @@ export const Header = () => {
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}>
       <div className={`container ${styles.nav}`}>
-        <Link target="_blank" rel="noopener noreferrer"
+        <Link
           href={pathname === "/" ? "#top" : "/#top"} 
           className={styles.logo} 
           aria-label="Home"
@@ -49,7 +49,7 @@ export const Header = () => {
 
         <nav id="primary-navigation" className={`${styles.links} ${open ? styles.open : ""}`} aria-label="Primary navigation">
           {links.map(([label, href]) => (
-            <Link target="_blank" rel="noopener noreferrer"
+            <Link
               key={href} 
               href={pathname === "/" ? href : `/${href}`} 
               onClick={handleNav}
@@ -59,7 +59,7 @@ export const Header = () => {
           ))}
         </nav>
 
-        <Link target="_blank" rel="noopener noreferrer" href="/contact" prefetch={false} className={styles.contact}>
+        <Link href="/contact" prefetch={false} className={styles.contact}>
           Let&apos;s work together <span aria-hidden="true">↗</span>
         </Link>
 

@@ -34,6 +34,7 @@ interface AdditionalExperience {
   website?: string;
   role: string;
   period: string;
+  location: string;
   detail: string;
 }
 
@@ -108,8 +109,9 @@ const additionalEntries: AdditionalExperience[] = [
     website: "https://www.polyu.edu.hk/sao/student-resources-and-support-section/residential-life/residential-education/event-highlights/polyu-hall-festival/symposium/",
     role: "Research Proposal Presenter",
     period: "Nov 2025",
+    location: "Hong Kong",
     detail:
-      "Hong Kong · Proposed an EdTech framework combining adaptive spaced repetition and quantitative learning analytics for STEM retention, defending methodology and feasibility before a faculty research panel.",
+      "Proposed an EdTech framework combining adaptive spaced repetition and quantitative learning analytics for STEM retention, defending methodology and feasibility before a faculty research panel.",
   },
   {
     id: "funix",
@@ -117,8 +119,9 @@ const additionalEntries: AdditionalExperience[] = [
     website: "https://funix.edu.vn/",
     role: "Part-time Academic Mentor",
     period: "Nov 2023 – Oct 2025",
+    location: "Remote",
     detail:
-      "Remote · Mentored learners in mathematics and programming fundamentals, reviewed assignments for logic errors, and provided structured feedback on algorithms and data structures.",
+      "Mentored learners in mathematics and programming fundamentals, reviewed assignments for logic errors, and provided structured feedback on algorithms and data structures.",
   },
   {
     id: "tekmonk",
@@ -126,8 +129,9 @@ const additionalEntries: AdditionalExperience[] = [
     website: "https://tekmonk.edu.vn/",
     role: "Project Collaborator & Mentor",
     period: "Jun 2025",
+    location: "Vietnam",
     detail:
-      "Vietnam · Facilitated hands-on sessions in programming, AI, product design, and presentation, guiding students from ideation through technical implementation.",
+      "Facilitated hands-on sessions in programming, AI, product design, and presentation, guiding students from ideation through technical implementation.",
   },
 ];
 
@@ -430,7 +434,7 @@ export const Experience = () => {
                                 <span>Associated projects:</span>
                                 <div className={styles.projectLinks}>
                                   {entry.projects.map((project) => (
-                                    <Link target="_blank" rel="noopener noreferrer" key={project.href} href={project.href}>
+                                    <Link key={project.href} href={project.href}>
                                       {project.name}
                                       <ArrowUpRight size={16} aria-hidden="true" />
                                     </Link>
@@ -491,7 +495,14 @@ export const Experience = () => {
 
                 return (
                   <div key={item.id} className={styles.additionalRow}>
-                    <div className={styles.additionalButton}>
+                    <div
+                      className={styles.additionalButton}
+                      onClick={(event) => {
+                        if (event.target instanceof Element && event.target.closest("a")) return;
+                        if (window.getSelection()?.type === "Range") return;
+                        toggleExtra(item.id);
+                      }}
+                    >
                       <div className={styles.additionalLead}>
                         <span
                           className={styles.additionalBrand}
@@ -532,7 +543,7 @@ export const Experience = () => {
                             {item.org}
                             {item.website && <OrganizationWebsite org={item.org} website={item.website} />}
                           </h3>
-                          <p className={styles.additionalRole}>{item.role}</p>
+                          <p className={styles.additionalRole}>{item.role} · {item.location}</p>
                         </div>
                       </div>
                       <div className={styles.additionalMeta}>
@@ -551,7 +562,6 @@ export const Experience = () => {
                       <button
                         type="button"
                         className={styles.additionalToggle}
-                        onClick={() => toggleExtra(item.id)}
                         aria-expanded={isDetailOpen}
                         aria-controls={detailId}
                         aria-label={`${isDetailOpen ? "Collapse" : "Expand"} ${item.org}`}

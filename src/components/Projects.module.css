@@ -69,11 +69,6 @@
   border-radius: 9px;
 }
 
-.slot:is([data-project="applynk"], [data-project="deepflood"]) .media img {
-  object-fit: contain;
-  background: var(--white);
-}
-
 .caption { padding: clamp(16px, 1.8vw, 25px); }
 
 .cardTitle {
