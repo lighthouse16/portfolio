@@ -1,5 +1,11 @@
 export interface ProjectMetrics {
   pageviews: number;
+  rawAnnouncements: number;
+  outboundClicks: number;
+  liveListings: number;
+  processed: number;
+  rejected: number;
+  ingestionPeriod: string;
   uniqueVisitors: number;
   reportingPeriod: string;
   reportingPeriodFull: string;
@@ -17,7 +23,7 @@ export interface ProjectData {
   cardDescription: string;
   href: string;
   context: string;
-  origin: "independent" | "wealthskey" | "seas" | "cathay-hackathon";
+  origin: "independent" | "wealthskey" | "seas" | "cathay-hackathon" | "bochk-challenge";
   cover: { src: string; width: number; height: number; position: string; alt: string };
   liveUrl: string;
   status: string;
@@ -26,33 +32,31 @@ export interface ProjectData {
   metrics?: ProjectMetrics;
 }
 
-const appLynkVisitors = 340;
-const appLynkPageviews = 976;
-const appLynkPeriod = "27 Sep to 28 Oct 2026";
-const appLynkPeriodFull = "27 September and 28 October 2026";
-const appLynkSnapshotDate = "28 October 2026";
-const appLynkSource = "Vercel Web Analytics";
-
 export const APPLYNK_METRICS: ProjectMetrics = {
-  pageviews: appLynkPageviews,
-  uniqueVisitors: appLynkVisitors,
-  reportingPeriod: appLynkPeriod,
-  reportingPeriodFull: appLynkPeriodFull,
-  snapshotDate: appLynkSnapshotDate,
-  source: appLynkSource,
-  usageLine: `${appLynkVisitors} unique visitors · ${appLynkPageviews} pageviews`,
-  secondaryNote:
-    "Website traffic during the reporting period; not registered-user or application-conversion figures.",
-  summaryText: `AppLynk recorded ${appLynkPageviews} pageviews and ${appLynkVisitors} unique visitors between ${appLynkPeriodFull}, according to ${appLynkSource}.`,
+  rawAnnouncements: 5052,
+  uniqueVisitors: 331,
+  pageviews: 1404,
+  outboundClicks: 48,
+  liveListings: 256,
+  processed: 701,
+  rejected: 4351,
+  ingestionPeriod: "5 Aug – 20 Dec 2026",
+  reportingPeriod: "29 Oct – 20 Dec 2026",
+  reportingPeriodFull: "29 October – 20 December 2026",
+  snapshotDate: "20 Dec 2026",
+  source: "PostHog",
+  usageLine: "331 unique visitors · 48 outbound application clicks",
+  secondaryNote: "256 live listings as of 20 Dec 2026.",
+  summaryText: "AppLynk ingested 5,052 raw announcements and recorded 331 unique visitors and 48 outbound application clicks across the respective reporting windows.",
 };
 
 export const APPLYNK_PROJECT: ProjectData = {
   slug: "applynk",
   title: "AppLynk",
-  subtitle: "AI-assisted opportunity discovery and data processing platform",
+  subtitle: "Full-stack opportunity discovery and data engineering platform",
   cardDescription:
-    "A bilingual opportunity discovery platform that turns fragmented web and social posts into structured, searchable listings.",
-  context: "Independent product · 2026",
+    "A live platform that turns scattered announcements into a searchable, up-to-date opportunity catalogue.",
+  context: "Independent full-stack product · 2026",
   origin: "independent",
   cover: { src: "/projects/applynk/covers/applynk-cover.png", width: 627, height: 418, position: "50% 20%", alt: "AppLynk opportunity discovery interface" },
   href: "/projects/applynk/",
@@ -81,11 +85,11 @@ export const DEEPFLOOD_PROJECT: ProjectData = {
 
 const wealthskeyContext = "Wealthskey Limited · 2026";
 
-const AI_MMI_PROJECT: ProjectData = {
+export const AI_MMI_PROJECT: ProjectData = {
   slug: "ai-mmi",
   title: "AI-mmi",
-  subtitle: "Applied AI integration and commercial application engineering",
-  cardDescription: "Applied AI integration, commercial application engineering, and platform reliability.",
+  subtitle: "Production hosting migration and backend modernisation",
+  cardDescription: "Production hosting migration, backend release validation and multilingual AI evaluation.",
   context: wealthskeyContext,
   origin: "wealthskey",
   cover: { src: "/projects/ai-mmi/covers/ai-mmi-cover.png", width: 627, height: 418, position: "50% 20%", alt: "AI-mmi cover" },
@@ -95,11 +99,11 @@ const AI_MMI_PROJECT: ProjectData = {
   ctaLabel: "Visit AI-mmi",
 };
 
-const CANDYYDATE_PROJECT: ProjectData = {
+export const CANDYYDATE_PROJECT: ProjectData = {
   slug: "candyydate",
   title: "Candyydate",
-  subtitle: "Full-stack engineering for a relationship and community platform",
-  cardDescription: "Full-stack engineering for a relationship and community platform. The cover shows its public Events workstream.",
+  subtitle: "Backend engineering for booking, payment and membership workflows",
+  cardDescription: "Backend engineering for booking, payment and membership workflows. The cover shows its public Events workstream.",
   context: wealthskeyContext,
   origin: "wealthskey",
   cover: { src: "/projects/candyydate/covers/candyydate-cover.png", width: 627, height: 418, position: "50% 20%", alt: "Candyydate cover" },
@@ -109,21 +113,35 @@ const CANDYYDATE_PROJECT: ProjectData = {
   ctaLabel: "Visit Candyydate",
 };
 
-const BAGGAGE_PROJECT: ProjectData = {
+export const BAGGAGE_PROJECT: ProjectData = {
   slug: "baggage-recovery-copilot",
   title: "Baggage Recovery Copilot",
   subtitle: "Baggage transfer decision-support prototype",
-  cardDescription: "A team hackathon prototype integrating a staff workbench, passenger mobile NFC, and physical hardware. The public demo uses synthetic data.",
+  cardDescription: "An operations platform that helps ground teams identify at-risk baggage transfers and investigate recovery options.",
   context: "Cathay Hackathon · Team project",
   origin: "cathay-hackathon",
   cover: { src: "/projects/baggage-recovery-copilot/covers/cathay-cover.png", width: 627, height: 418, position: "50% 20%", alt: "Baggage Recovery Copilot cover" },
   href: "/projects/baggage-recovery-copilot/",
-  liveUrl: "https://cathay.haidangtrih.me/",
+  liveUrl: "https://cathay.haidangtrih.me/#transfer-control",
   status: "Static demo · Synthetic data",
   ctaLabel: "Open prototype demo",
 };
 
-export const PROJECT_REFERENCES = [AI_MMI_PROJECT, CANDYYDATE_PROJECT, BAGGAGE_PROJECT];
+export const FINSIGHT_PROJECT: ProjectData = {
+  slug: "finsight-cfo",
+  title: "FinSight CFO",
+  subtitle: "Financial intelligence and credit-readiness advisory",
+  cardDescription: "A financial intelligence copilot that helps Hong Kong SMEs understand credit readiness and prepare for funding conversations.",
+  context: "BOCHK Challenge 2026 · Team MVP",
+  origin: "bochk-challenge",
+  cover: { src: "/projects/finsight-cfo/covers/finsight-cover.png", width: 627, height: 418, position: "50% 50%", alt: "FinSight CFO workflow diagram: financial records and document retrieval feeding source-linked advisory" },
+  href: "/projects/finsight-cfo/",
+  liveUrl: "https://github.com/lighthouse16/finsight-cfo",
+  status: "Challenge MVP",
+  ctaLabel: "View source",
+};
+
+export const PROJECT_REFERENCES = [AI_MMI_PROJECT, CANDYYDATE_PROJECT, BAGGAGE_PROJECT, FINSIGHT_PROJECT];
 
 type ProjectPreview = {
   slug: string;
@@ -142,57 +160,32 @@ type ProjectPreview = {
 export const PROJECTS: ProjectPreview[] = [
   {
     slug: APPLYNK_PROJECT.slug, title: APPLYNK_PROJECT.title, href: APPLYNK_PROJECT.href,
-    year: "2026",
-    credit: "Independent product",
-    category: "Applied AI / Full-stack Engineering",
-    summary: "Discover academic and career opportunities in Vietnamese and English.",
-    technical: "PostgreSQL-backed workers handle asynchronous processing, schema-guided LLM extraction, and semantic retrieval with human review.",
-    evidence: ["7 worker roles", "768-d semantic retrieval"],
-    tags: ["Applied AI", "Backend", "Data Engineering", "Full-stack"],
+    year: "2026", credit: "Independent full-stack product",
+    category: "Data & Applied AI Engineering",
+    summary: "A live platform turning scattered announcements into an up-to-date opportunity catalogue.",
+    technical: "Recoverable data pipelines, structured extraction, factual validation, and provider cost monitoring.",
+    evidence: ["Data pipelines", "AI operations"],
+    tags: ["Applied AI", "Backend", "Data Engineering"],
     image: APPLYNK_PROJECT.cover,
   },
   {
-    slug: CANDYYDATE_PROJECT.slug, title: CANDYYDATE_PROJECT.title, href: CANDYYDATE_PROJECT.href,
-    year: "2026",
-    credit: "Wealthskey project",
-    category: "Full-stack Engineering / Events",
-    summary: "Find and book in-person events as a member or guest.",
-    technical: "Contributed React and TypeScript registration flows, Stripe payments, and PostgreSQL booking locks for the Events workstream.",
-    evidence: ["Member + guest registration", "Stripe event payments"],
-    tags: ["React", "TypeScript", "PostgreSQL", "Payments"],
-    image: CANDYYDATE_PROJECT.cover,
-  },
-  {
-    slug: DEEPFLOOD_PROJECT.slug, title: DEEPFLOOD_PROJECT.title, href: DEEPFLOOD_PROJECT.href,
-    year: "2025–2026",
-    credit: "Research project",
-    category: "Time-series ML / Research Engineering",
-    summary: "Same-day streamflow estimates for Vietnam’s Long Dai basin.",
-    technical: "Independently extended a SEAS team prototype with hydrological features, Conv1D, BiLSTM, and temporal attention. Results use chronological validation.",
-    evidence: ["52.6% lower RMSE vs. persistence", "NSE 0.726"],
-    tags: ["Machine Learning", "Time Series", "Research", "Evaluation"],
-    image: DEEPFLOOD_PROJECT.cover,
-  },
-  {
     slug: BAGGAGE_PROJECT.slug, title: BAGGAGE_PROJECT.title, href: BAGGAGE_PROJECT.href,
-    year: "2026",
-    credit: "Hackathon team project",
-    category: "Enterprise Systems / Operational Analytics",
-    summary: "Helps ground staff investigate at-risk baggage transfers.",
-    technical: "Contributed staff flight investigation, recovery analytics, Copilot integration, and Android NFC pairing. The public demo uses synthetic data.",
-    evidence: ["Enterprise workflows", "Operational analytics"],
-    tags: ["Enterprise Systems", "IoT", "Analytics"],
+    year: "2026", credit: "Hackathon team project",
+    category: "AI Copilot & Backend Engineering",
+    summary: "Helps ground teams identify at-risk baggage transfers and investigate recovery options.",
+    technical: "Operational context, multi-provider streaming AI, privacy boundaries, and backend integration.",
+    evidence: ["Cathay finalist", "Operational AI"],
+    tags: ["Applied AI", "Backend", "Integration"],
     image: BAGGAGE_PROJECT.cover,
   },
   {
-    slug: AI_MMI_PROJECT.slug, title: AI_MMI_PROJECT.title, href: AI_MMI_PROJECT.href,
-    year: "2026",
-    credit: "Wealthskey project",
-    category: "Applied AI / Commercial Engineering",
-    summary: "Helps users explore study, work, and migration options overseas.",
-    technical: "Contributed Laravel and MySQL engineering for commercial workflows, including visa-assistance checkout and server-side pricing.",
-    evidence: ["Visa-assistance checkout", "Server-side pricing"],
-    tags: ["Laravel", "MySQL", "Applied AI", "Payments"],
-    image: AI_MMI_PROJECT.cover,
+    slug: FINSIGHT_PROJECT.slug, title: FINSIGHT_PROJECT.title, href: FINSIGHT_PROJECT.href,
+    year: "2026", credit: "BOCHK Challenge team MVP",
+    category: "Financial Risk & Applied AI",
+    summary: "Helps SMEs understand credit readiness and prepare for funding conversations.",
+    technical: "Explainable risk scoring, workspace-scoped retrieval, source-linked AI advisory.",
+    evidence: ["Financial risk scoring", "Document retrieval"],
+    tags: ["FinTech", "Applied AI", "Retrieval"],
+    image: FINSIGHT_PROJECT.cover,
   },
 ];

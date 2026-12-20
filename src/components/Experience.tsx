@@ -40,7 +40,7 @@ interface AdditionalExperience {
 
 const primaryEntries: PrimaryExperience[] = [
   {
-    summary: "Completed an intensive machine learning program guided by researchers and engineers affiliated with MIT, Harvard, CERN, NVIDIA, and Ericsson Research.",
+    summary: "Selected for an intensive machine learning programme guided by researchers and engineers affiliated with institutions including MIT, Harvard, CERN, NVIDIA and Ericsson Research.",
     projects: [{ name: "DeepFlood", href: "/projects/deepflood/" }],
     id: "seas",
     period: "Jul – Aug 2025",
@@ -51,15 +51,15 @@ const primaryEntries: PrimaryExperience[] = [
     role: "Selected Participant · Applied Machine Learning",
     supportingText: "",
     details: [
-      "Co-developed a machine learning prototype for flood prediction in Central Vietnam, presented research findings to an international panel, and subsequently advanced the project through independent research.",
+      "Co-developed a flood modelling prototype for Central Vietnam and presented the findings to an international panel. I later continued the work independently, refining feature engineering, chronological validation and model comparisons to improve the quality of the research.",
     ],
     metrics: [
       { value: "43 of 400+", label: "Applicants selected", detail: "Nationwide selection" },
-      { value: "39", label: "Engineered features", detail: "Independent research extension" },
+      { value: "52.6%", label: "Lower validation RMSE vs. persistence", detail: "Independent research extension" },
     ],
   },
   {
-    summary: "Developed commercial software across customer-facing products, supporting product expansion, monetization, and operational efficiency.",
+    summary: "Migrated a live platform across hosting environments, modernised backend infrastructure, and contributed to applied AI and commercial application engineering.",
     projects: [{ name: "AI-mmi", href: "/projects/ai-mmi/" }, { name: "Candyydate", href: "/projects/candyydate/" }],
     id: "wealthskey",
     period: "May – Aug 2026",
@@ -71,14 +71,14 @@ const primaryEntries: PrimaryExperience[] = [
     supportingText: "",
     metrics: [
       { value: "+14.3 pp", label: "Language identification accuracy", detail: "42-sample multilingual model benchmark" },
-      { value: "2 → 1", label: "Post-payment activation steps", detail: "Simplified customer onboarding" },
+      { value: "74 of 74", label: "Business tables reconciled", detail: "Matching source and destination row counts" },
     ],
     details: [
-      "Advanced customer onboarding, payment infrastructure, and multilingual AI capabilities across AI-mmi and Candyydate, while supporting mobile product expansion and infrastructure modernization.",
+      "Carried out a live hosting migration from Cloudways to Bluehost, resolving database compatibility issues and verifying data integrity through cutover. Worked on a Laravel framework upgrade, deployment automation and staging validation, alongside multilingual speech evaluation and Candyydate’s booking and access-control workflows.",
     ],
   },
   {
-    summary: "Lead the technical development of a bilingual AI-powered EdTech platform, bridging STEM education and presentation skills.",
+    summary: "Leading technical development of a bilingual education platform that helps students develop STEM ideas and practise presenting them.",
     id: "stem-pitch",
     period: "Oct 2026 – Present",
     location: "Hong Kong SAR",
@@ -88,7 +88,7 @@ const primaryEntries: PrimaryExperience[] = [
     role: "Technical Lead",
     supportingText: "",
     details: [
-      "Define product architecture, MVP strategy and AI-powered assessment workflows, translating educational requirements into a scalable, cost-efficient platform.",
+      "Translating educational requirements into an MVP architecture and AI-assisted learning workflows. Defining how project context carries from problem discovery to pitch practice, how feedback is generated against evidence, and how teachers review it before release.",
     ],
     metrics: [
       {
@@ -97,7 +97,7 @@ const primaryEntries: PrimaryExperience[] = [
         detail: "PolyU Micro Fund 2026/27",
         href: "https://www.polyu.edu.hk/kteo/entrepreneurship/funding_investment/polyu-micro-fund-scheme/",
       },
-      { value: "150", label: "Target MVP capacity", detail: "Students at pilot scale" },
+      { value: "MVP", label: "In development", detail: "AI-assisted student practice and teacher review" },
     ],
   },
 ];
@@ -111,7 +111,7 @@ const additionalEntries: AdditionalExperience[] = [
     period: "Nov 2025",
     location: "Hong Kong",
     detail:
-      "Proposed an EdTech framework combining adaptive spaced repetition and quantitative learning analytics for STEM retention, defending methodology and feasibility before a faculty research panel.",
+      "Presented a proposal for adaptive spaced repetition and learning analytics to improve STEM knowledge retention, explaining the methodology, evaluation criteria and feasibility to a faculty research panel.",
   },
   {
     id: "funix",
@@ -131,7 +131,7 @@ const additionalEntries: AdditionalExperience[] = [
     period: "Jun 2025",
     location: "Vietnam",
     detail:
-      "Facilitated hands-on sessions in programming, AI, product design, and presentation, guiding students from ideation through technical implementation.",
+      "Guided students through programming, AI and presentation activities, helping them translate ideas into working technical projects and explain their decisions.",
   },
 ];
 

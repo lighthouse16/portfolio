@@ -1,5 +1,5 @@
-export function orbitStep(width: number, cardWidth: number) {
-  return Math.min(cardWidth * 0.66, (width - cardWidth) / 4);
+export function orbitStep(width: number, cardWidth: number, count = 5) {
+  return Math.min(cardWidth * 0.66, (width - cardWidth) / Math.max(1, count - 1));
 }
 
 export function orbitPose(index: number, position: number, count: number, step: number) {

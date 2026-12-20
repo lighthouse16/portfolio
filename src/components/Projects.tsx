@@ -76,7 +76,7 @@ export const Projects = () => {
 
       stage.dataset.gallery = "orbit";
       const cardWidth = slots[0].offsetWidth;
-      const step = orbitStep(stage.clientWidth, cardWidth);
+      const step = orbitStep(stage.clientWidth, cardWidth, slots.length);
       const cardHeight = Math.max(...slots.map((slot) => slot.offsetHeight));
       stage.style.setProperty("--orbit-height", `${cardHeight + 20}px`);
 

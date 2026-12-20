@@ -18,8 +18,8 @@ export const Footer = () => {
       <div className="container">
         <p className="eyebrow">06 / Contact</p>
         <Link className={styles.cta} href="/contact" prefetch={false}>
-          <span>Interested in models, data, or hard software problems?</span>
-          <strong>Let&apos;s connect and build well.</strong>
+          <span>Interested in applied AI, data, or challenging software problems?</span>
+          <strong>Let&apos;s connect and build something useful.</strong>
           <ArrowUpRight aria-hidden="true" />
         </Link>
         <div className={styles.bottom}>

@@ -2,27 +2,23 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft } from "lucide-react";
 import LineSidebar from "@/components/LineSidebar";
-import { Math } from "@/components/Math";
 import { DEEPFLOOD_PROJECT } from "@/data/projects";
 import styles from "./DeepFlood.module.css";
 
 gsap.registerPlugin(useGSAP);
 
 const sections = [
-  { label: "Origin", id: "origin" },
   { label: "Problem", id: "problem" },
-  { label: "Data & Method", id: "data-method" },
-  { label: "Refinement", id: "refinement" },
-  { label: "Validation", id: "validation" },
+  { label: "Modelling & Evaluation", id: "data-method" },
   { label: "Results", id: "results" },
-  { label: "Interpretation", id: "interpretation" },
-  { label: "Limitations", id: "limitations" },
-  { label: "Artifact", id: "artifact" },
+  { label: "Interpretation & limitations", id: "interpretation" },
+  { label: "Evaluation dashboard", id: "artifact" },
 ];
 
 export default function DeepFloodCaseStudy() {
@@ -46,19 +42,19 @@ export default function DeepFloodCaseStudy() {
         
         {/* Main Content Column */}
         <div className={styles.mainContent}>
-          <Link href="/#projects" className={styles.backLink}>
+          <Link href="/#experience" className={styles.backLink}>
             <ArrowLeft size={16} /> Back
           </Link>
           
           <header className={`${styles.header} reveal`}>
             <h1 className={styles.title}>
-              Teaching a flood model to hear one river.
+              DeepFlood
             </h1>
             <p className={styles.subtitle}>
               Same-day streamflow nowcasting for local extremes.
             </p>
             <div className={styles.metaRow}>
-              <span>Time-Series ML · Hydrological Nowcasting · ML Engineering</span>
+              <span>Time-Series ML · Quantitative Evaluation</span>
               <span className={styles.metaDot}>·</span>
               <span>SEAS 2025 team origin · Continued independently</span>
               <span className={styles.metaDot}>·</span>
@@ -74,141 +70,46 @@ export default function DeepFloodCaseStudy() {
           </header>
 
           <article className={styles.postProse}>
-            <h2 id="origin" className="reveal">
-              <a href="#origin" className={styles.headingAnchor}>link</a>Origin
-            </h2>
-            <p className="reveal">
-              DeepFlood began as a team project at SEAS. After the program, I continued the project independently, refining the data pipeline, validation design, peak-sensitive training strategy, baseline comparison, and evaluation dashboard. This led to a more rigorous research question:
-            </p>
-            <blockquote className={`${styles.pullQuote} reveal`}>
-              <p>
-                Can a basin-specific time-series model preserve rare local streamflow extremes without leaking future information into validation?
-              </p>
-            </blockquote>
-            <p className="reveal">
-              The result is a same-day streamflow nowcasting prototype specific to the Long Đại basin, Quảng Bình, Vietnam.
-            </p>
-
+            <span id="origin" />
             <h2 id="problem" className="reveal">
               <a href="#problem" className={styles.headingAnchor}>link</a>Problem
             </h2>
             <p className="reveal">
-              Extreme hydrological events create an imbalanced regression problem. Most observations represent normal flow conditions, while the most important events are rare peaks.
-            </p>
-            <p className="reveal">
-              Time-series experiments also require careful validation design because random splits and preprocessing that uses full-dataset statistics can introduce future information into historical evaluation. This can inflate apparent performance without reflecting real predictive skill.
+              Extreme streamflow events are rare but can account for the largest practical forecasting errors. A model trained on ordinary flow may miss those peaks, and careless time-series validation can introduce future information.
             </p>
 
             <h2 id="data-method" className="reveal">
-              <a href="#data-method" className={styles.headingAnchor}>link</a>Data &amp; Method
+              <a href="#data-method" className={styles.headingAnchor}>link</a>Modelling &amp; Evaluation
             </h2>
             <p className="reveal">
-              Each prediction uses a seven-day input window of hydrometeorological observations. The model estimates streamflow on day <Math math="t" /> using meteorological observations available through day <Math math="t" /> and streamflow observations available before day <Math math="t" />.
+              After the initial SEAS team prototype, I independently refined the Long Đại basin model and its evaluation.
             </p>
-            <p className="reveal">
-              The features derive from three stages of processing:
-            </p>
-
             <div className={`${styles.architectureStack} reveal`}>
               <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Raw observations</div>
-                <div className={styles.layerItems}>Precipitation (prcp) · Max/min temperature (tmax, tmin) · Solar radiation (srad) · Vapor pressure (vp) · Day length (dayl) · Historical streamflow</div>
+                <div className={styles.layerHeader}>Temporal features</div>
+                <div className={styles.layerItems}>Seven-day inputs · weather observations · strictly lagged streamflow · rolling rainfall · seasonal signals</div>
+              </div>
+              <div className={styles.layerArrow}>↓</div>
+              <div className={styles.architectureLayer} id="refinement">
+                <div className={styles.layerHeader}>Peak-sensitive model</div>
+                <div className={styles.layerItems}>Conv1D · BiLSTM · temporal attention · magnitude-weighted training</div>
               </div>
               <div className={styles.layerArrow}>↓</div>
               <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Engineered signals</div>
-                <div className={styles.layerItems}>Rolling rainfall windows · Seasonality indicators · Lagged streamflow · Temporal statistics</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Model input</div>
-                <div className={styles.layerItems}>39 features × 7-day window · target-derived streamflow features use strictly lagged observations</div>
-              </div>
-            </div>
-
-            <div className={`${styles.formulaBlock} reveal`}>
-              <Math math="X_t \in \mathbb{R}^{7 \times 39}" block />
-              <div className={styles.formulaSubtext}>
-                where 7 = temporal sequence length (days) and 39 = engineered hydrometeorological features
-              </div>
-            </div>
-
-            <p className="reveal">
-              The sequence is processed through a sequential architecture:
-            </p>
-            <div className={`${styles.formulaBlock} reveal`}>
-              <Math math="X_t \rightarrow \mathrm{Conv1D}_{64} \rightarrow \mathrm{BiLSTM}_{128} \rightarrow \mathrm{BiLSTM}_{64} \rightarrow \mathrm{Temporal\ Attention} \rightarrow \hat{Q}_t" block />
-            </div>
-
-            <blockquote className={`${styles.pullQuote} reveal`}>
-              <p>
-                The bidirectional layers operate only within the observed input window. They do not access observations after prediction time <Math math="t" />, and target-derived streamflow features use historical lags only.
-              </p>
-            </blockquote>
-
-            <h2 id="refinement" className="reveal">
-              <a href="#refinement" className={styles.headingAnchor}>link</a>Refinement
-            </h2>
-            <p className="reveal">
-              The continued work focused on controlling future data leakage risk, refining feature generation, enforcing chronological validation, testing peak-sensitive weighting, and evaluating reproducible artifacts.
-            </p>
-            <p className="reveal">
-              To penalize large flow errors during training, samples are weighted by flow magnitude:
-            </p>
-            <div className={`${styles.formulaBlock} reveal`}>
-              <Math math="w_i = 1 + 30\left(\frac{y_i}{y_{\max,\mathrm{train}}}\right)" block />
-              <div className={styles.formulaSubtext} style={{ marginTop: "12px" }}>
-                <Math math="1 \le w_i \le 31" /> &nbsp;within the training target range
+                <div className={styles.layerHeader}>Reproducible evaluation</div>
+                <div className={styles.layerItems}>Training-only scaling · tests for past-only streamflow features · persistence baseline</div>
               </div>
             </div>
             <p className="reveal">
-              Here <Math math="y_i" /> is the training target for sample <Math math="i" /> and <Math math="y_{\max,\mathrm{train}}" /> is the maximum streamflow in the training period. High-flow observations become progressively more influential during optimization. This places greater emphasis on large flow errors, but it may also increase average absolute error on ordinary observations. The current experiment does not isolate its individual contribution.
+              The model uses same-day observed weather and streamflow observed before the prediction day. It is not a multi-day forecast.
             </p>
-
-            <h2 id="validation" className="reveal">
-              <a href="#validation" className={styles.headingAnchor}>link</a>Validation
-            </h2>
-            <p className="reveal">
-              To prevent temporal leakage, evaluation enforces a strict chronological split:
-            </p>
-
-            <div className={`${styles.chronoSplit} reveal`}>
-              <div className={styles.chronoHeader}>
-                <span>EARLIER</span>
-                <span>LATER</span>
-              </div>
+            <div className={`${styles.chronoSplit} reveal`} id="validation">
+              <div className={styles.chronoHeader}><span>EARLIER</span><span>LATER</span></div>
               <div className={styles.chronoBar}>
                 <div className={styles.chronoTrain}>Training period · 70%</div>
                 <div className={styles.chronoVal}>Validation period · 30%</div>
               </div>
-              <div className={styles.chronoCaption}>
-                Validation period contains 107 chronological observations. The same period was used for checkpoint selection.
-              </div>
-            </div>
-
-            <div className={`${styles.editorialTableWrapper} reveal`}>
-              <table className={styles.editorialTable}>
-                <thead>
-                  <tr>
-                    <th>Safeguard</th>
-                    <th>What it prevents</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Chronological split</strong></td>
-                    <td>Future observations being randomly mixed into the training set</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Train-only scaling</strong></td>
-                    <td>Future distribution information entering preprocessing scalers</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Strictly lagged streamflow</strong></td>
-                    <td>Day-T target information leaking into day-T model input features</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div className={styles.chronoCaption}>107 chronological validation observations; training-only scaling. The validation period was also used for checkpoint selection.</div>
             </div>
 
             <h2 id="results" className="reveal">
@@ -285,66 +186,29 @@ export default function DeepFloodCaseStudy() {
               This diagnostic covers a single event and is not evidence of reliable peak performance across extreme events.
             </p>
 
+            <span id="limitations" />
             <h2 id="interpretation" className="reveal">
-              <a href="#interpretation" className={styles.headingAnchor}>link</a>Interpretation
+              <a href="#interpretation" className={styles.headingAnchor}>link</a>Interpretation &amp; limitations
             </h2>
             <p className="reveal">
-              DeepFlood does not outperform persistence on every metric. Persistence achieves slightly lower MAE because streamflow often changes gradually between consecutive days, so the persistence assumption remains competitive under normal conditions.
+              The model better captures large errors in this validation period, but persistence retains a slight MAE advantage. The validation period was also used for checkpoint selection; the single-basin, small-sample experiment does not establish independent-test or cross-basin performance, nor isolate the benefit of weighting.
             </p>
-            <p className="reveal">
-              DeepFlood substantially improves RMSE and NSE. This reflects the intended trade-off: peak-sensitive training places more weight on large flow errors during optimization, which emphasizes high flow deviations at the cost of a small increase in average absolute error on ordinary observations. The metrics emphasize different error behavior. MAE treats all errors equally, while RMSE penalizes large deviations more heavily.
-            </p>
-
-            <h2 id="limitations" className="reveal">
-              <a href="#limitations" className={styles.headingAnchor}>link</a>Limitations
-            </h2>
-            <div className={`${styles.editorialTableWrapper} reveal`}>
-              <table className={styles.editorialTable}>
-                <thead>
-                  <tr>
-                    <th>Evidence supports</th>
-                    <th>Evidence does NOT establish</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Same-day streamflow nowcasting for Long Đại</td>
-                    <td>Multi-day forecasting skill</td>
-                  </tr>
-                  <tr>
-                    <td>Chronological validation period performance</td>
-                    <td>Performance on an independent test set</td>
-                  </tr>
-                  <tr>
-                    <td>Basin-specific results</td>
-                    <td>Cross-basin generalization</td>
-                  </tr>
-                  <tr>
-                    <td>Precomputed evaluation dashboard</td>
-                    <td>Operational warning deployment</td>
-                  </tr>
-                  <tr>
-                    <td>Peak-sensitive behavior during validation period</td>
-                    <td>Reliability across all extreme events</td>
-                  </tr>
-                  <tr>
-                    <td>Comparison against a persistence baseline</td>
-                    <td>Superiority over simpler ML models or alternative architectures</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
 
             <h2 id="artifact" className="reveal">
-              <a href="#artifact" className={styles.headingAnchor}>link</a>Artifact
+              <a href="#artifact" className={styles.headingAnchor}>link</a>Evaluation dashboard
             </h2>
             <p className="reveal">
-              Status: <strong>{DEEPFLOOD_PROJECT.status}</strong>
-              <br />
-              Evaluation dashboard: <a href={DEEPFLOOD_PROJECT.liveUrl} target="_blank" rel="noreferrer" className={styles.metaLink}><code>{DEEPFLOOD_PROJECT.liveUrl}</code></a>
+              The published dashboard presents precomputed predictions and baseline comparisons, not live inference or an operational flood-warning system.
             </p>
+            <figure className="reveal">
+              <a href={DEEPFLOOD_PROJECT.liveUrl} target="_blank" rel="noreferrer">
+                <Image src="/projects/deepflood/covers/streamflow-evaluation.webp" width={1023} height={682} alt="DeepFlood streamflow evaluation dashboard" style={{ width: "100%", height: "auto" }} />
+              </a>
+            </figure>
             <p className="reveal">
-              Predictions shown are precomputed evaluation outputs. The dashboard visualizes hindcast results and is not an operational inference service.
+              <a href="https://github.com/lighthouse16/deepflood/blob/main/scripts/evaluate_model.py" target="_blank" rel="noreferrer" className={styles.metaLink}>Evaluation script</a>
+              {" · "}
+              <a href="https://github.com/lighthouse16/deepflood/blob/main/scripts/test_pipeline.py" target="_blank" rel="noreferrer" className={styles.metaLink}>Temporal pipeline tests</a>
             </p>
           </article>
         </div>
@@ -365,7 +229,7 @@ export default function DeepFloodCaseStudy() {
             onItemClick={(index) => {
               const el = document.getElementById(sections[index].id);
               if (el) {
-                el.scrollIntoView({ behavior: "smooth" });
+                el.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth" });
               }
             }}
           />
