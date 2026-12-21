@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Database, Layers, Monitor, Search, Target } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Database, Layers, Monitor, Search, Target } from "lucide-react";
 import LineSidebar from "@/components/LineSidebar";
 import TechStack from "@/components/TechStack";
 import type { CaseStudyData } from "@/data/caseStudies";
@@ -111,12 +111,26 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
                     </figure>
                     {screenshots.length > 1 && (
                       <div className={styles.galleryControls} role="group" aria-label="Product screenshots">
-                        {screenshots.map(({ label }, index) => (
-                          <button key={label} type="button" aria-label={`Show ${label}`}
+                        <div className={styles.galleryPill}>
+                          <button
+                            type="button"
+                            aria-label="Previous screenshot"
                             aria-controls={`${project.slug}-screenshots`}
-                            aria-pressed={activeScreenshot === index}
-                            onClick={() => setActiveScreenshot(index)} />
-                        ))}
+                            disabled={activeScreenshot === 0}
+                            onClick={() => setActiveScreenshot((index) => Math.max(0, index - 1))}
+                          >
+                            <ChevronLeft size={18} strokeWidth={1.75} aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Next screenshot"
+                            aria-controls={`${project.slug}-screenshots`}
+                            disabled={activeScreenshot === screenshots.length - 1}
+                            onClick={() => setActiveScreenshot((index) => Math.min(screenshots.length - 1, index + 1))}
+                          >
+                            <ChevronRight size={18} strokeWidth={1.75} aria-hidden="true" />
+                          </button>
+                        </div>
                       </div>
                     )}
                   </div>
