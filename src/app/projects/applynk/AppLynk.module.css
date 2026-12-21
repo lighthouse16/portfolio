@@ -1,7 +1,7 @@
 .content { display: grid; gap: clamp(26px, 3vw, 42px); }
 .content h1, .content h2, .content h3 { line-height: 1.15; letter-spacing: -0.02em; }
 .content h1 { font-size: clamp(2.75rem, 6vw, 4.75rem); font-weight: 600; margin-block: 8px; }
-.content h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 600; margin-bottom: 6px; }
+.content h2 { position: relative; display: flex; align-items: center; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 600; margin-bottom: 6px; }
 .content h3 { font-size: 1rem; font-weight: 600; }
 .content :is(h2, h3)[id] { scroll-margin-top: 100px; }
 .content p { color: var(--muted); overflow-wrap: anywhere; }
@@ -10,7 +10,7 @@
 .breadcrumb, .meta { color: var(--muted); font-size: 0.86rem; }
 .breadcrumb a { color: var(--link-blue); }
 .breadcrumb a:hover { text-decoration: underline; }
-.lead { max-width: none; white-space: normal; border-left: 2px solid var(--ink); padding: 8px 0 8px 20px; font-size: clamp(1.05rem, 2vw, 1.25rem); margin-bottom: 8px; }
+.lead { max-width: none; white-space: normal; border-left: 2px solid var(--ink); padding: 8px 0 8px 20px; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.45; letter-spacing: -0.005em; margin-bottom: 8px; }
 .actions { margin-top: 16px; }
 .actions a {
   display: inline-flex;
@@ -35,7 +35,7 @@
 .metric { display: flex; align-items: center; gap: 12px; }
 .metric svg, .panel svg, .flow svg { flex: none; color: var(--link-blue); }
 .metric strong, .metric span, .flow span { display: block; }
-.metric strong { font: 600 clamp(1.35rem, 3vw, 1.85rem) / 1.1 var(--font-mono); }
+.metric strong { font-family: var(--font-google); font-size: clamp(1.35rem, 3vw, 1.85rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
 .metric span, .flow span { color: var(--muted); font-size: 0.8rem; }
 
 .gallery, .galleryControls { max-width: 36rem; margin-inline: auto; }
@@ -79,7 +79,7 @@
 .flowArrow { position: absolute; right: -21px; }
 .contributions div { display: grid; grid-template-columns: minmax(9rem, 1fr) 3fr; gap: 12px; padding-block: 8px; }
 .contributions div + div { border-top: 1px solid var(--line); }
-.contributions dt { font-weight: 600; }
+.contributions dt { font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
 .contributions dd { color: var(--muted); }
 
 /* Keep the existing item markers, without extra separator strokes. */
@@ -103,17 +103,19 @@
 .resultNote { margin-top: 5px; font-size: 0.9rem; font-weight: 500; }
 .branch { margin-top: 12px; padding: 8px 12px; font-size: 0.85rem; border-left: 2px solid var(--line); }
 .flow li > div { min-width: 0; overflow-wrap: anywhere; }
+.flow li > div strong { display: block; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
 .flow li { align-items: flex-start; }
 .flowArrow { top: 50%; translate: 0 -50%; }
 .anchorAlias { display: block; scroll-margin-top: 100px; }
 .outcomes { margin-top: 18px; padding: 16px; background: var(--white); border-radius: 14px; }
-.outcomes figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 0.9rem; }
-.outcomes figcaption span, .outcomeLabels { color: var(--muted); font-size: 0.8rem; }
+.outcomes figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.outcomes figcaption strong { font-size: 1rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.outcomes figcaption span, .outcomeLabels { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 .outcomeBar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 12px 0 8px; background: var(--line); }
 .outcomeBar span:first-child { background: #94a3b8; }
 .outcomeBar span:last-child { background: #0d9488; }
 .outcomeLabels { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.outcomeLabels strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.outcomeLabels strong { color: var(--ink); font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums lining-nums; }
 .sourceLinks { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; list-style: none; font-size: 0.84rem; }
 .sourceLinks a { display: inline-flex; align-items: center; gap: 3px; color: var(--link-blue); }
 .sourceLinks a:hover { text-decoration: underline; }

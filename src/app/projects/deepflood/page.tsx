@@ -38,7 +38,7 @@ export default function DeepFloodCaseStudy() {
   }, { scope: pageRef });
 
   return (
-    <main className={styles.page} ref={pageRef}>
+    <div className={styles.page} ref={pageRef}>
       <div className={`container ${styles.gridContainer}`}>
         
         {/* Main Content Column */}
@@ -181,7 +181,7 @@ export default function DeepFloodCaseStudy() {
                 </tbody>
               </table>
             </div>
-            <p className="reveal" style={{ fontSize: "0.88rem" }}>
+            <p className={`reveal ${styles.metricsNote}`}>
               This diagnostic covers a single event and is not evidence of reliable peak performance across extreme events.
             </p>
 
@@ -235,6 +235,6 @@ export default function DeepFloodCaseStudy() {
         </aside>
 
       </div>
-    </main>
+    </div>
   );
 }

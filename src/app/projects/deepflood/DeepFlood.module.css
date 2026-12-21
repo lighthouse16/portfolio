@@ -40,15 +40,18 @@
 }
 
 .title {
-  font-size: clamp(2rem, 4.6vw, 3.25rem);
-  font-weight: 500;
-  line-height: 1.08;
+  font-size: clamp(2.75rem, 6vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  margin: 0 0 8px 0;
+  margin: 8px 0 12px 0;
 }
 
 .subtitle {
-  font-size: 0.95rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
   color: var(--muted);
   margin: 0 0 12px 0;
 }
@@ -59,7 +62,7 @@
   align-items: center;
   gap: 14px;
 
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   color: var(--muted);
 }
 
@@ -84,8 +87,10 @@
 
 .postProse h2 {
   position: relative;
-  font-size: 1.5rem;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
   font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   scroll-margin-top: 100px;
   margin: 48px 0 16px 0;
   color: var(--ink);
@@ -109,7 +114,7 @@
   transition: opacity 200ms var(--ease-out);
 }
 
-.postProse h2:hover .headingAnchor {
+.mainContent h2:hover .headingAnchor {
   opacity: 1;
 }
 
@@ -118,8 +123,8 @@
 }
 
 .postProse p {
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--muted);
   margin-bottom: 24px;
 }
@@ -127,6 +132,7 @@
 .postProse strong {
   color: var(--ink);
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .postProse ul {
@@ -138,8 +144,8 @@
 .postProse li {
   position: relative;
   padding-left: 20px;
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--muted);
   margin-bottom: 12px;
 }
@@ -333,8 +339,13 @@
 
 .editorialTable .numCol {
   text-align: right;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+}
+
+.editorialTable td.numCol {
+  font-family: var(--font-google);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0;
+  font-size: 0.92rem;
 }
 
 /* 5. Editorial Pull Quote */
@@ -447,9 +458,11 @@
 }
 
 .metricValue {
-  font-family: var(--font-mono);
+  font-family: var(--font-google);
   font-size: 2.2rem;
   font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
   color: var(--ink);
   line-height: 1;
 }
