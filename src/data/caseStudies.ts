@@ -105,7 +105,7 @@ export const BAGGAGE_CASE: CaseStudyData = {
     explanation: "The team model estimates transfer risk; Copilot uses the operational snapshot to explain the assessment and direct staff to the relevant records.",
     notes: [{ title: "Passenger workflow", detail: "Mobile journey and issue reporting connect to shared operational data." }],
   },
-  stack: ["TypeScript", "Next.js", "React Native / Expo", "FastAPI", "PostgreSQL"],
+  stack: ["TypeScript", "Next.js", "React Native", "Expo", "FastAPI", "PostgreSQL"],
   links: [
     { label: "Copilot API", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/app/api/v1/copilot/chat/route.ts" },
     { label: "Context & streaming", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/copilot.ts" },
@@ -188,7 +188,7 @@ export const AI_MMI_CASE: CaseStudyData = {
     ],
     explanation: "Completed the production hosting migration, then verified the integrated framework upgrade on staging with billable AI endpoints disabled.",
   },
-  stack: ["PHP", "Laravel", "MariaDB / MySQL", "Linux", "Git"],
+  stack: ["PHP", "Laravel", "MariaDB", "MySQL", "Linux", "Git"],
 };
 
 export const CANDYYDATE_CASE: CaseStudyData = {

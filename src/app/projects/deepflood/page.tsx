@@ -8,6 +8,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft } from "lucide-react";
 import LineSidebar from "@/components/LineSidebar";
+import TechStack from "@/components/TechStack";
 import { DEEPFLOOD_PROJECT } from "@/data/projects";
 import styles from "./DeepFlood.module.css";
 
@@ -64,9 +65,7 @@ export default function DeepFloodCaseStudy() {
                 ↗ {DEEPFLOOD_PROJECT.ctaLabel.toLowerCase()}
               </a>
             </div>
-            <div className={styles.metaRow} style={{ marginTop: "10px" }}>
-              <code>Python · TensorFlow/Keras · Pandas · Scikit-learn</code>
-            </div>
+            <TechStack items={["Python", "TensorFlow", "Keras", "Pandas", "Scikit-learn"]} />
           </header>
 
           <article className={styles.postProse}>

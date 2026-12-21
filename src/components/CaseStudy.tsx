@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Database, Layers, Monitor, Search, Target } from "lucide-react";
 import LineSidebar from "@/components/LineSidebar";
+import TechStack from "@/components/TechStack";
 import type { CaseStudyData } from "@/data/caseStudies";
 import { APPLYNK_METRICS } from "@/data/projects";
 import shared from "@/app/projects/deepflood/DeepFlood.module.css";
@@ -183,7 +184,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
 
           <section aria-labelledby="tech-stack">
             <Heading id="tech-stack">Tech stack</Heading>
-            <ul className={styles.stack} role="list">{stack.map((name) => <li key={name}>{name}</li>)}</ul>
+            <TechStack items={stack} />
           </section>
         </article>
 
