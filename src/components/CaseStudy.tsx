@@ -31,7 +31,6 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
     ...(!contextInProduct ? [{ label: contextHeading, id: "context" }] : []),
     { label: engineering.heading, id: "ownership" },
     { label: architectureHeading, id: "system" },
-    { label: "Tech stack", id: "tech-stack" },
   ];
   const contextDetails = context.solution ? (
     <div className={contextInProduct ? styles.productContext : styles.pair}>
@@ -65,6 +64,7 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
                 <ArrowDown size={16} aria-hidden="true" /> {data.secondaryAction?.label ?? (architecture.heading ? "View system" : "View architecture")}
               </a>
             </div>
+            <TechStack items={stack} />
           </header>
 
           {results && (
@@ -220,11 +220,6 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
                 ))}
               </ul>
             )}
-          </section>
-
-          <section aria-labelledby="tech-stack">
-            <Heading id="tech-stack">Tech stack</Heading>
-            <TechStack items={stack} />
           </section>
 
           {data.endNav && (
