@@ -146,38 +146,39 @@ export const BAGGAGE_CASE: CaseStudyData = {
 
 export const FINSIGHT_CASE: CaseStudyData = {
   project: FINSIGHT_PROJECT,
-  lead: "A financial intelligence copilot that helps Hong Kong SMEs assess funding readiness and understand the factors behind their financial position.",
+  lead: "A financial decision-support workspace that helps Hong Kong SMEs assess funding readiness and understand the risks behind their financial position.",
   meta: "BOCHK Challenge 2026 · Team project · Financial Risk & Applied AI",
-  product: {
-    items: [
-      { title: "Credit readiness", detail: "See financial strengths, risk drivers and areas requiring review." },
-      { title: "AI CFO", detail: "Ask questions about the assessment and inspect the supporting financial evidence." },
-    ],
+  results: {
+    items: [{ value: "664", label: "backend tests passed", detail: "Release QA · Local mode" }],
+    note: "Database mode: 662 passed, 2 skipped.",
   },
   context: {
-    problem: "SMEs preparing for financing discussions need to understand their repayment capacity, financial risks and the records supporting an assessment.",
-    solution: "Our team built a workflow that combines financial statement analysis, valuation and credit-readiness scoring with AI advisory grounded in the company's own data.",
+    heading: "Product",
+    problem: "SMEs seeking financing need to understand their repayment capacity, financial risks and the evidence supporting their funding applications.",
+    solution: "Our team built a financial intelligence workspace that turns company financial records into financial diagnostics, credit-readiness assessments and AI-assisted advisory.",
   },
   engineering: {
-    heading: "Risk Scoring & AI Advisory",
-    intro: "I developed the credit-readiness scoring and AI CFO advisory components.",
+    heading: "Engineering decisions",
+    intro: "My work focused on credit-risk scoring, AI advisory and reliable backend services.",
     items: [
-      { title: "Explainable risk assessment", detail: "Implemented a seven-factor credit-readiness scorecard combining liquidity, leverage, debt-service coverage and other financial risks. Separately enforced constraints for accounting inconsistencies and repayment-capacity stress, preventing a favourable composite score from masking material concerns." },
-      { title: "Evidence retrieval", detail: "Built a workspace-scoped BM25 document index that retrieves relevant excerpts and source references alongside structured financial metrics. Regression tests verify ranking, empty results and separation of documents between workspaces." },
-      { title: "Controlled AI advisory", detail: "Combined computed financial outputs and retrieved documents into source-linked explanations. Implemented deterministic fallback and safeguards against unsupported credit-approval claims, keeping financial calculations in the finance engine and lending decisions with human reviewers." },
+      {
+        title: "Make credit readiness explainable",
+        detail: "Built a seven-factor, rule-based credit scorecard covering liquidity, leverage, repayment capacity and other financial risks. Accounting inconsistencies and weak debt-service coverage constrain the readiness classification independently of the composite score.",
+      },
+      {
+        title: "Ground AI in financial evidence",
+        detail: "Implemented workspace-filtered BM25 retrieval alongside computed financial context. The AI CFO returns explanations with source references and uses deterministic templates when the configured model provider fails.",
+      },
+      {
+        title: "Preserve analysis and report state",
+        detail: "Implemented repository-backed persistence for analysis runs, reports and audit events, and developed a report-generation job lifecycle with progress tracking, retry limits and explicit failure states. Validated the workflow through database-backed integration tests.",
+      },
     ],
   },
   architecture: {
-    stages: [
-      { title: "Financial records", detail: "Team financial analysis engine" },
-      { title: "Credit readiness", detail: "Scorecard and hard constraints" },
-      { title: "AI CFO", detail: "Source-linked explanations" },
-      { title: "Human review", detail: "Funding-readiness discussion" },
-    ],
-    branch: "Workspace documents → BM25 retrieval → AI CFO",
-    explanation: "Computed financial results and retrieved evidence feed the advisory component; the scorecard supports review rather than making a credit-approval decision.",
+    explanation: "Financial calculations and credit scoring remain deterministic, while the AI CFO interprets financial context and retrieved evidence to support human review.",
   },
-  stack: ["Python", "FastAPI", "BM25", "React", "TypeScript"],
+  stack: ["Python", "FastAPI", "SQLAlchemy", "BM25", "React", "TypeScript"],
   links: [
     { label: "Risk scoring", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/credit_scoring_engine.py" },
     { label: "Document retrieval", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/data_room/document_index.py" },
@@ -256,7 +257,6 @@ export const CANDYYDATE_CASE: CaseStudyData = {
 };
 
 export const REFERENCED_CASES: Record<string, CaseStudyData> = {
-  [FINSIGHT_PROJECT.slug]: FINSIGHT_CASE,
   [AI_MMI_PROJECT.slug]: AI_MMI_CASE,
   [CANDYYDATE_PROJECT.slug]: CANDYYDATE_CASE,
 };

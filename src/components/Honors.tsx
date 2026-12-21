@@ -1,6 +1,12 @@
 "use client";
 
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import styles from "./Honors.module.css";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface HonorItem {
   title: string;
@@ -88,14 +94,40 @@ const honorGroups: HonorGroup[] = [
 ];
 
 export const Honors = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-honor-reveal]", {
+          y: 26,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
   return (
     <section
       id="honors"
+      ref={sectionRef}
       className={styles.section}
       aria-labelledby="honors-title"
     >
       <div className="container">
-        <div className={styles.headerGrid}>
+        <div className={styles.headerGrid} data-honor-reveal>
           <p className="eyebrow">05 / Honors</p>
           <h2 id="honors-title" className={styles.title}>
             Recognition &amp; <span>Awards.</span>
@@ -104,7 +136,7 @@ export const Honors = () => {
 
         <div className={styles.groups}>
           {honorGroups.map((group) => (
-            <div key={group.category} className={styles.group}>
+            <div key={group.category} className={styles.group} data-honor-reveal>
               <h3 className={styles.category}>{group.category}</h3>
               <div className={styles.items}>
                 {group.items.map((item) => (

@@ -47,9 +47,9 @@ export const APPLYNK_METRICS: ProjectMetrics = {
   reportingPeriodFull: "29 October – 20 December 2026",
   snapshotDate: "20 Dec 2026",
   source: "PostHog",
-  usageLine: "331 unique visitors · 40 visitors who clicked Apply",
+  usageLine: "1,404 visitors · 40 visitors who clicked Apply",
   secondaryNote: "256 live listings as of 20 Dec 2026.",
-  summaryText: "AppLynk ingested 5,052 raw posts and recorded 331 unique visitors and 40 visitors who clicked Apply across the respective reporting windows.",
+  summaryText: "AppLynk ingested 5,052 raw posts and recorded 1,404 visitors and 40 visitors who clicked Apply across the respective reporting windows.",
 };
 
 export const APPLYNK_PROJECT: ProjectData = {

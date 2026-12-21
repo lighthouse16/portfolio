@@ -21,8 +21,12 @@ export const Header = () => {
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
+    const rafId = window.requestAnimationFrame(update);
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", update);
+    };
   }, []);
 
   const handleNav = () => {

@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import TextType from "./TextType";
+import { SplitReveal } from "./SplitReveal";
 import styles from "./About.module.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -64,16 +65,16 @@ export const About = () => {
               />
             </div>
           </h2>
-          <div className={styles.bio} data-reveal>
-            <p>
-              I&apos;m a Computer Science student at The Hong Kong Polytechnic University, pursuing a minor in Applied Mathematics.
-            </p>
-            <p>
-              I build software for AI and data-intensive systems, focusing on backend engineering, data pipelines and model evaluation. I turn unstructured data and model outputs into usable applications, with attention to correctness, evaluation and reliable delivery.
-            </p>
-            <p>
-              I&apos;m especially interested in financial technology and the engineering behind quantitative research and decision-making.
-            </p>
+          <div className={styles.bio}>
+            <SplitReveal text="I'm a Computer Science student at The Hong Kong Polytechnic University, pursuing a minor in Applied Mathematics." />
+            <SplitReveal
+              delay={0.08}
+              text="I build software for AI and data-intensive systems, focusing on backend engineering, data pipelines and model evaluation. I turn unstructured data and model outputs into usable applications, with attention to correctness, evaluation and reliable delivery."
+            />
+            <SplitReveal
+              delay={0.14}
+              text="I'm especially interested in financial technology and the engineering behind quantitative research and decision-making."
+            />
           </div>
 
           <div className={styles.education} data-reveal>
@@ -93,7 +94,7 @@ export const About = () => {
                   The Hong Kong Polytechnic University
                 </h3>
                 <p className={styles.eduDetail}>BSc (Hons) Computer Science</p>
-                <p className={styles.eduDetail}>Minor in Applied Mathematics (in progress)</p>
+                <p className={styles.eduDetail}>Minor in Applied Mathematics</p>
               </div>
             </div>
             <div className={styles.eduMeta}>
