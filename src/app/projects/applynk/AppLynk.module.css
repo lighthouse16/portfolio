@@ -84,6 +84,26 @@
   opacity: 0.48;
   cursor: default;
 }
+.galleryPill .galleryTab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.galleryPill .galleryTab:hover {
+  color: var(--ink);
+}
+.galleryPill .galleryTab[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(17 24 39 / 8%);
+}
 @media (prefers-reduced-motion: no-preference) {
   .galleryPill button svg {
     transition: translate 180ms var(--ease-out);

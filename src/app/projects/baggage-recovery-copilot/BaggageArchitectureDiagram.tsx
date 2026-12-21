@@ -1,274 +1,185 @@
 import styles from "@/app/projects/applynk/AppLynk.module.css";
 
-function SystemNode({
-  x,
-  y,
-  width,
-  height = 82,
-  title,
-  lines,
-  dashed = false,
-}: {
-  x: number;
-  y: number;
-  width: number;
-  height?: number;
-  title: string;
-  lines: string[];
-  dashed?: boolean;
-}) {
-  const center = x + width / 2;
-  const twoLines = lines.length > 1;
-  const titleY = twoLines ? y + 32 : y + height * 0.42;
-
-  return (
-    <g>
-      <rect
-        x={x}
-        y={y}
-        width={width}
-        height={height}
-        rx="8"
-        fill="var(--white)"
-        stroke={dashed ? "var(--muted)" : "var(--line)"}
-        strokeWidth="1.5"
-        strokeDasharray={dashed ? "5 5" : undefined}
-      />
-      <text x={center} y={titleY} fontSize="19" fontWeight="600" fill="var(--ink)" textAnchor="middle">
-        {title}
-      </text>
-      {twoLines ? (
-        <text x={center} y={y + 55} fontSize="15" fill="var(--muted)" textAnchor="middle">
-          <tspan x={center} dy="0">{lines[0]}</tspan>
-          <tspan x={center} dy="19">{lines[1]}</tspan>
-        </text>
-      ) : (
-        <text x={center} y={y + height * 0.72} fontSize="15" fill="var(--muted)" textAnchor="middle">
-          {lines[0]}
-        </text>
-      )}
-    </g>
-  );
-}
-
-function MobileNode({
-  x,
-  y,
-  width,
-  height,
-  titleLines,
-  detailLines,
-  dashed = false,
-}: {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  titleLines: string[];
-  detailLines: string[];
-  dashed?: boolean;
-}) {
-  const center = x + width / 2;
-  const isTwoTitle = titleLines.length > 1;
-  const titleStartY = isTwoTitle ? y + 25 : y + 29;
-  const detailStartY = isTwoTitle ? y + 59 : y + 48;
-
-  return (
-    <g>
-      <rect
-        x={x}
-        y={y}
-        width={width}
-        height={height}
-        rx="8"
-        fill="var(--white)"
-        stroke={dashed ? "var(--muted)" : "var(--line)"}
-        strokeWidth="1.5"
-        strokeDasharray={dashed ? "4 4" : undefined}
-      />
-      <text x={center} y={titleStartY} fontSize="13.5" fontWeight="600" fill="var(--ink)" textAnchor="middle">
-        {titleLines.map((line, i) => (
-          <tspan key={line} x={center} dy={i === 0 ? 0 : 16}>{line}</tspan>
-        ))}
-      </text>
-      <text x={center} y={detailStartY} fontSize="11.5" fill="var(--muted)" textAnchor="middle">
-        {detailLines.map((line, i) => (
-          <tspan key={line} x={center} dy={i === 0 ? 0 : 14}>{line}</tspan>
-        ))}
-      </text>
-    </g>
-  );
-}
-
 function DesktopDiagram() {
   return (
     <svg
       className={styles.diagramDesktop}
-      viewBox="0 0 1200 568"
+      viewBox="0 0 1120 406"
       role="img"
       aria-labelledby="baggage-arch-title baggage-arch-desc"
     >
-      <title id="baggage-arch-title">Baggage Recovery Copilot integrated prototype architecture</title>
+      <title id="baggage-arch-title">Baggage Recovery Copilot — logical architecture</title>
       <desc id="baggage-arch-desc">
-        Layered logical view across Client, Service and Data layers. Staff operations portal connects bidirectionally
-        to the Next.js Operations and AI API. Passenger app connects bidirectionally to the shared FastAPI backend,
-        which runs the team ML risk inference model and connects to PostgreSQL. The Operations and AI API connects
-        to the shared FastAPI backend and sends only validated operational context (excluding PII and PNR) to the
-        external LLM provider.
+        The staff operations portal connects to the Next.js operations and copilot API, which validates operational
+        context and streams replies from an external LLM. The passenger app and staff API access a shared FastAPI
+        backend, including the team&apos;s ML risk model, backed by PostgreSQL.
       </desc>
       <defs>
-        <marker id="baggage-blue-end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-          <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--link-blue)" />
+        <marker
+          id="baggage-arrow-blue"
+          markerWidth="7"
+          markerHeight="7"
+          viewBox="0 0 8 8"
+          refX="4"
+          refY="4"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0L8 4L0 8Z" fill="var(--link-blue)" />
         </marker>
-        <marker id="baggage-blue-start" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="strokeWidth">
-          <path d="M7 0 L0 3.5 L7 7 Z" fill="var(--link-blue)" />
-        </marker>
-        <marker id="baggage-gray-end" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-          <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--muted)" />
-        </marker>
-        <marker id="baggage-gray-start" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto" markerUnits="strokeWidth">
-          <path d="M7 0 L0 3.5 L7 7 Z" fill="var(--muted)" />
+        <marker
+          id="baggage-arrow-gray"
+          markerWidth="7"
+          markerHeight="7"
+          viewBox="0 0 8 8"
+          refX="4"
+          refY="4"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0L8 4L0 8Z" fill="var(--muted)" />
         </marker>
       </defs>
 
-      {/* Layer containers */}
-      <rect x="414" y="20" width="762" height="130" rx="12" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-      <text x="438" y="42" fontSize="14.5" fontWeight="500" fill="var(--muted)">Client layer</text>
-
-      <rect x="414" y="198" width="762" height="156" rx="12" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-      <text x="438" y="222" fontSize="14.5" fontWeight="500" fill="var(--muted)">Service layer · Integrated prototype</text>
-
-      <rect x="414" y="402" width="762" height="112" rx="12" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-      <text x="438" y="426" fontSize="14.5" fontWeight="500" fill="var(--muted)">Data layer</text>
-
-      {/* External service label */}
-      <text x="129" y="226" fontSize="14.5" fontWeight="500" fill="var(--muted)" textAnchor="middle">External service</text>
-
-      {/* Connectors */}
-      <g
-        fill="none"
-        stroke="var(--link-blue)"
-        strokeWidth="2"
-        markerStart="url(#baggage-blue-start)"
-        markerEnd="url(#baggage-blue-end)"
-      >
-        <path d="M572 134 V238" />
-        <path d="M1018 134 V238" />
-        <path d="M708 285 H882" />
-        <path d="M1018 332 V418" />
-      </g>
-
-      <path
-        d="M436 285 H236"
-        fill="none"
-        stroke="var(--muted)"
-        strokeWidth="1.8"
-        strokeDasharray="5 6"
-        markerStart="url(#baggage-gray-start)"
-        markerEnd="url(#baggage-gray-end)"
+      <rect
+        x=".75"
+        y=".75"
+        width="1118.5"
+        height="404.5"
+        rx="14"
+        fill="var(--white)"
+        stroke="var(--line)"
+        strokeWidth="1.5"
       />
 
-      {/* Connector labels */}
-      <text x="584" y="179" fontSize="14.5" fill="var(--muted)">UI &amp; streaming</text>
-      <text x="1030" y="179" fontSize="14.5" fill="var(--muted)">REST API</text>
-      <text x="795" y="273" fontSize="14.5" fill="var(--muted)" textAnchor="middle">Transfers &amp; risk</text>
-      <text x="1030" y="383" fontSize="14.5" fill="var(--muted)">Read / write</text>
+      <g fontFamily="var(--font-google)">
+        {/* Column headings align with node content and are clear of every connector. */}
+        <g fill="var(--muted)" fontSize="15" fontWeight="500">
+          <text x="32" y="39">Applications</text>
+          <text x="431" y="39">Application services</text>
+          <text x="858" y="39">AI &amp; data</text>
+        </g>
+        <g stroke="var(--line)" strokeWidth="1">
+          <path d="M32 53H292" />
+          <path d="M431 53H719" />
+          <path d="M858 53H1088" />
+        </g>
 
-      <text x="324" y="272" fontSize="14.5" fontWeight="500" fill="var(--ink)" textAnchor="middle">Validated context</text>
-      <text x="324" y="307" fontSize="13.5" fill="var(--muted)" textAnchor="middle">Excludes PII &amp; PNR</text>
+        {/* Connections are routed before nodes; labels sit above or beside lines. */}
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8">
+          <path
+            d="M300 123H423"
+            stroke="var(--link-blue)"
+            markerStart="url(#baggage-arrow-blue)"
+            markerEnd="url(#baggage-arrow-blue)"
+          />
+          <path
+            d="M727 123H850"
+            stroke="var(--link-blue)"
+            strokeDasharray="5 4"
+            markerStart="url(#baggage-arrow-blue)"
+            markerEnd="url(#baggage-arrow-blue)"
+          />
+          <path
+            d="M575 180V256"
+            stroke="var(--muted)"
+            markerStart="url(#baggage-arrow-gray)"
+            markerEnd="url(#baggage-arrow-gray)"
+          />
+          <path
+            d="M300 315H423"
+            stroke="var(--muted)"
+            markerStart="url(#baggage-arrow-gray)"
+            markerEnd="url(#baggage-arrow-gray)"
+          />
+          <path
+            d="M727 315H850"
+            stroke="var(--muted)"
+            markerStart="url(#baggage-arrow-gray)"
+            markerEnd="url(#baggage-arrow-gray)"
+          />
+        </g>
 
-      {/* Nodes */}
-      <SystemNode
-        x={438}
-        y={54}
-        width={268}
-        height={78}
-        title="Staff operations portal"
-        lines={["Web workspace"]}
-      />
-      <SystemNode
-        x={884}
-        y={54}
-        width={268}
-        height={78}
-        title="Passenger app"
-        lines={["React Native / Expo"]}
-      />
+        <g fontSize="14.5" fontWeight="400" fill="var(--muted)">
+          <text x="361.5" y="111" textAnchor="middle">API &amp; streaming</text>
+          <text x="788.5" y="109" textAnchor="middle" fill="var(--link-blue)" fontWeight="500">
+            Validated context
+          </text>
+          <text x="788.5" y="144" textAnchor="middle">Streamed reply</text>
+          <text x="591" y="222">Transfers &amp; risk</text>
+          <text x="361.5" y="303" textAnchor="middle">REST API</text>
+          <text x="788.5" y="303" textAnchor="middle">Read / write</text>
+        </g>
 
-      <SystemNode
-        x={24}
-        y={240}
-        width={210}
-        height={90}
-        title="LLM provider"
-        lines={["External AI model"]}
-        dashed
-      />
-      <SystemNode
-        x={438}
-        y={240}
-        width={268}
-        height={90}
-        title="Operations & AI API"
-        lines={["Next.js · AI Copilot", "Validates context & cache"]}
-      />
-      <SystemNode
-        x={884}
-        y={240}
-        width={268}
-        height={90}
-        title="Shared backend"
-        lines={["FastAPI · Operational API", "Team ML risk inference"]}
-      />
+        {/* Clients */}
+        <g fill="var(--paper)" stroke="var(--line)" strokeWidth="1.4">
+          <rect x="32" y="72" width="260" height="102" rx="8" />
+          <rect x="32" y="264" width="260" height="102" rx="8" />
+        </g>
+        <g fill="var(--ink)" fontSize="21" fontWeight="600">
+          <text x="52" y="113">Staff operations portal</text>
+          <text x="52" y="305">Passenger app</text>
+        </g>
+        <g fill="var(--muted)" fontSize="16">
+          <text x="52" y="139">Flight queue · AI Copilot</text>
+          <text x="52" y="331">React Native · Baggage status</text>
+        </g>
 
-      {/* PostgreSQL cylinder */}
-      <g>
-        <path
-          d="M898 431 Q898 420 1018 420 Q1138 420 1138 431 V487 Q1138 498 1018 498 Q898 498 898 487 Z"
-          fill="var(--white)"
-          stroke="var(--muted)"
-          strokeWidth="1.5"
-        />
-        <path d="M898 431 Q898 442 1018 442 Q1138 442 1138 431" fill="none" stroke="var(--muted)" strokeWidth="1.3" />
-        <text x="1018" y="464" fontSize="19" fontWeight="600" fill="var(--ink)" textAnchor="middle">PostgreSQL</text>
-        <text x="1018" y="485" fontSize="14.5" fill="var(--muted)" textAnchor="middle">Flights, bags &amp; risk records</text>
-      </g>
-
-      {/* Legend */}
-      <g fontSize="14.5" fill="var(--muted)">
-        <path
-          d="M28 543 H70"
-          fill="none"
-          stroke="var(--link-blue)"
-          strokeWidth="2"
-          markerStart="url(#baggage-blue-start)"
-          markerEnd="url(#baggage-blue-end)"
-        />
-        <text x="82" y="548">Operational &amp; API flow</text>
-
-        <path
-          d="M294 543 H336"
-          fill="none"
-          stroke="var(--muted)"
-          strokeWidth="1.8"
-          strokeDasharray="5 6"
-          markerStart="url(#baggage-gray-start)"
-          markerEnd="url(#baggage-gray-end)"
-        />
-        <text x="348" y="548">Validated AI context request</text>
-
+        {/* Services */}
         <rect
-          x="592"
-          y="535"
-          width="24"
-          height="16"
-          rx="3"
+          x="431"
+          y="72"
+          width="288"
+          height="102"
+          rx="8"
+          fill="var(--white)"
+          stroke="var(--link-blue)"
+          strokeWidth="1.8"
+        />
+        <rect
+          x="431"
+          y="264"
+          width="288"
+          height="102"
+          rx="8"
+          fill="var(--paper)"
+          stroke="var(--line)"
+          strokeWidth="1.4"
+        />
+        <g fill="var(--ink)" fontSize="21" fontWeight="600">
+          <text x="451" y="105">Operations &amp; Copilot API</text>
+          <text x="451" y="305">Shared backend</text>
+        </g>
+        <g fill="var(--muted)" fontSize="16">
+          <text x="451" y="130">Next.js · Context validation</text>
+          <text x="451" y="152">Streaming · Server-side cache</text>
+          <text x="451" y="331">FastAPI · Team ML risk model</text>
+        </g>
+
+        {/* External provider and database */}
+        <rect
+          x="858"
+          y="72"
+          width="230"
+          height="102"
+          rx="8"
           fill="var(--white)"
           stroke="var(--muted)"
-          strokeWidth="1.5"
-          strokeDasharray="3 3"
+          strokeWidth="1.4"
+          strokeDasharray="5 4"
         />
-        <text x="626" y="548">External service</text>
+        <text x="878" y="113" fill="var(--ink)" fontSize="21" fontWeight="600">LLM provider</text>
+        <text x="878" y="139" fill="var(--muted)" fontSize="16">External AI service</text>
+
+        <g stroke="var(--line)" strokeWidth="1.4">
+          <path
+            d="M858 277C858 269 909.5 264 973 264S1088 269 1088 277V353C1088 361 1036.5 366 973 366S858 361 858 353Z"
+            fill="var(--paper)"
+          />
+          <ellipse cx="973" cy="277" rx="115" ry="13" fill="var(--white)" />
+        </g>
+        <text x="973" y="318" textAnchor="middle" fill="var(--ink)" fontSize="21" fontWeight="600">PostgreSQL</text>
+        <text x="973" y="342" textAnchor="middle" fill="var(--muted)" fontSize="15.5">
+          Flights · bookings · bags
+        </text>
       </g>
     </svg>
   );
@@ -278,160 +189,159 @@ function MobileDiagram() {
   return (
     <svg
       className={styles.diagramMobile}
-      viewBox="0 0 380 618"
+      viewBox="0 0 380 510"
       role="img"
       aria-labelledby="baggage-arch-mobile-title baggage-arch-mobile-desc"
     >
-      <title id="baggage-arch-mobile-title">Baggage Recovery Copilot integrated prototype architecture</title>
+      <title id="baggage-arch-mobile-title">Baggage Recovery Copilot — logical architecture, mobile</title>
       <desc id="baggage-arch-mobile-desc">
-        Mobile layered view across Client, Service, External and Data layers showing bidirectional connections between
-        the Staff operations portal, Operations and AI API, external LLM provider (validated context excluding PII
-        and PNR), Passenger app, shared FastAPI backend (team ML risk inference) and PostgreSQL.
+        The staff operations portal connects to the Next.js operations and copilot API, which validates operational
+        context and streams replies from an external LLM. The passenger app and staff API access a shared FastAPI
+        backend, including the team&apos;s ML risk model, backed by PostgreSQL.
       </desc>
       <defs>
-        <marker id="baggage-m-blue-end" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto" markerUnits="strokeWidth">
-          <path d="M0 0 L6.5 3.25 L0 6.5 Z" fill="var(--link-blue)" />
+        <marker
+          id="baggage-m-arrow-blue"
+          markerWidth="6"
+          markerHeight="6"
+          viewBox="0 0 8 8"
+          refX="4"
+          refY="4"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0L8 4L0 8Z" fill="var(--link-blue)" />
         </marker>
-        <marker id="baggage-m-blue-start" markerWidth="6.5" markerHeight="6.5" refX="1" refY="3.25" orient="auto" markerUnits="strokeWidth">
-          <path d="M6.5 0 L0 3.25 L6.5 6.5 Z" fill="var(--link-blue)" />
-        </marker>
-        <marker id="baggage-m-gray-end" markerWidth="6.5" markerHeight="6.5" refX="5.5" refY="3.25" orient="auto" markerUnits="strokeWidth">
-          <path d="M0 0 L6.5 3.25 L0 6.5 Z" fill="var(--muted)" />
-        </marker>
-        <marker id="baggage-m-gray-start" markerWidth="6.5" markerHeight="6.5" refX="1" refY="3.25" orient="auto" markerUnits="strokeWidth">
-          <path d="M6.5 0 L0 3.25 L6.5 6.5 Z" fill="var(--muted)" />
+        <marker
+          id="baggage-m-arrow-gray"
+          markerWidth="6"
+          markerHeight="6"
+          viewBox="0 0 8 8"
+          refX="4"
+          refY="4"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0L8 4L0 8Z" fill="var(--muted)" />
         </marker>
       </defs>
 
-      {/* Layer containers */}
-      <rect x="14" y="14" width="352" height="122" rx="10" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-      <text x="26" y="34" fontSize="11.5" fontWeight="500" fill="var(--muted)">Client layer</text>
-
-      <rect x="14" y="186" width="352" height="196" rx="10" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-      <text x="150" y="206" fontSize="11.5" fontWeight="500" fill="var(--muted)" textAnchor="middle">Service layer</text>
-
-      <rect x="14" y="454" width="168" height="104" rx="10" fill="var(--white)" stroke="var(--muted)" strokeWidth="1.2" strokeDasharray="4 4" />
-      <text x="64" y="473" fontSize="11" fontWeight="500" fill="var(--muted)" textAnchor="start">External service</text>
-
-      <rect x="198" y="454" width="168" height="104" rx="10" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5" />
-      <text x="262" y="473" fontSize="11" fontWeight="500" fill="var(--muted)" textAnchor="start">Data layer</text>
-
-      {/* Blue connectors (placed clear of all text labels) */}
-      <g
-        fill="none"
-        stroke="var(--link-blue)"
-        strokeWidth="1.8"
-        markerStart="url(#baggage-m-blue-start)"
-        markerEnd="url(#baggage-m-blue-end)"
-      >
-        <path d="M62 126 V218" />
-        <path d="M238 126 V218" />
-        <path d="M148 318 V352 H224 V318" />
-        <path d="M250 318 V484" />
-      </g>
-
-      {/* Gray dashed connector to LLM (clear of all text labels) */}
-      <path
-        d="M52 318 V482"
-        fill="none"
-        stroke="var(--muted)"
-        strokeWidth="1.6"
-        strokeDasharray="4 4"
-        markerStart="url(#baggage-m-gray-start)"
-        markerEnd="url(#baggage-m-gray-end)"
+      <rect
+        x=".6"
+        y=".6"
+        width="378.8"
+        height="508.8"
+        rx="12"
+        fill="var(--white)"
+        stroke="var(--line)"
+        strokeWidth="1.2"
       />
 
-      {/* Connector labels positioned beside connectors (zero line overlap) */}
-      <g fontSize="11" fill="var(--muted)">
-        <text x="72" y="165" textAnchor="start">UI &amp; streaming</text>
-        <text x="248" y="165" textAnchor="start">REST API</text>
-        <text x="186" y="370" textAnchor="middle">Transfers &amp; risk</text>
-        <text x="260" y="421" textAnchor="start">Read / write</text>
+      <g fontFamily="var(--font-google)">
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
+          <path
+            d="M95 119V207"
+            stroke="var(--link-blue)"
+            markerStart="url(#baggage-m-arrow-blue)"
+            markerEnd="url(#baggage-m-arrow-blue)"
+          />
+          <path
+            d="M285 119V207"
+            stroke="var(--muted)"
+            markerStart="url(#baggage-m-arrow-gray)"
+            markerEnd="url(#baggage-m-arrow-gray)"
+          />
+          <path
+            d="M159 207V182H221V207"
+            stroke="var(--muted)"
+            markerStart="url(#baggage-m-arrow-gray)"
+            markerEnd="url(#baggage-m-arrow-gray)"
+          />
+          <path
+            d="M95 321V400"
+            stroke="var(--link-blue)"
+            strokeDasharray="4 3"
+            markerStart="url(#baggage-m-arrow-blue)"
+            markerEnd="url(#baggage-m-arrow-blue)"
+          />
+          <path
+            d="M285 321V400"
+            stroke="var(--muted)"
+            markerStart="url(#baggage-m-arrow-gray)"
+            markerEnd="url(#baggage-m-arrow-gray)"
+          />
+        </g>
 
-        <text x="62" y="413" fontWeight="500" fill="var(--ink)" textAnchor="start">Validated context</text>
-        <text x="62" y="428" textAnchor="start">Excludes PII &amp; PNR</text>
-      </g>
+        <g fill="var(--muted)" fontSize="11.5">
+          <text x="106" y="152">API / stream</text>
+          <text x="296" y="152">REST API</text>
+          <text x="190" y="174" textAnchor="middle">Transfers &amp; risk</text>
+          <text x="106" y="354" fill="var(--link-blue)" fontWeight="500">Validated context</text>
+          <text x="106" y="370">Streamed reply</text>
+          <text x="296" y="364">Read / write</text>
+        </g>
 
-      {/* Nodes */}
-      <MobileNode
-        x={26}
-        y={46}
-        width={152}
-        height={78}
-        titleLines={["Staff operations", "portal"]}
-        detailLines={["Web workspace"]}
-      />
-      <MobileNode
-        x={202}
-        y={46}
-        width={152}
-        height={78}
-        titleLines={["Passenger app"]}
-        detailLines={["React Native / Expo"]}
-      />
-
-      <MobileNode
-        x={26}
-        y={220}
-        width={152}
-        height={96}
-        titleLines={["Operations &", "AI API"]}
-        detailLines={["Next.js · AI Copilot", "Context & cache"]}
-      />
-      <MobileNode
-        x={202}
-        y={220}
-        width={152}
-        height={96}
-        titleLines={["Shared backend"]}
-        detailLines={["FastAPI · Ops API", "Team ML risk model"]}
-      />
-
-      <MobileNode
-        x={26}
-        y={484}
-        width={144}
-        height={62}
-        titleLines={["LLM provider"]}
-        detailLines={["External AI model"]}
-        dashed
-      />
-
-      {/* Mobile PostgreSQL cylinder */}
-      <g>
-        <path
-          d="M210 492 Q210 484 282 484 Q354 484 354 492 V538 Q354 546 282 546 Q210 546 210 538 Z"
+        <g fill="var(--paper)" stroke="var(--line)" strokeWidth="1.2">
+          <rect x="14" y="22" width="162" height="91" rx="7" />
+          <rect x="204" y="22" width="162" height="91" rx="7" />
+          <rect x="204" y="213" width="162" height="103" rx="7" />
+        </g>
+        <rect
+          x="14"
+          y="213"
+          width="162"
+          height="103"
+          rx="7"
+          fill="var(--white)"
+          stroke="var(--link-blue)"
+          strokeWidth="1.7"
+        />
+        <rect
+          x="14"
+          y="406"
+          width="162"
+          height="82"
+          rx="7"
           fill="var(--white)"
           stroke="var(--muted)"
-          strokeWidth="1.4"
+          strokeWidth="1.2"
+          strokeDasharray="4 3"
         />
-        <path d="M210 492 Q210 500 282 500 Q354 500 354 492" fill="none" stroke="var(--muted)" strokeWidth="1.2" />
-        <text x="282" y="519" fontSize="13.5" fontWeight="600" fill="var(--ink)" textAnchor="middle">PostgreSQL</text>
-        <text x="282" y="535" fontSize="10.5" fill="var(--muted)" textAnchor="middle">Flights, bags &amp; risk</text>
-      </g>
 
-      {/* Legend */}
-      <g fontSize="11.5" fill="var(--muted)">
-        <path
-          d="M22 582 H52"
-          fill="none"
-          stroke="var(--link-blue)"
-          strokeWidth="1.8"
-          markerStart="url(#baggage-m-blue-start)"
-          markerEnd="url(#baggage-m-blue-end)"
-        />
-        <text x="60" y="586">Operational &amp; API flow</text>
+        <g fill="var(--ink)" fontSize="16" fontWeight="600" textAnchor="middle">
+          <text x="95" y="49">
+            Staff operations
+            <tspan x="95" dy="18">portal</tspan>
+          </text>
+          <text x="285" y="58">Passenger app</text>
+          <text x="95" y="240">
+            Operations &amp;
+            <tspan x="95" dy="18">Copilot API</tspan>
+          </text>
+          <text x="285" y="252">Shared backend</text>
+          <text x="95" y="440">LLM provider</text>
+        </g>
 
-        <path
-          d="M198 582 H228"
-          fill="none"
-          stroke="var(--muted)"
-          strokeWidth="1.6"
-          strokeDasharray="4 4"
-          markerStart="url(#baggage-m-gray-start)"
-          markerEnd="url(#baggage-m-gray-end)"
-        />
-        <text x="236" y="586">Validated AI request</text>
+        <g fill="var(--muted)" fontSize="12.5" textAnchor="middle">
+          <text x="95" y="87">Flight queue · AI Copilot</text>
+          <text x="285" y="77">React Native</text>
+          <text x="285" y="93">Baggage status</text>
+          <text x="95" y="279" fontSize="11.5">Next.js · Context validation</text>
+          <text x="95" y="296">Streaming · Cache</text>
+          <text x="285" y="275">FastAPI</text>
+          <text x="285" y="292">Team ML risk model</text>
+          <text x="95" y="459">External AI service</text>
+        </g>
+
+        <g stroke="var(--line)" strokeWidth="1.2">
+          <path
+            d="M204 416C204 409 240 406 285 406S366 409 366 416V478C366 485 330 488 285 488S204 485 204 478Z"
+            fill="var(--paper)"
+          />
+          <ellipse cx="285" cy="416" rx="81" ry="10" fill="var(--white)" />
+        </g>
+        <text x="285" y="449" fill="var(--ink)" fontSize="16" fontWeight="600" textAnchor="middle">PostgreSQL</text>
+        <text x="285" y="468" fill="var(--muted)" fontSize="12.5" textAnchor="middle">
+          Flights · bookings · bags
+        </text>
       </g>
     </svg>
   );
@@ -439,16 +349,12 @@ function MobileDiagram() {
 
 export default function BaggageArchitectureDiagram() {
   return (
-    <figure className={styles.diagramFigure} aria-labelledby="baggage-architecture-heading">
-      <div className={styles.diagramHeader}>
-        <h3 id="baggage-architecture-heading">System architecture</h3>
-      </div>
-      <div className={styles.diagramViewport} role="region" aria-labelledby="baggage-architecture-heading" tabIndex={0}>
+    <figure className={styles.diagramFigure} aria-label="Baggage Recovery Copilot system architecture">
+      <div className={styles.diagramViewport} role="region" aria-label="Baggage Recovery Copilot system architecture" tabIndex={0}>
         <DesktopDiagram />
         <MobileDiagram />
       </div>
       <figcaption className={styles.diagramCaption}>
-        <p>The team&apos;s ML model estimates transfer risk. The Copilot uses validated flight and baggage information to explain operational exceptions and support staff decisions.</p>
         <p>Integrated prototype architecture; the standalone public preview runs on synthetic snapshot data.</p>
       </figcaption>
     </figure>

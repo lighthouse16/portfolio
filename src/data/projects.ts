@@ -124,9 +124,9 @@ export const BAGGAGE_PROJECT: ProjectData = {
   origin: "cathay-hackathon",
   cover: { src: "/projects/baggage-recovery-copilot/covers/cathay-cover.png", width: 627, height: 418, position: "50% 20%", alt: "Baggage Recovery Copilot cover" },
   href: "/projects/baggage-recovery-copilot/",
-  liveUrl: "https://cathay.haidangtrih.me/#transfer-control",
+  liveUrl: "https://github.com/lighthouse16/polyaero-cathay-smarttag",
   status: "Static demo · Synthetic data",
-  ctaLabel: "Open prototype demo",
+  ctaLabel: "View GitHub repository",
 };
 
 export const FINSIGHT_PROJECT: ProjectData = {

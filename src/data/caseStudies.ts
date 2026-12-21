@@ -6,7 +6,7 @@ type Entry = {
   evidence?: { label: string; href: string };
   evidenceLinks?: { label: string; href: string }[];
 };
-type Screenshot = { src: string; width: number; height: number; label: string };
+type Screenshot = { src: string; width: number; height: number; label: string; shortLabel?: string };
 type Result = { value: string; label: string; detail?: string };
 
 export interface CaseStudyData {
@@ -26,7 +26,7 @@ export interface CaseStudyData {
 }
 
 const count = (n: number) => n.toLocaleString("en-US");
-const screenshot = (src: string, label: string): Screenshot => ({ src, width: 1023, height: 682, label });
+const screenshot = (src: string, label: string, shortLabel?: string): Screenshot => ({ src, width: 1023, height: 682, label, shortLabel });
 
 export const APPLYNK_CASE: CaseStudyData = {
   project: APPLYNK_PROJECT,
@@ -97,8 +97,8 @@ export const BAGGAGE_CASE: CaseStudyData = {
   product: {
     intro: "Prototype environment using synthetic operational data.",
     screenshots: [
-      screenshot("/projects/baggage-recovery-copilot/covers/transfer-control.webp", "Prioritise flights and identify baggage transfers requiring attention."),
-      screenshot("/projects/baggage-recovery-copilot/covers/copilot-response.webp", "Investigate at-risk transfers with context-grounded AI assistance."),
+      screenshot("/projects/baggage-recovery-copilot/covers/copilot-response.webp", "Investigate at-risk transfers with context-grounded AI assistance.", "AI Copilot"),
+      screenshot("/projects/baggage-recovery-copilot/covers/transfer-control.webp", "Prioritise flights and identify baggage transfers requiring attention.", "Transfer Control"),
     ],
   },
   context: {
@@ -108,7 +108,7 @@ export const BAGGAGE_CASE: CaseStudyData = {
   },
   engineering: {
     heading: "Engineering decisions",
-    intro: "My work focused on the AI Copilot, staff-side backend services and mobile application delivery (including the React Native passenger app published as an Android APK).",
+    intro: "I built the AI Copilot and staff-side backend services, and contributed to the React Native passenger app.",
     items: [
       {
         title: "Ground AI in operational evidence",
@@ -139,7 +139,7 @@ export const BAGGAGE_CASE: CaseStudyData = {
     ],
   },
   architecture: {
-    explanation: "The staff operations portal communicates with the Next.js Operations & AI API, which retrieves operational data from the shared FastAPI backend and sends only validated context to the external LLM provider. The React Native passenger app connects directly to the shared backend, which runs the team's ML risk model and persists flight, baggage and risk records in PostgreSQL.",
+    explanation: "The ML model identifies risky transfers, while the Copilot interprets operational evidence to support staff decisions.",
   },
   stack: ["TypeScript", "Next.js", "React Native", "Expo", "FastAPI", "PostgreSQL"],
 };

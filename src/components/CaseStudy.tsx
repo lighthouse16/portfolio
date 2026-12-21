@@ -111,26 +111,43 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
                     </figure>
                     {screenshots.length > 1 && (
                       <div className={styles.galleryControls} role="group" aria-label="Product screenshots">
-                        <div className={styles.galleryPill}>
-                          <button
-                            type="button"
-                            aria-label="Previous screenshot"
-                            aria-controls={`${project.slug}-screenshots`}
-                            disabled={activeScreenshot === 0}
-                            onClick={() => setActiveScreenshot((index) => Math.max(0, index - 1))}
-                          >
-                            <ChevronLeft size={18} strokeWidth={1.75} aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            aria-label="Next screenshot"
-                            aria-controls={`${project.slug}-screenshots`}
-                            disabled={activeScreenshot === screenshots.length - 1}
-                            onClick={() => setActiveScreenshot((index) => Math.min(screenshots.length - 1, index + 1))}
-                          >
-                            <ChevronRight size={18} strokeWidth={1.75} aria-hidden="true" />
-                          </button>
-                        </div>
+                        {screenshots.some((item) => item.shortLabel) ? (
+                          <div className={styles.galleryPill}>
+                            {screenshots.map(({ label, shortLabel }, index) => (
+                              <button
+                                key={label}
+                                type="button"
+                                className={styles.galleryTab}
+                                aria-controls={`${project.slug}-screenshots`}
+                                aria-pressed={activeScreenshot === index}
+                                onClick={() => setActiveScreenshot(index)}
+                              >
+                                {shortLabel ?? label}
+                              </button>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className={styles.galleryPill}>
+                            <button
+                              type="button"
+                              aria-label="Previous screenshot"
+                              aria-controls={`${project.slug}-screenshots`}
+                              disabled={activeScreenshot === 0}
+                              onClick={() => setActiveScreenshot((index) => Math.max(0, index - 1))}
+                            >
+                              <ChevronLeft size={18} strokeWidth={1.75} aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label="Next screenshot"
+                              aria-controls={`${project.slug}-screenshots`}
+                              disabled={activeScreenshot === screenshots.length - 1}
+                              onClick={() => setActiveScreenshot((index) => Math.min(screenshots.length - 1, index + 1))}
+                            >
+                              <ChevronRight size={18} strokeWidth={1.75} aria-hidden="true" />
+                            </button>
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
