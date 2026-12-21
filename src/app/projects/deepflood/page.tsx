@@ -62,7 +62,7 @@ export default function DeepFloodCaseStudy() {
               <span>{DEEPFLOOD_PROJECT.status}</span>
               <span className={styles.metaDot}>·</span>
               <a href={DEEPFLOOD_PROJECT.liveUrl} target="_blank" rel="noreferrer" className={styles.metaLink}>
-                ↗ {DEEPFLOOD_PROJECT.ctaLabel.toLowerCase()}
+                <span aria-hidden="true">↗</span> {DEEPFLOOD_PROJECT.ctaLabel.toLowerCase()}
               </a>
             </div>
             <TechStack items={["Python", "TensorFlow", "Keras", "Pandas", "Scikit-learn"]} />

@@ -29,8 +29,22 @@
   transition: color 150ms var(--ease-out);
 }
 
-.backLink:hover {
+.backLink:is(:hover, :focus-visible) {
   color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backLink svg,
+  .metaLink span {
+    display: inline-block;
+    transition: translate 180ms var(--ease-out);
+  }
+  .backLink:is(:hover, :focus-visible) svg {
+    translate: -4px 0;
+  }
+  .metaLink:is(:hover, :focus-visible) span {
+    translate: 2px -2px;
+  }
 }
 
 .header {

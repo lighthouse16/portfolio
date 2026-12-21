@@ -175,8 +175,9 @@
 .diagramCaption { margin-top: 8px; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 .diagramCaption p + p { margin-top: 4px; }
 .sourceLinks { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; list-style: none; font-size: 0.84rem; }
-.sourceLinks a { display: inline-flex; align-items: center; gap: 3px; color: var(--link-blue); }
-.sourceLinks a:hover { text-decoration: underline; }
+.sourceLinks a, .evidenceLink { display: inline-flex; align-items: center; gap: 3px; color: var(--link-blue); }
+.sourceLinks a:hover, .evidenceLink:hover { text-decoration: underline; }
+.resultLink { margin-top: 8px; font-size: 0.86rem; }
 .endNav {
   display: flex;
   flex-wrap: wrap;
@@ -196,6 +197,28 @@
   transition: color 150ms var(--ease-out);
 }
 .endNavLink:hover { color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .actions a svg,
+  .sourceLinks a svg,
+  .evidenceLink svg,
+  .endNavLink svg {
+    transition: translate 180ms var(--ease-out);
+  }
+  .actions .primary:is(:hover, :focus-visible) svg,
+  .sourceLinks a:is(:hover, :focus-visible) svg,
+  .evidenceLink:is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
+  }
+  .actions .secondary:is(:hover, :focus-visible) svg {
+    translate: 0 3px;
+  }
+  .endNavLink:first-child:is(:hover, :focus-visible) svg {
+    translate: -4px 0;
+  }
+  .endNavLink:last-child:is(:hover, :focus-visible) svg {
+    translate: 4px 0;
+  }
+}
 @media (max-width: 760px) {
   .flowArrow { top: auto; translate: none; }
   .diagramScrollHint { display: inline; }

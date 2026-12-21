@@ -90,6 +90,16 @@
 
 .contact span { color: var(--blue); }
 
+@media (prefers-reduced-motion: no-preference) {
+  .contact span {
+    display: inline-block;
+    transition: translate 180ms var(--ease-out);
+  }
+  .contact:is(:hover, :focus-visible) span {
+    translate: 2px -2px;
+  }
+}
+
 .menu {
   display: none;
   justify-self: end;

@@ -375,5 +375,9 @@
 .referenceContext, .reference figcaption { color: var(--muted); }
 .referenceLink { display: inline-flex; align-items: center; gap: 6px; color: var(--link-blue); margin-bottom: 26px; }
 .referenceLink:is(:hover, :focus-visible) { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .referenceLink svg { transition: translate 180ms var(--ease-out); }
+  .referenceLink:is(:hover, :focus-visible) svg { translate: 2px -2px; }
+}
 .reference figure img { display: block; max-width: 100%; max-height: 540px; width: auto; height: auto; border: 1px solid var(--line); border-radius: 14px; }
 .reference figcaption { margin-top: 8px; font-size: 0.85rem; }

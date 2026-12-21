@@ -741,8 +741,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .projects a svg { transition: translate 180ms var(--ease-out); }
-  .projects a:is(:hover, :focus-visible) svg { translate: 2px -2px; }
+  .orgWebsite svg,
+  .metricLink svg,
+  .projects a svg {
+    transition: translate 180ms var(--ease-out);
+  }
+  .orgWebsite:is(:hover, :focus-visible) svg,
+  .metricLink:is(:hover, :focus-visible) svg,
+  .projects a:is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
+  }
 }
 .toggleCircle { border: 0; cursor: pointer; }
 @media (max-width: 600px) {

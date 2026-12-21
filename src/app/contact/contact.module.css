@@ -122,6 +122,15 @@ a.channel:is(:hover, :focus-visible) .channelValue {
   text-underline-offset: 0.15em;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  a.channel svg {
+    transition: translate 180ms var(--ease-out);
+  }
+  a.channel:is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
+  }
+}
+
 .channelLabel {
   color: var(--muted);
   font-size: 0.8rem;
