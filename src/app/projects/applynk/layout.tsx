@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "AppLynk | Hai Dang Trinh",
   description:
-    "How AppLynk turns fragmented youth opportunities into structured data, semantic search, and profile-aware discovery.",
+    "How AppLynk turns scattered announcements into a live catalogue with reliable pipelines and AI operations.",
   alternates: {
     canonical: "https://haidangtrih.me/projects/applynk/",
   },
   openGraph: {
-    title: "AppLynk · Opportunity Discovery and Data Pipeline",
+    title: "AppLynk · Data & AI Engineering",
     description:
-      "A full-stack case study in structured extraction, duplicate control, vector retrieval, and database-backed task processing.",
+      "A full-stack case study in data ingestion, quality gates, recoverable workers and model usage monitoring.",
     url: "https://haidangtrih.me/projects/applynk/",
     type: "article",
   },

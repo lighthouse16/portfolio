@@ -45,15 +45,15 @@ export const About = () => {
           <h2 id="about-title" className={styles.statement} data-reveal>
             {/* Invisible spacer to reserve height and prevent layout shift */}
             <span aria-hidden="true" className={styles.spacer}>
-              {"I explore where intelligence\nmeets engineering."}
+              {"Turning data into dependable\nsystems."}
             </span>
             
             <div className={styles.typingWrapper}>
               <TextType
                 text={[
                   "Between models\nand systems.",
-                  "I explore where intelligence\nmeets engineering.",
-                  "From data and algorithms\nto reliable software."
+                  "Turning data into dependable\nsystems.",
+                  "From experimentation\nto deployment."
                 ]}
                 typingSpeed={45}
                 deletingSpeed={25}
@@ -66,13 +66,13 @@ export const About = () => {
           </h2>
           <div className={styles.bio} data-reveal>
             <p>
-              I&apos;m a Computer Science student at The Hong Kong Polytechnic University, with a minor in Applied Mathematics.
+              I&apos;m a Computer Science student at The Hong Kong Polytechnic University, pursuing a minor in Applied Mathematics.
             </p>
             <p>
-              I build applied AI tools, data pipelines, and web applications, taking projects from an initial idea to a working product.
+              I build software for AI and data-intensive systems, focusing on backend engineering, data pipelines and model evaluation. I turn unstructured data and model outputs into usable applications, with attention to correctness, evaluation and reliable delivery.
             </p>
             <p>
-              My interests include machine learning, quantitative engineering, FinTech, and reliable software systems.
+              I&apos;m especially interested in financial technology and the engineering behind quantitative research and decision-making.
             </p>
           </div>
 
@@ -93,7 +93,7 @@ export const About = () => {
                   The Hong Kong Polytechnic University
                 </h3>
                 <p className={styles.eduDetail}>BSc (Hons) Computer Science</p>
-                <p className={styles.eduDetail}>Minor in Applied Mathematics</p>
+                <p className={styles.eduDetail}>Minor in Applied Mathematics (in progress)</p>
               </div>
             </div>
             <div className={styles.eduMeta}>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 257 263" role="img" aria-labelledby="title">
+  <title id="title">FinSight CFO symbol</title>
+  <g fill="#0D1726">
+    <path d="M0 136 77 98v84C42 202 18 230 0 258Z"/>
+    <path d="M92 37 168 0v142c-28 9-53 20-76 32Z"/>
+    <path d="M92 258c5-39 30-73 76-98v98Z"/>
+  </g>
+  <g fill="#0E615B">
+    <path d="M182 86 253 50v73c-25 4-49 9-71 15Z"/>
+    <path d="M182 152c25-14 47-23 71-27v133h-71Z"/>
+  </g>
+</svg>

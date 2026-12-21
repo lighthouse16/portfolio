@@ -1,50 +1,32 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { PROJECT_REFERENCES } from "@/data/projects";
-import styles from "@/components/Projects.module.css";
+import CaseStudy from "@/components/CaseStudy";
+import { REFERENCED_CASES } from "@/data/caseStudies";
 
 type Props = { params: Promise<{ slug: string }> };
-
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return PROJECT_REFERENCES.map(({ slug }) => ({ slug }));
+  return Object.keys(REFERENCED_CASES).map((slug) => ({ slug }));
 }
 
-async function getProject(params: Props["params"]) {
+async function getCase(params: Props["params"]) {
   const { slug } = await params;
-  const project = PROJECT_REFERENCES.find((entry) => entry.slug === slug);
-  if (!project) notFound();
-  return project;
+  if (!Object.hasOwn(REFERENCED_CASES, slug)) notFound();
+  return REFERENCED_CASES[slug];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const project = await getProject(params);
+  const { project, lead } = await getCase(params);
   return {
     title: `${project.title} | Hai Dang Trinh`,
-    description: project.subtitle,
+    description: lead,
     alternates: { canonical: `https://haidangtrih.me${project.href}` },
+    openGraph: { title: project.title, description: lead, url: `https://haidangtrih.me${project.href}`, type: "article" },
   };
 }
 
-export default async function ProjectReference({ params }: Props) {
-  const { title, context, cover, cardDescription, ctaLabel, liveUrl, status } = await getProject(params);
-  return (
-    <main className={`container ${styles.reference}`}>
-      <Link href="/#projects" prefetch={false} className={styles.referenceLink}><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>
-      <p className="eyebrow">Project reference</p>
-      <h1>{title}</h1>
-      <p className={styles.referenceContext}>{context}</p>
-      <p>{cardDescription}</p>
-      <p className={styles.referenceContext}>Full portfolio case study not yet published.</p>
-      <a className={styles.referenceLink} href={liveUrl} target="_blank" rel="noreferrer">{ctaLabel} <ArrowUpRight size={16} aria-hidden="true" /></a>
-      <figure>
-        <Image src={cover.src} width={cover.width} height={cover.height} alt={cover.alt} />
-        <figcaption>{status}</figcaption>
-      </figure>
-    </main>
-  );
+export default async function ProjectPage({ params }: Props) {
+  const data = await getCase(params);
+  return <CaseStudy data={data} />;
 }

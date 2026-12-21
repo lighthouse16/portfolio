@@ -11,11 +11,8 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 SHOTS = Path(os.environ.get("ORBIT_SHOTS", ROOT / "screenshots" / "orbit"))
 CHROME = Path(os.environ.get("CHROME_PATH", r"C:\Program Files\Google\Chrome\Application\chrome.exe"))
-PROJECTS = ["AppLynk", "Candyydate", "DeepFlood", "Baggage Recovery Copilot", "AI-mmi"]
-HREFS = [
-    "/projects/applynk/", "/projects/candyydate/", "/projects/deepflood/",
-    "/projects/baggage-recovery-copilot/", "/projects/ai-mmi/",
-]
+PROJECTS = ["AppLynk", "Baggage Recovery Copilot", "FinSight CFO"]
+HREFS = ["/projects/applynk/", "/projects/baggage-recovery-copilot/", "/projects/finsight-cfo/"]
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -40,7 +37,7 @@ def open_home(page, base):
     assert page.goto(base, wait_until="load").ok
     page.evaluate("() => document.fonts.ready")
     cards = page.locator("#project-cards > li")
-    expect(cards).to_have_count(5)
+    expect(cards).to_have_count(len(PROJECTS))
     assert cards.locator("h3").all_text_contents() == PROJECTS
     assert cards.locator("a").evaluate_all("els => els.map(el => el.getAttribute('href'))") == HREFS
     assert cards.locator("img").evaluate_all("""els => els.every(img =>
@@ -57,7 +54,7 @@ def active_card(page, name):
     expect(active.locator("h3")).to_have_text(name)
     expect(active.get_by_role("list", name="Project evidence").locator("li")).to_have_count(2)
     expect(page.get_by_role("button", name=f"Show {name}")).to_have_attribute("aria-current", "true")
-    assert cards.evaluate_all("els => els.filter(el => el.getAttribute('aria-hidden') === 'true').length") == 4
+    assert cards.evaluate_all("els => els.filter(el => el.getAttribute('aria-hidden') === 'true').length") == len(PROJECTS) - 1
     return active
 
 
@@ -84,7 +81,7 @@ def verify_orbit(page, base, size):
     assert cards.evaluate_all("""els => els
         .sort((a, b) => a.getBoundingClientRect().x - b.getBoundingClientRect().x)
         .map(el => el.querySelector('h3').textContent)""") == [
-        "Baggage Recovery Copilot", "AI-mmi", "AppLynk", "Candyydate", "DeepFlood"
+        "FinSight CFO", "AppLynk", "Baggage Recovery Copilot"
     ]
 
     page.mouse.move(size[0] / 2, size[1] / 2)
@@ -117,25 +114,25 @@ def verify_orbit(page, base, size):
             const card = el.closest('a').getBoundingClientRect();
             return card.bottom - el.getBoundingClientRect().bottom >= 8;
         }"""), f"Evidence reaches the bottom of {name} at {size}"
-    expect(cards.nth(2).get_by_text("52.6% lower RMSE vs. persistence")).to_be_visible()
+    expect(cards.nth(2).get_by_text("Financial risk scoring")).to_be_visible()
 
     if size[0] == 1440:
-        link = page.get_by_role("link", name="Open AI-mmi")
+        link = page.get_by_role("link", name="Open FinSight CFO")
         link.focus()
         page.keyboard.press("Home")
         active_card(page, "AppLynk")
         expect(page.get_by_role("link", name="Open AppLynk")).to_be_focused()
         page.keyboard.press("ArrowRight")
-        active_card(page, "Candyydate")
-        expect(page.get_by_role("link", name="Open Candyydate")).to_be_focused()
+        active_card(page, "Baggage Recovery Copilot")
+        expect(page.get_by_role("link", name="Open Baggage Recovery Copilot")).to_be_focused()
         page.set_viewport_size({"width": 1200, "height": size[1]})
         page.wait_for_function("""() => {
             const stage = document.querySelector('[data-gallery=orbit]');
             return stage?.clientWidth === document.querySelector('#projects-title').parentElement.clientWidth;
         }""")
-        active_card(page, "Candyydate")
-        page.get_by_role("link", name="Open Candyydate").click()
-        page.wait_for_url("**/projects/candyydate/")
+        active_card(page, "Baggage Recovery Copilot")
+        page.get_by_role("link", name="Open Baggage Recovery Copilot").click()
+        page.wait_for_url("**/projects/baggage-recovery-copilot/")
         expect(page.locator("h1")).to_be_visible()
         response = page.go_back(wait_until="load")
         assert response is None or response.ok
@@ -178,7 +175,7 @@ def verify_static(page, base, label):
                 a["y"] + a["height"] <= b["y"] + 1 or b["y"] + b["height"] <= a["y"] + 1)
     page.locator("#projects").evaluate("el => el.scrollIntoView({behavior:'instant'})")
     page.screenshot(path=SHOTS / f"{label}.png")
-    print(f"{label}: all five previews and links available without pinning", flush=True)
+    print(f"{label}: all three previews and links available without pinning", flush=True)
 
 
 def main():
