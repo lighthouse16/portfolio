@@ -239,6 +239,7 @@ export const Projects = () => {
                   </div>
                 </a>
                 <button className={styles.sideSelect} type="button" tabIndex={-1} aria-hidden="true"
+                  aria-label={`Select ${title}`}
                   onPointerDown={(event) => event.preventDefault()}
                   onClick={() => select(index)} />
               </li>

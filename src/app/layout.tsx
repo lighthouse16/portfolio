@@ -19,7 +19,49 @@ export const metadata: Metadata = {
       "Applied AI, backend engineering and data-intensive systems.",
     url: "https://haidangtrih.me/",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Hai Dang Trinh — CS@PolyU Portfolio",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hai Dang Trinh | CS@PolyU",
+    description:
+      "Applied AI, backend engineering and data-intensive systems.",
+    images: ["/opengraph-image.png"],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: "Hai Dang Trinh",
+      url: "https://haidangtrih.me/",
+      email: "haidangtrih@gmail.com",
+      description:
+        "Computer Science student at The Hong Kong Polytechnic University focused on applied AI, backend engineering, and data-intensive systems.",
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "The Hong Kong Polytechnic University",
+      },
+      sameAs: [
+        "https://github.com/lighthouse16",
+        "https://www.linkedin.com/in/lighthouse16/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      name: "Hai Dang Trinh | CS@PolyU",
+      url: "https://haidangtrih.me/",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -35,6 +77,12 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,ROND@8..144,-10..0,25..150,100..1000,0..100&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@40..48,300,0..1,0,50&display=swap" rel="stylesheet" />
+        <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version" />
+        <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs summary" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body suppressHydrationWarning>
         <Header />

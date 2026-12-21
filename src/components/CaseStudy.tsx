@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Database, Layers, Monitor, Search, Target } from "lucide-react";
 import LineSidebar from "@/components/LineSidebar";
 import TechStack from "@/components/TechStack";
 import type { CaseStudyData } from "@/data/caseStudies";
-import { APPLYNK_METRICS } from "@/data/projects";
 import shared from "@/app/projects/deepflood/DeepFlood.module.css";
 import styles from "@/app/projects/applynk/AppLynk.module.css";
 
@@ -17,45 +16,39 @@ function Heading({ id, children }: { id: string; children: string }) {
   return <h2 id={id}><a href={`#${id}`} className={shared.headingAnchor} aria-label={`Link to ${children}`}>link</a>{children}</h2>;
 }
 
-function RawOutcomes() {
-  const { rawAnnouncements, rejected, processed, ingestionPeriod } = APPLYNK_METRICS;
-  const rejectionPct = (100 * rejected / rawAnnouncements).toFixed(1);
-  const processedPct = (100 * processed / rawAnnouncements).toFixed(1);
-  return (
-    <figure className={styles.outcomes}>
-      <figcaption><strong>Raw record outcomes</strong><span>{ingestionPeriod}</span></figcaption>
-      <div className={styles.outcomeBar} role="img" aria-label={`${rejectionPct}% rejected, ${processedPct}% processed`}>
-        <span style={{ width: `${rejectionPct}%` }} />
-        <span style={{ width: `${processedPct}%` }} />
-      </div>
-      <div className={styles.outcomeLabels}>
-        <span><strong>{rejected.toLocaleString("en-US")}</strong> rejected · {rejectionPct}%</span>
-        <span><strong>{processed.toLocaleString("en-US")}</strong> processed · {processedPct}%</span>
-      </div>
-    </figure>
-  );
-}
-
-export default function CaseStudy({ data }: { data: CaseStudyData }) {
+export default function CaseStudy({ data, architectureDiagrams }: { data: CaseStudyData; architectureDiagrams?: ReactNode }) {
   const { project, results, product, context, engineering, architecture, stack, links } = data;
+  const { stages } = architecture;
   const [activeScreenshot, setActiveScreenshot] = useState(0);
   const screenshots = product?.screenshots ?? [];
   const image = screenshots[activeScreenshot];
   const contextHeading = context.heading ?? "Context & solution";
   const architectureHeading = architecture.heading ?? "Architecture";
+  const contextInProduct = product && context.inProduct;
   const sections = [
     ...(results ? [{ label: "Results", id: "results" }] : []),
     ...(product ? [{ label: "Product", id: "product" }] : []),
-    { label: contextHeading, id: "context" },
+    ...(!contextInProduct ? [{ label: contextHeading, id: "context" }] : []),
     { label: engineering.heading, id: "ownership" },
     { label: architectureHeading, id: "system" },
     { label: "Tech stack", id: "tech-stack" },
   ];
-  const isAppLynk = project.slug === "applynk";
+  const contextDetails = context.solution ? (
+    <div className={contextInProduct ? styles.productContext : styles.pair}>
+      <div className={styles.panel}>
+        <h3>{!contextInProduct && <Target size={18} aria-hidden="true" />} The problem</h3>
+        <p>{context.problem}</p>
+      </div>
+      <div className={contextInProduct ? styles.panel : `${styles.panel} ${styles.accent}`}>
+        <h3>{!contextInProduct && <Search size={18} aria-hidden="true" />} The solution</h3>
+        <p>{context.solution}</p>
+      </div>
+    </div>
+  ) : <p>{context.problem}</p>;
 
   return (
     <div className={shared.page}>
-      <div className={`container ${shared.gridContainer}`}>
+      <div className={`container ${shared.gridContainer}${project.slug === "applynk" ? ` ${styles.appLynkGrid}` : ""}`}>
         <article className={`${shared.mainContent} ${styles.content}`}>
           <header className={styles.hero}>
             <Link href={data.backHref ?? "/#projects"} prefetch={false} className={shared.backLink}>
@@ -75,7 +68,7 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
           {results && (
             <section className={styles.results} aria-labelledby="results">
               <Heading id="results">Results</Heading>
-              <div className={styles.metricsGrid}>
+              <div className={contextInProduct ? `${styles.metricsGrid} ${styles.snapshotGrid}` : styles.metricsGrid}>
                 {results.items.map(({ value, label, detail }) => (
                   <div key={label} className={styles.metric}>
                     <div><strong>{value}</strong><span>{label}</span>{detail && <span>{detail}</span>}</div>
@@ -91,26 +84,32 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
             <section aria-labelledby="product">
               <Heading id="product">Product</Heading>
               {product.intro && <p className={styles.meta}>{product.intro}</p>}
-              {image && (
-                <>
-                  <figure className={styles.gallery} id={`${project.slug}-screenshots`}>
-                    <a href={image.src} aria-label="Open full-size product screenshot">
-                      <Image src={image.src} width={image.width} height={image.height} alt={image.label} sizes="(max-width: 1040px) 100vw, 36rem" />
-                    </a>
-                    <figcaption aria-live="polite">{image.label}</figcaption>
-                  </figure>
-                  {screenshots.length > 1 && (
-                    <div className={styles.galleryControls} role="group" aria-label="Product screenshots">
-                      {screenshots.map(({ label }, index) => (
-                        <button key={label} type="button" aria-label={`Show ${label}`}
-                          aria-controls={`${project.slug}-screenshots`}
-                          aria-pressed={activeScreenshot === index}
-                          onClick={() => setActiveScreenshot(index)} />
-                      ))}
-                    </div>
-                  )}
-                </>
-              )}
+              <div className={contextInProduct ? styles.productLayout : undefined}>
+                {contextInProduct && <div id="context" className={styles.anchorAlias}>{contextDetails}</div>}
+                {image && (
+                  <div>
+                    <figure className={styles.gallery} id={`${project.slug}-screenshots`}>
+                      <a href={project.slug === "applynk" ? project.liveUrl : image.src}
+                        target={project.slug === "applynk" ? "_blank" : undefined}
+                        rel={project.slug === "applynk" ? "noreferrer" : undefined}
+                        aria-label={project.slug === "applynk" ? "Visit AppLynk website (opens in a new tab)" : "Open full-size product screenshot"}>
+                        <Image src={image.src} width={image.width} height={image.height} alt={image.label} sizes="(max-width: 1040px) 100vw, 36rem" />
+                      </a>
+                      <figcaption aria-live="polite">{image.label}</figcaption>
+                    </figure>
+                    {screenshots.length > 1 && (
+                      <div className={styles.galleryControls} role="group" aria-label="Product screenshots">
+                        {screenshots.map(({ label }, index) => (
+                          <button key={label} type="button" aria-label={`Show ${label}`}
+                            aria-controls={`${project.slug}-screenshots`}
+                            aria-pressed={activeScreenshot === index}
+                            onClick={() => setActiveScreenshot(index)} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
               {product.items && (
                 <div className={styles.pair}>
                   {product.items.map(({ title, detail }) => <div key={title} className={styles.panel}><h3>{title}</h3><p>{detail}</p></div>)}
@@ -119,60 +118,57 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
             </section>
           )}
 
-          <section aria-labelledby="context">
-            <Heading id="context">{contextHeading}</Heading>
-            {context.solution ? (
-              <div className={styles.pair}>
-                <div className={styles.panel}>
-                  <h3><Target size={18} aria-hidden="true" /> The problem</h3>
-                  <p>{context.problem}</p>
-                </div>
-                <div className={`${styles.panel} ${styles.accent}`}>
-                  <h3><Search size={18} aria-hidden="true" /> The solution</h3>
-                  <p>{context.solution}</p>
-                </div>
-              </div>
-            ) : <p>{context.problem}</p>}
-          </section>
+          {!contextInProduct && (
+            <section aria-labelledby="context">
+              <Heading id="context">{contextHeading}</Heading>
+              {contextDetails}
+            </section>
+          )}
 
           <section aria-labelledby="ownership">
+            {architectureDiagrams && <span id="decisions" className={styles.anchorAlias} aria-hidden="true" />}
             <Heading id="ownership">{engineering.heading}</Heading>
             <p>{engineering.intro}</p>
             <dl className={styles.contributions}>
-              {engineering.items.map(({ title, detail }) => (
-                <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>
+              {engineering.items.map(({ title, detail, evidence }) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>
+                    {detail}
+                    {evidence && <a className={styles.evidenceLink} href={evidence.href}>{evidence.label}</a>}
+                  </dd>
+                </div>
               ))}
             </dl>
           </section>
 
           <section aria-labelledby="system">
-            {isAppLynk && <span id="decisions" className={styles.anchorAlias} aria-hidden="true" />}
             <Heading id="system">{architectureHeading}</Heading>
             {architecture.explanation && <p>{architecture.explanation}</p>}
-            <ol className={styles.flow} aria-label="System stages">
-              {architecture.stages.map(({ title, detail }, index) => {
+            {architectureDiagrams}
+            {stages && <ol className={styles.flow} aria-label="System stages">
+              {stages.map(({ title, detail }, index) => {
                 const Icon = stageIcons[index % stageIcons.length];
                 return (
                   <li key={title}>
                     <Icon size={18} aria-hidden="true" />
                     <div><strong>{title}</strong><span>{detail}</span></div>
-                    {index < architecture.stages.length - 1 && <ArrowRight className={styles.flowArrow} size={16} aria-hidden="true" />}
+                    {index < stages.length - 1 && <ArrowRight className={styles.flowArrow} size={16} aria-hidden="true" />}
                   </li>
                 );
               })}
-            </ol>
+            </ol>}
             {architecture.branch && <p className={styles.branch}>{architecture.branch}</p>}
             {architecture.notes && (
               <div className={styles.pair}>
-                {architecture.notes.map(({ title, detail }, index) => (
+                {architecture.notes.map(({ title, detail }) => (
                   <div key={title} className={styles.panel}>
-                    <h3 id={isAppLynk ? (index === 0 ? "pipeline" : "reliability") : undefined}>{title}</h3>
+                    <h3>{title}</h3>
                     <p>{detail}</p>
                   </div>
                 ))}
               </div>
             )}
-            {architecture.rawOutcomes && <RawOutcomes />}
             {links && (
               <ul className={styles.sourceLinks} aria-label="Source code">
                 {links.map(({ label, href }) => (
@@ -192,6 +188,8 @@ export default function CaseStudy({ data }: { data: CaseStudyData }) {
           <div className={shared.tocHeader}>On This Page</div>
           <LineSidebar items={sections.map(({ label }) => label)} accentColor="var(--ink)" textColor="var(--muted)"
             markerColor="var(--line)" showIndex={false} itemGap={12} fontSize={0.85}
+            markerLength={project.slug === "applynk" ? 36 : 60}
+            maxShift={project.slug === "applynk" ? 12 : 30}
             onItemClick={(index) => document.getElementById(sections[index].id)?.scrollIntoView({
               behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
             })} />

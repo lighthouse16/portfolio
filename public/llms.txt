@@ -1,0 +1,16 @@
+# Hai Dang Trinh — Portfolio
+
+> Personal engineering portfolio of Hai Dang Trinh (CS@PolyU), focused on applied AI, backend engineering, and data-intensive systems.
+
+## Key Pages
+- [Home](https://haidangtrih.me/index.md): Overview, skills, experience, selected projects, and honors.
+- [Contact](https://haidangtrih.me/contact.md): Email, GitHub, and LinkedIn channels.
+- [Sitemap](https://haidangtrih.me/sitemap.xml): XML sitemap of all public routes.
+
+## Case Studies
+- [AppLynk](https://haidangtrih.me/projects/applynk.md): Full-stack opportunity discovery platform, ingestion pipelines, grounding checks, and AI operations.
+- [DeepFlood](https://haidangtrih.me/projects/deepflood.md): Leakage-aware hydrological time-series nowcasting prototype for the Long Đại basin.
+- [AI-mmi](https://haidangtrih.me/projects/ai-mmi.md): Production hosting migration and backend modernisation at Wealthskey Limited.
+- [Candyydate](https://haidangtrih.me/projects/candyydate.md): Backend engineering for booking, payment, and membership workflows.
+- [Baggage Recovery Copilot](https://haidangtrih.me/projects/baggage-recovery-copilot.md): Cathay Hackathon 2026 operational decision-support prototype.
+- [FinSight CFO](https://haidangtrih.me/projects/finsight-cfo.md): BOCHK Challenge 2026 financial intelligence and credit-readiness advisory MVP.

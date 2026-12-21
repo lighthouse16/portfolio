@@ -89,7 +89,7 @@ export default function Contact() {
   }, { scope: pageRef });
 
   return (
-    <main className={styles.page} ref={pageRef}>
+    <div className={styles.page} ref={pageRef}>
       <div className={`container ${styles.gridContainer}`}>
         <header className={styles.header}>
           <p className="eyebrow reveal">Contact</p>
@@ -151,6 +151,6 @@ export default function Contact() {
           )}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

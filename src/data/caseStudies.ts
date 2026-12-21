@@ -1,6 +1,6 @@
 import { APPLYNK_METRICS, APPLYNK_PROJECT, BAGGAGE_PROJECT, FINSIGHT_PROJECT, AI_MMI_PROJECT, CANDYYDATE_PROJECT, type ProjectData } from "./projects";
 
-type Entry = { title: string; detail: string };
+type Entry = { title: string; detail: string; evidence?: { label: string; href: string } };
 type Screenshot = { src: string; width: number; height: number; label: string };
 type Result = { value: string; label: string; detail?: string };
 
@@ -11,9 +11,9 @@ export interface CaseStudyData {
   backHref?: string;
   results?: { items: Result[]; dates?: string; note?: string };
   product?: { intro?: string; screenshots?: Screenshot[]; items?: Entry[] };
-  context: { heading?: string; problem: string; solution?: string };
+  context: { heading?: string; problem: string; solution?: string; inProduct?: boolean };
   engineering: { heading: string; intro: string; items: Entry[] };
-  architecture: { heading?: string; stages: Entry[]; notes?: Entry[]; explanation?: string; branch?: string; rawOutcomes?: boolean };
+  architecture: { heading?: string; stages?: Entry[]; notes?: Entry[]; explanation?: string; branch?: string };
   stack: string[];
   links?: { label: string; href: string }[];
 }
@@ -23,16 +23,16 @@ const screenshot = (src: string, label: string): Screenshot => ({ src, width: 10
 
 export const APPLYNK_CASE: CaseStudyData = {
   project: APPLYNK_PROJECT,
-  lead: "A full-stack platform that turns scattered academic and career announcements into a searchable, up-to-date opportunity catalogue for students in Vietnam.",
+  lead: "A live platform that turns scattered announcements into a searchable, up-to-date opportunity catalogue for students in Vietnam.",
   meta: "Independent product · Full-stack, Data & Applied AI Engineering · 2026",
   results: {
     items: [
-      { value: count(APPLYNK_METRICS.rawAnnouncements), label: "Raw announcements ingested" },
-      { value: count(APPLYNK_METRICS.uniqueVisitors), label: "Unique visitors" },
-      { value: count(APPLYNK_METRICS.outboundClicks), label: "Outbound application clicks" },
+      { value: count(APPLYNK_METRICS.rawAnnouncements), label: "Raw announcements ingested", detail: APPLYNK_METRICS.ingestionPeriod },
+      { value: count(APPLYNK_METRICS.liveListings), label: "Live listings", detail: APPLYNK_METRICS.snapshotDate },
+      { value: count(APPLYNK_METRICS.uniqueVisitors), label: "Unique visitors", detail: APPLYNK_METRICS.reportingPeriod },
+      { value: count(APPLYNK_METRICS.outboundClicks), label: "Outbound apply clicks", detail: APPLYNK_METRICS.reportingPeriod },
     ],
-    dates: `Ingestion: ${APPLYNK_METRICS.ingestionPeriod} · PostHog: ${APPLYNK_METRICS.reportingPeriod}`,
-    note: APPLYNK_METRICS.secondaryNote,
+    dates: "Ingestion and listing figures are from Supabase. Usage figures are from PostHog.",
   },
   product: {
     screenshots: [
@@ -41,31 +41,31 @@ export const APPLYNK_CASE: CaseStudyData = {
     ],
   },
   context: {
-    problem: "Scholarships, competitions and internships are scattered across inconsistent announcements. Duplicate posts, inaccurate extraction and expired listings make a useful catalogue difficult to maintain.",
-    solution: "AppLynk automates collection, validation and publication, maintaining a searchable catalogue as opportunities open and close.",
+    inProduct: true,
+    problem: "Students have to check websites and social posts for scholarships, internships and competitions. Duplicate announcements and expired deadlines make a manually maintained catalogue hard to trust.",
+    solution: "AppLynk collects and checks announcements, then publishes searchable listings with deadlines, eligibility and links to the original application. Retention rules remove expired listings.",
   },
   engineering: {
-    heading: "Data & AI Engineering",
-    intro: "I designed, built, deployed and maintain the full-stack product independently.",
+    heading: "Engineering decisions",
+    intro: "I built and operate the catalogue, ingestion pipeline and admin tools.",
     items: [
-      { title: "Reliable data pipelines", detail: "Built an automated ingestion pipeline with exact and near-duplicate detection, PostgreSQL-backed workers, recoverable task leases and retries. Added deadline- and engagement-aware retention to keep the catalogue current." },
-      { title: "AI output quality", detail: "Designed structured extraction and custom grounding checks for dates, amounts and key facts against the original announcement. Failed grounding checks block unreliable records; a confidence score determines whether valid candidates can be published automatically or need review." },
-      { title: "AI operations", detail: "Built a server-side model gateway that tracks input/output tokens and latency by model, with rate-limit handling and provider fallback. Developed an admin dashboard for monitoring provider spend, quotas and availability, alongside pipeline runs and failed-task recovery." },
+      {
+        title: "Prevent duplicate publication",
+        detail: "I kept the queue in PostgreSQL so raw posts and tasks could be claimed in the same datastore. Atomic claims prevent overlapping work, while worker-owned leases make interrupted jobs recoverable and block writes from stale workers.",
+        evidence: { label: "See the worker handoff", href: "#reliability" },
+      },
+      {
+        title: "Validate AI output against the source",
+        detail: "Typed extraction gives dates, amounts and other facts a consistent shape. Grounding checks compare them with the original announcement. Severe mismatches are rejected, and a rule-based confidence score routes valid candidates to publication or review.",
+      },
+      {
+        title: "Keep extraction running through provider failures",
+        detail: "A server-side gateway handles rate limits and routes failed Gemini requests to OpenRouter. It records token usage and latency by model so the admin dashboard can show spend and quota alongside pipeline health.",
+      },
     ],
   },
   architecture: {
-    stages: [
-      { title: "Sources", detail: "Web and social announcements" },
-      { title: "Screen & deduplicate", detail: "Exact and near-duplicate detection" },
-      { title: "Extract & validate", detail: "Structured output and grounding" },
-      { title: "Live catalogue", detail: "Search and deadline-aware retention" },
-    ],
-    branch: "Uncertain records → review · Invalid records → reject",
-    notes: [
-      { title: "Data operations", detail: "Worker queue, recoverable leases, retries and failed-task recovery." },
-      { title: "Model operations", detail: "Provider fallback · Token and latency metrics · Spend and quota visibility" },
-    ],
-    rawOutcomes: true,
+    explanation: "Scheduled Python workers turn web and social posts into catalogue listings. PostgreSQL holds the records and task queue, while operators use the admin portal to review listings and retry jobs.",
   },
   stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Next.js", "TypeScript", "GitHub Actions"],
 };
