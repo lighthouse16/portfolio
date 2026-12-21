@@ -54,7 +54,9 @@
 .gallery, .galleryControls { max-width: 36rem; margin-inline: auto; }
 .gallery { padding: 8px; margin-top: 8px; background: var(--white); border-radius: 16px; }
 .gallery a { display: block; border-radius: 10px; }
+.gallery a.galleryPortraitLink { display: flex; justify-content: center; padding: 12px; background: var(--paper); }
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: inherit; background: var(--paper); }
+.gallery img.galleryPortrait { width: auto; max-width: min(100%, 18rem); max-height: 30rem; aspect-ratio: auto; border-radius: 6px; }
 .gallery figcaption { margin-top: 4px; color: var(--muted); font-size: 0.8rem; }
 .galleryControls { display: flex; justify-content: center; margin-top: 12px; }
 .galleryPill {
@@ -129,6 +131,8 @@
 
 @media (max-width: 640px) {
   .galleryControls button { width: 44px; height: 44px; }
+  .galleryPill { max-width: 100%; overflow-x: auto; }
+  .galleryPill .galleryTab { padding: 6px 10px; font-size: 0.78rem; white-space: nowrap; }
   .productLayout { grid-template-columns: minmax(0, 1fr); }
 }
 .pair, .stack, .flow, .contributions { margin-top: 12px; }

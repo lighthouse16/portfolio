@@ -99,6 +99,13 @@ export const BAGGAGE_CASE: CaseStudyData = {
     screenshots: [
       screenshot("/projects/baggage-recovery-copilot/covers/copilot-response.webp", "Investigate at-risk transfers with context-grounded AI assistance.", "AI Copilot"),
       screenshot("/projects/baggage-recovery-copilot/covers/transfer-control.webp", "Prioritise flights and identify baggage transfers requiring attention.", "Transfer Control"),
+      {
+        src: "/projects/baggage-recovery-copilot/screenshots/mobile-trip-baggage.webp",
+        width: 1080,
+        height: 2301,
+        label: "Passenger app — view upcoming flight details and checked baggage status before SmartTag setup.",
+        shortLabel: "Passenger App",
+      },
     ],
   },
   context: {
@@ -149,8 +156,12 @@ export const FINSIGHT_CASE: CaseStudyData = {
   lead: "A financial decision-support workspace that helps Hong Kong SMEs assess funding readiness and understand the risks behind their financial position.",
   meta: "BOCHK Challenge 2026 · Team project · Financial Risk & Applied AI",
   results: {
-    items: [{ value: "664", label: "backend tests passed", detail: "Release QA · Local mode" }],
-    note: "Database mode: 662 passed, 2 skipped.",
+    items: [{ value: "664", label: "backend tests passed", detail: "Team release QA · Local mode" }],
+    note: "Database mode: 662 passed, 2 skipped. Ready for limited public beta, not formal bank-production underwriting.",
+    link: {
+      label: "QA release report",
+      href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/QA_RELEASE_REPORT.md",
+    },
   },
   context: {
     heading: "Product",
@@ -163,28 +174,33 @@ export const FINSIGHT_CASE: CaseStudyData = {
     items: [
       {
         title: "Make credit readiness explainable",
-        detail: "Built a seven-factor, rule-based credit scorecard covering liquidity, leverage, repayment capacity and other financial risks. Accounting inconsistencies and weak debt-service coverage constrain the readiness classification independently of the composite score.",
+        detail: "Built a seven-factor, rule-based credit scorecard covering liquidity, leverage, repayment capacity and other financial risks. Accounting inconsistencies and weak debt-service coverage constrain the readiness classification independently of the composite score. It supports review rather than serving as a calibrated PD model or credit-approval decision.",
+        evidenceLinks: [
+          { label: "Credit scorecard", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/credit_scoring_engine.py" },
+        ],
       },
       {
         title: "Ground AI in financial evidence",
-        detail: "Implemented workspace-filtered BM25 retrieval alongside computed financial context. The AI CFO returns explanations with source references and uses deterministic templates when the configured model provider fails.",
+        detail: "Implemented workspace-filtered BM25 retrieval over existing indexed document chunks alongside computed financial context. The AI CFO returns explanations with source references and uses deterministic templates when the configured model provider fails.",
+        evidenceLinks: [
+          { label: "BM25 retrieval", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/data_room/document_index.py" },
+          { label: "AI advisory", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/ai_provider.py" },
+          { label: "Retrieval tests", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/tests/test_document_index.py" },
+        ],
       },
       {
         title: "Preserve analysis and report state",
         detail: "Implemented repository-backed persistence for analysis runs, reports and audit events, and developed a report-generation job lifecycle with progress tracking, retry limits and explicit failure states. Validated the workflow through database-backed integration tests.",
+        evidenceLinks: [
+          { label: "Database smoke test", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/tests/test_product_smoke_flow.py" },
+        ],
       },
     ],
   },
   architecture: {
-    explanation: "Financial calculations and credit scoring remain deterministic, while the AI CFO interprets financial context and retrieved evidence to support human review.",
+    explanation: "Financial calculations and rule-based credit scoring remain deterministic, while the AI CFO interprets computed financial context and retrieved document chunks to support human review.",
   },
   stack: ["Python", "FastAPI", "SQLAlchemy", "BM25", "React", "TypeScript"],
-  links: [
-    { label: "Risk scoring", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/credit_scoring_engine.py" },
-    { label: "Document retrieval", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/data_room/document_index.py" },
-    { label: "AI advisory", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/ai_provider.py" },
-    { label: "Retrieval tests", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/tests/test_document_index.py" },
-  ],
 };
 
 export const AI_MMI_CASE: CaseStudyData = {

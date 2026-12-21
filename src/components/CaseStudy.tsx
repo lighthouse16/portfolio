@@ -144,8 +144,16 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
                       <a href={project.slug === "applynk" ? project.liveUrl : image.src}
                         target={project.slug === "applynk" ? "_blank" : undefined}
                         rel={project.slug === "applynk" ? "noreferrer" : undefined}
+                        className={image.height > image.width ? styles.galleryPortraitLink : undefined}
                         aria-label={project.slug === "applynk" ? "Visit AppLynk website (opens in a new tab)" : "Open full-size product screenshot"}>
-                        <Image src={image.src} width={image.width} height={image.height} alt={image.label} sizes="(max-width: 1040px) 100vw, 36rem" />
+                        <Image
+                          src={image.src}
+                          width={image.width}
+                          height={image.height}
+                          alt={image.label}
+                          className={image.height > image.width ? styles.galleryPortrait : undefined}
+                          sizes={image.height > image.width ? "(max-width: 640px) 18rem, 18rem" : "(max-width: 1040px) 100vw, 36rem"}
+                        />
                       </a>
                       <figcaption aria-live="polite">{image.label}</figcaption>
                     </figure>
