@@ -9,6 +9,8 @@ export interface CaseStudyData {
   lead: string;
   meta: string;
   backHref?: string;
+  secondaryAction?: { label: string; href: string };
+  endNav?: { allHref: string; allLabel: string; nextHref: string; nextLabel: string };
   results?: { items: Result[]; dates?: string; note?: string };
   product?: { intro?: string; screenshots?: Screenshot[]; items?: Entry[] };
   context: { heading?: string; problem: string; solution?: string; inProduct?: boolean };
@@ -23,14 +25,21 @@ const screenshot = (src: string, label: string): Screenshot => ({ src, width: 10
 
 export const APPLYNK_CASE: CaseStudyData = {
   project: APPLYNK_PROJECT,
-  lead: "A live platform that turns scattered announcements into a searchable, up-to-date opportunity catalogue for students in Vietnam.",
-  meta: "Independent product · Full-stack, Data & Applied AI Engineering · 2026",
+  lead: "A live platform that turns scattered posts about scholarships, internships and competitions into a searchable, up-to-date opportunity catalogue for students in Vietnam.",
+  meta: "Independent full-stack product · Data & Applied AI Engineering · 2026",
+  secondaryAction: { label: "View engineering", href: "#ownership" },
+  endNav: {
+    allHref: "/#projects",
+    allLabel: "All projects",
+    nextHref: BAGGAGE_PROJECT.href,
+    nextLabel: `Next project (${BAGGAGE_PROJECT.title})`,
+  },
   results: {
     items: [
-      { value: count(APPLYNK_METRICS.rawAnnouncements), label: "Raw announcements ingested", detail: APPLYNK_METRICS.ingestionPeriod },
+      { value: count(APPLYNK_METRICS.rawAnnouncements), label: "Raw posts ingested", detail: APPLYNK_METRICS.ingestionPeriod },
       { value: count(APPLYNK_METRICS.liveListings), label: "Live listings", detail: APPLYNK_METRICS.snapshotDate },
       { value: count(APPLYNK_METRICS.uniqueVisitors), label: "Unique visitors", detail: APPLYNK_METRICS.reportingPeriod },
-      { value: count(APPLYNK_METRICS.outboundClicks), label: "Outbound apply clicks", detail: APPLYNK_METRICS.reportingPeriod },
+      { value: count(APPLYNK_METRICS.applyVisitors), label: "Visitors who clicked Apply", detail: APPLYNK_METRICS.reportingPeriod },
     ],
     dates: "Ingestion and listing figures are from Supabase. Usage figures are from PostHog.",
   },
@@ -42,8 +51,8 @@ export const APPLYNK_CASE: CaseStudyData = {
   },
   context: {
     inProduct: true,
-    problem: "Students have to check websites and social posts for scholarships, internships and competitions. Duplicate announcements and expired deadlines make a manually maintained catalogue hard to trust.",
-    solution: "AppLynk collects and checks announcements, then publishes searchable listings with deadlines, eligibility and links to the original application. Retention rules remove expired listings.",
+    problem: "Opportunities are scattered across university pages, websites and social media, forcing students to check dozens of sources. Duplicate posts and expired deadlines make manual tracking hard to trust.",
+    solution: "AppLynk collects raw posts, extracts and verifies key details against source posts, and publishes searchable listings with deadlines, eligibility and direct application links. Automated retention rules remove expired listings.",
   },
   engineering: {
     heading: "Engineering decisions",
@@ -51,15 +60,15 @@ export const APPLYNK_CASE: CaseStudyData = {
     items: [
       {
         title: "Reliable data pipelines",
-        detail: "Built an automated ingestion pipeline with deduplication, concurrent workers and failure recovery to maintain an up-to-date catalogue.",
+        detail: "Built a PostgreSQL-backed ingestion pipeline with duplicate detection and automatic job recovery to keep listings up to date.",
       },
       {
-        title: "AI output quality",
-        detail: "Designed structured extraction and grounding checks to verify extracted information against original announcements before publication.",
+        title: "AI output validation",
+        detail: "Designed structured extraction and source verification, routing uncertain results for manual review before publication.",
       },
       {
         title: "AI cost and reliability",
-        detail: "Implemented provider fallback, token and latency tracking, and an admin dashboard for monitoring model costs and quotas.",
+        detail: "Implemented model fallback, rate-limit handling and an admin dashboard for monitoring token usage, latency and model costs.",
       },
     ],
   },

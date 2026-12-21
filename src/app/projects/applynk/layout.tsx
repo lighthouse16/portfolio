@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "AppLynk | Hai Dang Trinh",
   description:
-    "How AppLynk turns scattered announcements into a live catalogue with reliable pipelines and AI operations.",
+    "How AppLynk turns scattered posts into a live opportunity catalogue with reliable pipelines and AI operations.",
   alternates: {
     canonical: "https://haidangtrih.me/projects/applynk/",
   },

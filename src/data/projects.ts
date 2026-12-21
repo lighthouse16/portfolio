@@ -2,6 +2,7 @@ export interface ProjectMetrics {
   pageviews: number;
   rawAnnouncements: number;
   outboundClicks: number;
+  applyVisitors: number;
   liveListings: number;
   processed: number;
   rejected: number;
@@ -37,6 +38,7 @@ export const APPLYNK_METRICS: ProjectMetrics = {
   uniqueVisitors: 331,
   pageviews: 1404,
   outboundClicks: 48,
+  applyVisitors: 40,
   liveListings: 256,
   processed: 701,
   rejected: 4351,
@@ -45,9 +47,9 @@ export const APPLYNK_METRICS: ProjectMetrics = {
   reportingPeriodFull: "29 October – 20 December 2026",
   snapshotDate: "20 Dec 2026",
   source: "PostHog",
-  usageLine: "331 unique visitors · 48 outbound application clicks",
+  usageLine: "331 unique visitors · 40 visitors who clicked Apply",
   secondaryNote: "256 live listings as of 20 Dec 2026.",
-  summaryText: "AppLynk ingested 5,052 raw announcements and recorded 331 unique visitors and 48 outbound application clicks across the respective reporting windows.",
+  summaryText: "AppLynk ingested 5,052 raw posts and recorded 331 unique visitors and 40 visitors who clicked Apply across the respective reporting windows.",
 };
 
 export const APPLYNK_PROJECT: ProjectData = {
@@ -55,7 +57,7 @@ export const APPLYNK_PROJECT: ProjectData = {
   title: "AppLynk",
   subtitle: "Full-stack opportunity discovery and data engineering platform",
   cardDescription:
-    "A live platform that turns scattered announcements into a searchable, up-to-date opportunity catalogue.",
+    "A live academic and career opportunity catalogue, powered by an AI pipeline that ingested 5,052 raw posts.",
   context: "Independent full-stack product · 2026",
   origin: "independent",
   cover: { src: "/projects/applynk/covers/applynk-cover.png", width: 627, height: 418, position: "50% 20%", alt: "AppLynk opportunity discovery interface" },
@@ -161,7 +163,7 @@ export const PROJECTS: ProjectPreview[] = [
     slug: APPLYNK_PROJECT.slug, title: APPLYNK_PROJECT.title, href: APPLYNK_PROJECT.href,
     credit: "Independent full-stack product · 2026",
     category: "Data & Applied AI Engineering",
-    summary: "A live platform turning scattered announcements into an up-to-date opportunity catalogue.",
+    summary: "A live academic and career opportunity catalogue, powered by an AI pipeline that ingested 5,052 raw posts.",
     technical: "Recoverable data pipelines, structured extraction, factual validation, and provider cost monitoring.",
     evidence: ["Data pipelines", "AI operations"],
     tags: ["Applied AI", "Backend", "Data Engineering"],

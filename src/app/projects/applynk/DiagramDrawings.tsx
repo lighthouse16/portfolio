@@ -1,3 +1,5 @@
+import styles from "./AppLynk.module.css";
+
 function SystemNode({ x, y, width, title, detail }: {
   x: number;
   y: number;
@@ -20,7 +22,7 @@ export function SystemDiagram() {
   return (
     <svg viewBox="0 0 1200 480" role="img" aria-labelledby="system-map-title system-map-desc">
       <title id="system-map-title">System architecture</title>
-      <desc id="system-map-desc">GitHub Actions schedules Python workers that collect announcements from websites and social media. Workers call a model gateway backed by Gemini and OpenRouter, then write validated records and tasks to PostgreSQL. The Next.js catalogue serves students. Operators manage listings and retry jobs through the admin portal and FastAPI.</desc>
+      <desc id="system-map-desc">GitHub Actions schedules Python workers that collect raw posts from websites and social media. Workers call a model gateway backed by Gemini and OpenRouter, then write validated records and tasks to PostgreSQL. The Next.js catalogue serves students. Operators manage listings and retry jobs through the admin portal and FastAPI.</desc>
       <defs>
         <marker id="system-map-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
           <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--link-blue)" />
@@ -35,7 +37,7 @@ export function SystemDiagram() {
 
       {/* Scheduled ingestion and the main data flow. */}
       <SystemNode x={250} y={16} width={190} title="GitHub Actions" detail="Scheduled runs" />
-      <SystemNode x={24} y={174} width={166} title="Web & social" detail="Announcements" />
+      <SystemNode x={24} y={174} width={166} title="Web & social" detail="Raw posts" />
       <SystemNode x={250} y={174} width={190} title="Python workers" detail="Extract, validate, publish" />
 
       <g>
@@ -109,50 +111,122 @@ function PipelineNode({ x, y, width, title, lines }: {
   );
 }
 
+function MobilePipelineNode({ x, y, width, height, title, lines }: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  title: string;
+  lines: string[];
+}) {
+  const center = x + width / 2;
+  const twoLines = lines.length > 1;
+
+  return (
+    <g>
+      <rect x={x} y={y} width={width} height={height} rx="8" fill="var(--white)" stroke="var(--line)" strokeWidth="1.5" />
+      <text x={center} y={y + (twoLines ? 26 : 28)} fontSize="16" fontWeight="600" fill="var(--ink)" textAnchor="middle">{title}</text>
+      {twoLines ? (
+        <text x={center} y={y + 45} fontSize="13.5" fill="var(--muted)" textAnchor="middle">
+          <tspan x={center} dy="0">{lines[0]}</tspan>
+          <tspan x={center} dy="16">{lines[1]}</tspan>
+        </text>
+      ) : (
+        <text x={center} y={y + 49} fontSize="13.5" fill="var(--muted)" textAnchor="middle">{lines[0]}</text>
+      )}
+    </g>
+  );
+}
+
 export function AnnouncementPipeline() {
   return (
-    <svg viewBox="0 0 1200 356" role="img" aria-labelledby="announcement-pipeline-title announcement-pipeline-desc">
-      <title id="announcement-pipeline-title">Announcement processing pipeline</title>
-      <desc id="announcement-pipeline-desc">Announcements flow horizontally from Collect through Deduplicate, AI extraction, and Quality checks. Quality checks route valid listings to Publish listing, uncertain candidates above to Manual review, and invalid records below to Reject.</desc>
-      <defs>
-        <marker id="pipeline-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-          <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--link-blue)" />
-        </marker>
-        <marker id="pipeline-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-          <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--muted)" />
-        </marker>
-      </defs>
+    <>
+      <svg className={styles.diagramDesktop} viewBox="0 0 1200 356" role="img" aria-labelledby="announcement-pipeline-title announcement-pipeline-desc">
+        <title id="announcement-pipeline-title">From raw posts to listings</title>
+        <desc id="announcement-pipeline-desc">Raw posts flow horizontally from Collect through Deduplicate, AI extraction, and Quality checks. Quality checks route valid listings to Publish listing, uncertain candidates above to Manual review, and invalid records below to Reject.</desc>
+        <defs>
+          <marker id="pipeline-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--link-blue)" />
+          </marker>
+          <marker id="pipeline-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--muted)" />
+          </marker>
+        </defs>
 
-      {/* Orthogonal branches to alternative outcomes (drawn first so main blue line stays crisp). */}
-      <g fill="none" stroke="var(--muted)" strokeWidth="1.6" markerEnd="url(#pipeline-gray)">
-        <path d="M938 170 V63 H966" />
-        <path d="M938 170 V277 H966" />
-      </g>
+        {/* Orthogonal branches to alternative outcomes (drawn first so main blue line stays crisp). */}
+        <g fill="none" stroke="var(--muted)" strokeWidth="1.6" markerEnd="url(#pipeline-gray)">
+          <path d="M938 170 V63 H966" />
+          <path d="M938 170 V277 H966" />
+        </g>
 
-      {/* Primary horizontal processing flow. */}
-      <g fill="none" stroke="var(--link-blue)" strokeWidth="2" markerEnd="url(#pipeline-blue)">
-        <path d="M194 170 H230" />
-        <path d="M414 170 H450" />
-        <path d="M660 170 H696" />
-        <path d="M910 170 H966" />
-      </g>
+        {/* Primary horizontal processing flow. */}
+        <g fill="none" stroke="var(--link-blue)" strokeWidth="2" markerEnd="url(#pipeline-blue)">
+          <path d="M194 170 H230" />
+          <path d="M414 170 H450" />
+          <path d="M660 170 H696" />
+          <path d="M910 170 H966" />
+        </g>
 
-      <PipelineNode x={24} y={127} width={170} title="Collect" lines={["Web & social posts"]} />
-      <PipelineNode x={230} y={127} width={184} title="Deduplicate" lines={["Exact & near matches"]} />
-      <PipelineNode x={450} y={127} width={210} title="AI extraction" lines={["Deadline, eligibility,", "application link"]} />
-      <PipelineNode x={696} y={127} width={214} title="Quality checks" lines={["Verify source facts,", "confidence scoring"]} />
+        <PipelineNode x={24} y={127} width={170} title="Collect" lines={["Web & social posts"]} />
+        <PipelineNode x={230} y={127} width={184} title="Deduplicate" lines={["Exact & near matches"]} />
+        <PipelineNode x={450} y={127} width={210} title="AI extraction" lines={["Deadline, eligibility,", "application link"]} />
+        <PipelineNode x={696} y={127} width={214} title="Quality checks" lines={["Verify source facts,", "confidence scoring"]} />
 
-      {/* Three vertically aligned outcomes on the right (Publish listing in the middle). */}
-      <PipelineNode x={966} y={20} width={210} title="Manual review" lines={["Uncertain candidates"]} />
-      <PipelineNode x={966} y={127} width={210} title="Publish listing" lines={["Searchable catalogue"]} />
-      <PipelineNode x={966} y={234} width={210} title="Reject" lines={["Invalid records"]} />
+        {/* Three vertically aligned outcomes on the right (Publish listing in the middle). */}
+        <PipelineNode x={966} y={20} width={210} title="Manual review" lines={["Uncertain candidates"]} />
+        <PipelineNode x={966} y={127} width={210} title="Publish listing" lines={["Searchable catalogue"]} />
+        <PipelineNode x={966} y={234} width={210} title="Reject" lines={["Invalid records"]} />
 
-      <g fontSize="16" fill="var(--muted)">
-        <path d="M24 336 H60" fill="none" stroke="var(--link-blue)" strokeWidth="2" markerEnd="url(#pipeline-blue)" />
-        <text x="72" y="341">Primary processing flow</text>
-        <path d="M276 336 H312" fill="none" stroke="var(--muted)" strokeWidth="1.6" markerEnd="url(#pipeline-gray)" />
-        <text x="324" y="341">Alternative outcomes</text>
-      </g>
-    </svg>
+        <g fontSize="16" fill="var(--muted)">
+          <path d="M24 336 H60" fill="none" stroke="var(--link-blue)" strokeWidth="2" markerEnd="url(#pipeline-blue)" />
+          <text x="72" y="341">Primary processing flow</text>
+          <path d="M276 336 H312" fill="none" stroke="var(--muted)" strokeWidth="1.6" markerEnd="url(#pipeline-gray)" />
+          <text x="324" y="341">Alternative outcomes</text>
+        </g>
+      </svg>
+
+      <svg className={styles.diagramMobile} viewBox="0 0 380 644" role="img" aria-labelledby="announcement-pipeline-mobile-title announcement-pipeline-mobile-desc">
+        <title id="announcement-pipeline-mobile-title">From raw posts to listings</title>
+        <desc id="announcement-pipeline-mobile-desc">Raw posts flow vertically from Collect through Deduplicate, AI extraction, and Quality checks to Publish listing, with alternative branches to Manual review and Reject.</desc>
+        <defs>
+          <marker id="pipeline-mobile-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--link-blue)" />
+          </marker>
+          <marker id="pipeline-mobile-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+            <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--muted)" />
+          </marker>
+        </defs>
+
+        {/* Side branches from Quality checks to Manual review & Reject */}
+        <g fill="none" stroke="var(--muted)" strokeWidth="1.6" markerEnd="url(#pipeline-mobile-gray)">
+          <path d="M52 336 H16 V546 H36" />
+          <path d="M328 336 H364 V546 H344" />
+        </g>
+
+        {/* Primary vertical processing flow */}
+        <g fill="none" stroke="var(--link-blue)" strokeWidth="2" markerEnd="url(#pipeline-mobile-blue)">
+          <path d="M190 80 V108" />
+          <path d="M190 172 V200" />
+          <path d="M190 272 V300" />
+          <path d="M190 374 V412" />
+        </g>
+
+        <MobilePipelineNode x={52} y={16} width={276} height={64} title="Collect" lines={["Web & social posts"]} />
+        <MobilePipelineNode x={52} y={108} width={276} height={64} title="Deduplicate" lines={["Exact & near matches"]} />
+        <MobilePipelineNode x={52} y={200} width={276} height={72} title="AI extraction" lines={["Deadline, eligibility,", "application link"]} />
+        <MobilePipelineNode x={52} y={300} width={276} height={74} title="Quality checks" lines={["Verify source facts,", "confidence scoring"]} />
+
+        <MobilePipelineNode x={60} y={412} width={260} height={64} title="Publish listing" lines={["Searchable catalogue"]} />
+        <MobilePipelineNode x={36} y={512} width={146} height={68} title="Manual review" lines={["Uncertain candidates"]} />
+        <MobilePipelineNode x={198} y={512} width={146} height={68} title="Reject" lines={["Invalid records"]} />
+
+        <g fontSize="13.5" fill="var(--muted)">
+          <path d="M24 616 H54" fill="none" stroke="var(--link-blue)" strokeWidth="2" markerEnd="url(#pipeline-mobile-blue)" />
+          <text x="64" y="620">Primary flow</text>
+          <path d="M180 616 H210" fill="none" stroke="var(--muted)" strokeWidth="1.6" markerEnd="url(#pipeline-mobile-gray)" />
+          <text x="220" y="620">Alternative outcomes</text>
+        </g>
+      </svg>
+    </>
   );
 }

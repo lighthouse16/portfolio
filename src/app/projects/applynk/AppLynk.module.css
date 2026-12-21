@@ -136,6 +136,7 @@
 .anchorAlias { display: block; scroll-margin-top: 100px; }
 .diagramFigure { margin-top: 24px; }
 .diagramHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+.diagramScrollHint { display: none; color: var(--muted); font-size: 0.8rem; }
 .diagramViewport {
   overflow: auto;
   background: var(--white);
@@ -143,12 +144,35 @@
   border-radius: 14px;
 }
 .diagramViewport svg { display: block; width: 100%; min-width: 880px; height: auto; font-family: var(--font-google); letter-spacing: normal; }
+.diagramViewport .diagramMobile { display: none; min-width: 0; }
 .diagramViewport .diagramCode { font-family: var(--font-mono); }
 .diagramCaption { margin-top: 8px; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 .diagramCaption p + p { margin-top: 4px; }
 .sourceLinks { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; list-style: none; font-size: 0.84rem; }
 .sourceLinks a { display: inline-flex; align-items: center; gap: 3px; color: var(--link-blue); }
 .sourceLinks a:hover { text-decoration: underline; }
+.endNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.endNavLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 150ms var(--ease-out);
+}
+.endNavLink:hover { color: var(--ink); }
 @media (max-width: 760px) {
   .flowArrow { top: auto; translate: none; }
+  .diagramScrollHint { display: inline; }
+  .diagramViewport .diagramDesktop { display: none; }
+  .diagramViewport .diagramMobile { display: block; }
 }

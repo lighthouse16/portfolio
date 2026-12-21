@@ -61,7 +61,9 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className={styles.primary}>
                 <ArrowUpRight size={14} aria-hidden="true" /> {project.ctaLabel}
               </a>
-              <a href="#system" className={styles.secondary}><ArrowDown size={16} aria-hidden="true" /> {architecture.heading ? "View system" : "View architecture"}</a>
+              <a href={data.secondaryAction?.href ?? "#system"} className={styles.secondary}>
+                <ArrowDown size={16} aria-hidden="true" /> {data.secondaryAction?.label ?? (architecture.heading ? "View system" : "View architecture")}
+              </a>
             </div>
           </header>
 
@@ -182,6 +184,17 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
             <Heading id="tech-stack">Tech stack</Heading>
             <TechStack items={stack} />
           </section>
+
+          {data.endNav && (
+            <nav className={styles.endNav} aria-label="Project navigation">
+              <Link href={data.endNav.allHref} prefetch={false} className={styles.endNavLink}>
+                <ArrowLeft size={16} aria-hidden="true" /> {data.endNav.allLabel}
+              </Link>
+              <Link href={data.endNav.nextHref} prefetch={false} className={styles.endNavLink}>
+                {data.endNav.nextLabel} <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </nav>
+          )}
         </article>
 
         <aside className={`${shared.sidebar} ${styles.sidebar}`} aria-label="Table of contents">
