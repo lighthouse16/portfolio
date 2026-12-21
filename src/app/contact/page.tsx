@@ -94,9 +94,13 @@ export default function Contact() {
         <header className={styles.header}>
           <p className="eyebrow reveal">Contact</p>
           <h1 className={`${styles.title} reveal`}>Let&apos;s discuss the problem.</h1>
+          <p className={`${styles.subtitle} reveal`}>
+            For internships, research, or project conversations, email is the most direct way to reach me. I am a Computer Science student at The Hong Kong Polytechnic University in Kowloon, Hong Kong, focused on applied AI, backend engineering, and data-intensive systems.
+          </p>
         </header>
 
-        <div className={styles.channels} aria-label="Contact channels">
+        <div className={styles.channelsCol}>
+          <div className={styles.channels} aria-label="Contact channels">
           {channels.map((channel) =>
             channel.id === "email" ? (
               <button
@@ -149,6 +153,10 @@ export default function Contact() {
               </a>
             )
           )}
+          </div>
+          <p className={`${styles.note} reveal`}>
+            Selected work spans AppLynk (opportunity discovery and data pipelines), DeepFlood (hydrological time-series evaluation), AI-mmi (production migration), Candyydate (booking and payment workflows), Baggage Recovery Copilot (Cathay Hackathon finalist), and FinSight CFO (BOCHK Challenge MVP). LinkedIn and GitHub profiles remain public for background and source code.
+          </p>
         </div>
       </div>
     </div>

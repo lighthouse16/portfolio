@@ -43,13 +43,48 @@ const jsonLd = {
     {
       "@type": "Person",
       name: "Hai Dang Trinh",
+      jobTitle: "Computer Science Student",
       url: "https://haidangtrih.me/",
       email: "haidangtrih@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kowloon",
+        addressRegion: "Hong Kong",
+        addressCountry: "HK",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "inquiries",
+        email: "haidangtrih@gmail.com",
+        url: "https://haidangtrih.me/contact/",
+      },
       description:
         "Computer Science student at The Hong Kong Polytechnic University focused on applied AI, backend engineering, and data-intensive systems.",
+      knowsAbout: [
+        "Applied AI",
+        "Backend Engineering",
+        "Data Pipelines",
+        "Machine Learning",
+        "Financial Technology",
+        "Quantitative Systems",
+      ],
       affiliation: {
         "@type": "CollegeOrUniversity",
         name: "The Hong Kong Polytechnic University",
+        url: "https://www.polyu.edu.hk/",
+        telephone: "+852 2766 5111",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Hung Hom, Kowloon",
+          addressRegion: "Hong Kong",
+          addressCountry: "HK",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "general enquiries",
+          telephone: "+852 2766 5111",
+          url: "https://www.polyu.edu.hk/",
+        },
       },
       sameAs: [
         "https://github.com/lighthouse16",

@@ -47,8 +47,19 @@
   box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
 }
 
+.channelsCol {
+  min-width: 0;
+}
+
 .channels {
   border-top: 1px solid var(--line);
+}
+
+.note {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
 .channel {
