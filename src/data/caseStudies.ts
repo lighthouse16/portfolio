@@ -50,17 +50,16 @@ export const APPLYNK_CASE: CaseStudyData = {
     intro: "I built and operate the catalogue, ingestion pipeline and admin tools.",
     items: [
       {
-        title: "Prevent duplicate publication",
-        detail: "I kept the queue in PostgreSQL so raw posts and tasks could be claimed in the same datastore. Atomic claims prevent overlapping work, while worker-owned leases make interrupted jobs recoverable and block writes from stale workers.",
-        evidence: { label: "See the worker handoff", href: "#reliability" },
+        title: "Reliable data pipelines",
+        detail: "Built an automated ingestion pipeline with deduplication, concurrent workers and failure recovery to maintain an up-to-date catalogue.",
       },
       {
-        title: "Validate AI output against the source",
-        detail: "Typed extraction gives dates, amounts and other facts a consistent shape. Grounding checks compare them with the original announcement. Severe mismatches are rejected, and a rule-based confidence score routes valid candidates to publication or review.",
+        title: "AI output quality",
+        detail: "Designed structured extraction and grounding checks to verify extracted information against original announcements before publication.",
       },
       {
-        title: "Keep extraction running through provider failures",
-        detail: "A server-side gateway handles rate limits and routes failed Gemini requests to OpenRouter. It records token usage and latency by model so the admin dashboard can show spend and quota alongside pipeline health.",
+        title: "AI cost and reliability",
+        detail: "Implemented provider fallback, token and latency tracking, and an admin dashboard for monitoring model costs and quotas.",
       },
     ],
   },

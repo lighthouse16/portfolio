@@ -1,5 +1,3 @@
-import styles from "./AppLynk.module.css";
-
 function SystemNode({ x, y, width, title, detail }: {
   x: number;
   y: number;
@@ -85,51 +83,76 @@ export function SystemDiagram() {
   );
 }
 
-export function WorkerSequence() {
+function PipelineNode({ x, y, width, title, lines }: {
+  x: number;
+  y: number;
+  width: number;
+  title: string;
+  lines: string[];
+}) {
+  const center = x + width / 2;
+  const twoLines = lines.length > 1;
+
   return (
-    <svg viewBox="0 93 1420 522" role="img" aria-labelledby="worker-sequence-title worker-sequence-desc">
-      <title id="worker-sequence-title">Worker ownership sequence</title>
-      <desc id="worker-sequence-desc">The extraction worker claims a raw post and enqueues a publish task with its worker ID. The publishing worker claims the task, transfers the raw-post lease, and verifies ownership before saving the listing. Expired leases are recovered for retry.</desc>
+    <g>
+      <rect x={x} y={y} width={width} height="86" rx="8" fill="var(--white)" stroke="var(--line)" strokeWidth="1.5" />
+      <text x={center} y={y + (twoLines ? 31 : 35)} fontSize="20" fontWeight="600" fill="var(--ink)" textAnchor="middle">{title}</text>
+      {twoLines ? (
+        <text x={center} y={y + 53} fontSize="15.5" fill="var(--muted)" textAnchor="middle">
+          <tspan x={center} dy="0">{lines[0]}</tspan>
+          <tspan x={center} dy="19">{lines[1]}</tspan>
+        </text>
+      ) : (
+        <text x={center} y={y + 59} fontSize="15.5" fill="var(--muted)" textAnchor="middle">{lines[0]}</text>
+      )}
+    </g>
+  );
+}
+
+export function AnnouncementPipeline() {
+  return (
+    <svg viewBox="0 0 1200 356" role="img" aria-labelledby="announcement-pipeline-title announcement-pipeline-desc">
+      <title id="announcement-pipeline-title">Announcement processing pipeline</title>
+      <desc id="announcement-pipeline-desc">Announcements flow horizontally from Collect through Deduplicate, AI extraction, and Quality checks. Quality checks route valid listings to Publish listing, uncertain candidates above to Manual review, and invalid records below to Reject.</desc>
       <defs>
-        <marker id="worker-sequence-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-          <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--link-blue)"/>
+        <marker id="pipeline-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+          <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--link-blue)" />
         </marker>
-        <marker id="worker-sequence-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
-          <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--muted)"/>
+        <marker id="pipeline-gray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+          <path d="M0 0 L7 3.5 L0 7 Z" fill="var(--muted)" />
         </marker>
       </defs>
-      <rect width="1420" height="650" fill="var(--white)"/>
-      <rect x="60" y="112" width="290" height="66" rx="4" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5"/>
-      <text x="205" y="139" fontSize="21" fontWeight="600" fill="var(--ink)" textAnchor="middle">ExtractWorker</text>
-      <text x="205" y="160" fontSize="17" fill="var(--muted)" textAnchor="middle">Worker A</text>
-      <path d="M205,178 L205,554" fill="none" stroke="var(--muted)" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="5 6"/>
-      <rect x="565" y="112" width="290" height="66" rx="4" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5"/>
-      <text x="710" y="139" fontSize="21" fontWeight="600" fill="var(--ink)" textAnchor="middle">PostgreSQL</text>
-      <text x="710" y="160" fontSize="17" fill="var(--muted)" textAnchor="middle">Raw posts / task queue</text>
-      <path d="M710,178 L710,554" fill="none" stroke="var(--muted)" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="5 6"/>
-      <rect x="1070" y="112" width="290" height="66" rx="4" fill="var(--paper)" stroke="var(--line)" strokeWidth="1.5"/>
-      <text x="1215" y="139" fontSize="21" fontWeight="600" fill="var(--ink)" textAnchor="middle">PublishWorker</text>
-      <text x="1215" y="160" fontSize="17" fill="var(--muted)" textAnchor="middle">Worker B</text>
-      <path d="M1215,178 L1215,554" fill="none" stroke="var(--muted)" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="5 6"/>
-      <path d="M205,222 L710,222" fill="none" stroke="var(--link-blue)" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" markerEnd="url(#worker-sequence-blue)"/>
-      <text x="457.5" y="213" fontSize="18" fontWeight="500" fill="var(--link-blue)" textAnchor="middle">Claim available raw post</text>
-      <text x="457.5" y="245" className={styles.diagramCode} fontSize="16" fill="var(--muted)" textAnchor="middle">FOR UPDATE SKIP LOCKED</text>
-      <path d="M710,282 L205,282" fill="none" stroke="var(--muted)" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="5 6" markerEnd="url(#worker-sequence-gray)"/>
-      <text x="457.5" y="273" fontSize="18" fontWeight="500" fill="var(--muted)" textAnchor="middle">Return row + lease A</text>
-      <path d="M205,329 L710,329" fill="none" stroke="var(--link-blue)" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" markerEnd="url(#worker-sequence-blue)"/>
-      <text x="457.5" y="320" fontSize="18" fontWeight="500" fill="var(--link-blue)" textAnchor="middle">Enqueue publish task</text>
-      <text x="457.5" y="352" className={styles.diagramCode} fontSize="16" fill="var(--muted)" textAnchor="middle">claiming_worker_id = A</text>
-      <path d="M1215,387 L710,387" fill="none" stroke="var(--link-blue)" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" markerEnd="url(#worker-sequence-blue)"/>
-      <text x="962.5" y="378" fontSize="18" fontWeight="500" fill="var(--link-blue)" textAnchor="middle">Claim publish task</text>
-      <path d="M1215,434 L710,434" fill="none" stroke="var(--link-blue)" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" markerEnd="url(#worker-sequence-blue)"/>
-      <text x="962.5" y="425" fontSize="18" fontWeight="500" fill="var(--link-blue)" textAnchor="middle">Transfer raw-post lease A to B</text>
-      <text x="962.5" y="457" fontSize="16" fill="var(--muted)" textAnchor="middle">Check current owner</text>
-      <path d="M1215,497 L710,497" fill="none" stroke="var(--link-blue)" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" markerEnd="url(#worker-sequence-blue)"/>
-      <text x="962.5" y="488" fontSize="18" fontWeight="500" fill="var(--link-blue)" textAnchor="middle">Persist opportunity</text>
-      <text x="962.5" y="520" fontSize="16" fill="var(--muted)" textAnchor="middle">Verify owner B before write</text>
-      <path d="M30,565 L1390,565" fill="none" stroke="var(--line)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-      <text x="30" y="594" fontSize="18" fontWeight="600" fill="var(--ink)">Failure handling</text>
-      <text x="184" y="594" fontSize="18" fill="var(--muted)">Expired leases are recovered for retry. A worker that loses ownership cannot publish.</text>
+
+      {/* Orthogonal branches to alternative outcomes (drawn first so main blue line stays crisp). */}
+      <g fill="none" stroke="var(--muted)" strokeWidth="1.6" markerEnd="url(#pipeline-gray)">
+        <path d="M938 170 V63 H966" />
+        <path d="M938 170 V277 H966" />
+      </g>
+
+      {/* Primary horizontal processing flow. */}
+      <g fill="none" stroke="var(--link-blue)" strokeWidth="2" markerEnd="url(#pipeline-blue)">
+        <path d="M194 170 H230" />
+        <path d="M414 170 H450" />
+        <path d="M660 170 H696" />
+        <path d="M910 170 H966" />
+      </g>
+
+      <PipelineNode x={24} y={127} width={170} title="Collect" lines={["Web & social posts"]} />
+      <PipelineNode x={230} y={127} width={184} title="Deduplicate" lines={["Exact & near matches"]} />
+      <PipelineNode x={450} y={127} width={210} title="AI extraction" lines={["Deadline, eligibility,", "application link"]} />
+      <PipelineNode x={696} y={127} width={214} title="Quality checks" lines={["Verify source facts,", "confidence scoring"]} />
+
+      {/* Three vertically aligned outcomes on the right (Publish listing in the middle). */}
+      <PipelineNode x={966} y={20} width={210} title="Manual review" lines={["Uncertain candidates"]} />
+      <PipelineNode x={966} y={127} width={210} title="Publish listing" lines={["Searchable catalogue"]} />
+      <PipelineNode x={966} y={234} width={210} title="Reject" lines={["Invalid records"]} />
+
+      <g fontSize="16" fill="var(--muted)">
+        <path d="M24 336 H60" fill="none" stroke="var(--link-blue)" strokeWidth="2" markerEnd="url(#pipeline-blue)" />
+        <text x="72" y="341">Primary processing flow</text>
+        <path d="M276 336 H312" fill="none" stroke="var(--muted)" strokeWidth="1.6" markerEnd="url(#pipeline-gray)" />
+        <text x="324" y="341">Alternative outcomes</text>
+      </g>
     </svg>
   );
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SystemDiagram, WorkerSequence } from "./DiagramDrawings";
+import { AnnouncementPipeline, SystemDiagram } from "./DiagramDrawings";
 import styles from "./AppLynk.module.css";
 
 function ArchitectureFigure({ id, title, diagram, children }: {
@@ -25,9 +25,8 @@ export default function ArchitectureDiagrams() {
   return (
     <>
       <ArchitectureFigure id="pipeline" title="System architecture" diagram={<SystemDiagram />} />
-      <ArchitectureFigure id="reliability" title="Worker ownership and recovery" diagram={<WorkerSequence />}>
-        <p>Extraction passes its worker ID to publication. The publishing worker must acquire the raw-post lease before it can persist the listing.</p>
-        <p>Implementation references include ADR-001, <code>workers.py</code>, <code>task_queue.py</code> and the concurrency integration tests.</p>
+      <ArchitectureFigure id="processing-pipeline" title="Announcement processing pipeline" diagram={<AnnouncementPipeline />}>
+        <p>Automated extraction and source validation determine whether an announcement is published, reviewed, or rejected.</p>
       </ArchitectureFigure>
     </>
   );
