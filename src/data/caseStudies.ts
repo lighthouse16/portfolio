@@ -1,6 +1,11 @@
 import { APPLYNK_METRICS, APPLYNK_PROJECT, BAGGAGE_PROJECT, FINSIGHT_PROJECT, AI_MMI_PROJECT, CANDYYDATE_PROJECT, type ProjectData } from "./projects";
 
-type Entry = { title: string; detail: string; evidence?: { label: string; href: string } };
+type Entry = {
+  title: string;
+  detail: string;
+  evidence?: { label: string; href: string };
+  evidenceLinks?: { label: string; href: string }[];
+};
 type Screenshot = { src: string; width: number; height: number; label: string };
 type Result = { value: string; label: string; detail?: string };
 
@@ -11,7 +16,7 @@ export interface CaseStudyData {
   backHref?: string;
   secondaryAction?: { label: string; href: string };
   endNav?: { allHref: string; allLabel: string; nextHref: string; nextLabel: string };
-  results?: { items: Result[]; dates?: string; note?: string };
+  results?: { items: Result[]; dates?: string; note?: string; link?: { label: string; href: string } };
   product?: { intro?: string; screenshots?: Screenshot[]; items?: Entry[] };
   context: { heading?: string; problem: string; solution?: string; inProduct?: boolean };
   engineering: { heading: string; intro: string; items: Entry[] };
@@ -80,45 +85,63 @@ export const APPLYNK_CASE: CaseStudyData = {
 
 export const BAGGAGE_CASE: CaseStudyData = {
   project: BAGGAGE_PROJECT,
-  lead: "An operations platform that helps airline ground teams identify at-risk baggage transfers, investigate exceptions and prioritise recovery.",
-  meta: "Cathay Hackathon 2026 · Team project · AI Copilot & Backend Engineering",
-  results: { items: [{ value: "Top 5.4%", label: "Student Track finalist", detail: "36 of 666 student teams selected" }] },
+  lead: "An AI-assisted operations platform that helps airline ground teams identify at-risk baggage transfers and decide which cases require immediate intervention.",
+  meta: "Cathay Hackathon 2026 · Team project · Applied AI & Backend Engineering",
+  results: {
+    items: [{ value: "Top 5.4%", label: "Student Track finalist", detail: "36 of 666 student teams selected" }],
+    link: {
+      label: "Android release (v1.0.0)",
+      href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/releases/tag/v1.0.0",
+    },
+  },
   product: {
-    intro: "Simulated operations workspace.",
+    intro: "Prototype environment using synthetic operational data.",
     screenshots: [
-      screenshot("/projects/baggage-recovery-copilot/covers/transfer-control.webp", "Prioritise flights — identify transfers requiring attention."),
-      screenshot("/projects/baggage-recovery-copilot/covers/copilot-response.webp", "Investigate with Copilot — examine baggage risks using flight and case context."),
+      screenshot("/projects/baggage-recovery-copilot/covers/transfer-control.webp", "Prioritise flights and identify baggage transfers requiring attention."),
+      screenshot("/projects/baggage-recovery-copilot/covers/copilot-response.webp", "Investigate at-risk transfers with context-grounded AI assistance."),
     ],
   },
   context: {
-    problem: "With tight flight connections, ground staff must identify which bags are at risk and understand the operational evidence behind each case.",
-    solution: "Our team connected flight, baggage and risk information in one investigation workflow. Copilot explains the available evidence and links staff back to the cases they need to review.",
+    inProduct: true,
+    problem: "When connecting flights are delayed, ground teams need to quickly identify which bags may miss their connection, understand the available evidence and prioritise recovery actions.",
+    solution: "Our team built a flight-first operations workspace that combines baggage status, connection deadlines and risk assessments. An AI Copilot helps staff investigate exceptions and evaluate recovery options within the same workflow.",
   },
   engineering: {
-    heading: "Operational AI Integration",
-    intro: "I built the AI Copilot integration, staff-side backend services and passenger mobile workflows.",
+    heading: "Engineering decisions",
+    intro: "My work focused on the AI Copilot, staff-side backend services and mobile application delivery (including the React Native passenger app published as an Android APK).",
     items: [
-      { title: "Context-grounded Copilot", detail: "Integrated a streaming, multi-provider assistant into the staff investigation workflow. It uses the team's risk assessments, flight deadlines and baggage status to explain operational exceptions and link staff to the relevant records." },
-      { title: "Bounded AI requests", detail: "Validated requests before model dispatch, restricted the context sent to the provider to approved operational fields and excluded passenger identity and booking references. Regression tests cover malformed inputs, sensitive-data exclusion and streaming behaviour." },
-      { title: "Cross-system delivery", detail: "Built staff-side flight and baggage adapters, cache invalidation and passenger mobile journey and issue-reporting workflows. Used different cache lifetimes for rapidly changing baggage status and more stable schedules." },
+      {
+        title: "Ground AI in operational evidence",
+        detail: "Integrated a streaming AI assistant with flight schedules, baggage status, intervention deadlines and the team's ML risk assessments. Staff can investigate why a transfer is at risk and review potential recovery actions.",
+        evidenceLinks: [
+          { label: "Copilot implementation", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/copilot.ts" },
+          { label: "Streaming API", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/app/api/v1/copilot/chat/route.ts" },
+        ],
+      },
+      {
+        title: "Control what AI can access",
+        detail: "Built a validated operational context that excludes passenger names, booking references and seat numbers. The assistant is instructed to identify missing information rather than invent operational facts, while recovery decisions remain with staff.",
+        evidenceLinks: [
+          { label: "Context validation", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/copilot.ts" },
+          { label: "Copilot regression tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/copilot.test.tsx" },
+        ],
+      },
+      {
+        title: "Keep operational data reliable",
+        detail: "Implemented backend adapters and server-side caching for flight and baggage data. Handled stale assessments, cancelled flights, concurrent reads and explicit refreshes to prevent outdated information from being presented as current.",
+        evidenceLinks: [
+          { label: "Transfer adapter", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/liveTransferAdapter.ts" },
+          { label: "Read cache", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/readCache.ts" },
+          { label: "Adapter tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/live-transfer-adapter.test.ts" },
+          { label: "Cache tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/read-cache.test.ts" },
+        ],
+      },
     ],
   },
   architecture: {
-    stages: [
-      { title: "Operational data", detail: "Flights, bags and team risk model" },
-      { title: "Validated context", detail: "Approved fields only" },
-      { title: "AI Copilot", detail: "Grounded streaming responses" },
-      { title: "Staff investigation", detail: "Open relevant flight and bag records" },
-    ],
-    explanation: "The team model estimates transfer risk; Copilot uses the operational snapshot to explain the assessment and direct staff to the relevant records.",
-    notes: [{ title: "Passenger workflow", detail: "Mobile journey and issue reporting connect to shared operational data." }],
+    explanation: "The staff operations portal communicates with the Next.js Operations & AI API, which retrieves operational data from the shared FastAPI backend and sends only validated context to the external LLM provider. The React Native passenger app connects directly to the shared backend, which runs the team's ML risk model and persists flight, baggage and risk records in PostgreSQL.",
   },
   stack: ["TypeScript", "Next.js", "React Native", "Expo", "FastAPI", "PostgreSQL"],
-  links: [
-    { label: "Copilot API", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/app/api/v1/copilot/chat/route.ts" },
-    { label: "Context & streaming", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/copilot.ts" },
-    { label: "Regression tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/copilot.test.tsx" },
-  ],
 };
 
 export const FINSIGHT_CASE: CaseStudyData = {
@@ -233,7 +256,6 @@ export const CANDYYDATE_CASE: CaseStudyData = {
 };
 
 export const REFERENCED_CASES: Record<string, CaseStudyData> = {
-  [BAGGAGE_PROJECT.slug]: BAGGAGE_CASE,
   [FINSIGHT_PROJECT.slug]: FINSIGHT_CASE,
   [AI_MMI_PROJECT.slug]: AI_MMI_CASE,
   [CANDYYDATE_PROJECT.slug]: CANDYYDATE_CASE,

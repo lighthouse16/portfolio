@@ -48,7 +48,7 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
 
   return (
     <div className={shared.page}>
-      <div className={`container ${shared.gridContainer}${project.slug === "applynk" ? ` ${styles.appLynkGrid}` : ""}`}>
+      <div className={`container ${shared.gridContainer}${architectureDiagrams ? ` ${styles.appLynkGrid}` : ""}`}>
         <article className={`${shared.mainContent} ${styles.content}`}>
           <header className={styles.hero}>
             <Link href={data.backHref ?? "/#projects"} prefetch={false} className={shared.backLink}>
@@ -70,7 +70,7 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
           {results && (
             <section className={styles.results} aria-labelledby="results">
               <Heading id="results">Results</Heading>
-              <div className={contextInProduct ? `${styles.metricsGrid} ${styles.snapshotGrid}` : styles.metricsGrid}>
+              <div className={results.items.length >= 4 ? `${styles.metricsGrid} ${styles.snapshotGrid}` : styles.metricsGrid}>
                 {results.items.map(({ value, label, detail }) => (
                   <div key={label} className={styles.metric}>
                     <div><strong>{value}</strong><span>{label}</span>{detail && <span>{detail}</span>}</div>
@@ -79,6 +79,16 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
               </div>
               {results.dates && <p className={styles.meta}>{results.dates}</p>}
               {results.note && <p className={styles.resultNote}>{results.note}</p>}
+              {results.link && (
+                <a
+                  href={results.link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${styles.evidenceLink} ${styles.resultLink}`}
+                >
+                  {results.link.label} <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              )}
             </section>
           )}
 
@@ -132,12 +142,30 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
             <Heading id="ownership">{engineering.heading}</Heading>
             <p>{engineering.intro}</p>
             <dl className={styles.contributions}>
-              {engineering.items.map(({ title, detail, evidence }) => (
+              {engineering.items.map(({ title, detail, evidence, evidenceLinks }) => (
                 <div key={title}>
                   <dt>{title}</dt>
                   <dd>
                     {detail}
                     {evidence && <a className={styles.evidenceLink} href={evidence.href}>{evidence.label}</a>}
+                    {evidenceLinks && evidenceLinks.length > 0 && (
+                      <span className={styles.evidenceLinks}>
+                        <span className={styles.evidenceLabel}>Evidence:</span>{" "}
+                        {evidenceLinks.map((link, index) => (
+                          <span key={`${link.href}-${link.label}`}>
+                            <a
+                              className={styles.evidenceLinkInline}
+                              href={link.href}
+                              target={link.href.startsWith("http") ? "_blank" : undefined}
+                              rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                            >
+                              {link.label}
+                            </a>
+                            {index < evidenceLinks.length - 1 ? " · " : ""}
+                          </span>
+                        ))}
+                      </span>
+                    )}
                   </dd>
                 </div>
               ))}
@@ -201,8 +229,8 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
           <div className={shared.tocHeader}>On This Page</div>
           <LineSidebar items={sections.map(({ label }) => label)} accentColor="var(--ink)" textColor="var(--muted)"
             markerColor="var(--line)" showIndex={false} itemGap={12} fontSize={0.85}
-            markerLength={project.slug === "applynk" ? 36 : 60}
-            maxShift={project.slug === "applynk" ? 12 : 30}
+            markerLength={architectureDiagrams ? 36 : 60}
+            maxShift={architectureDiagrams ? 12 : 30}
             onItemClick={(index) => document.getElementById(sections[index].id)?.scrollIntoView({
               behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
             })} />
