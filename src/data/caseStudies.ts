@@ -43,15 +43,15 @@ export const APPLYNK_CASE: CaseStudyData = {
     items: [
       { value: count(APPLYNK_METRICS.rawAnnouncements), label: "Raw posts ingested", detail: APPLYNK_METRICS.ingestionPeriod },
       { value: count(APPLYNK_METRICS.liveListings), label: "Live listings", detail: APPLYNK_METRICS.snapshotDate },
-      { value: count(APPLYNK_METRICS.uniqueVisitors), label: "Unique visitors", detail: APPLYNK_METRICS.reportingPeriod },
+      { value: count(APPLYNK_METRICS.pageviews), label: "Visitors", detail: APPLYNK_METRICS.reportingPeriod },
       { value: count(APPLYNK_METRICS.applyVisitors), label: "Visitors who clicked Apply", detail: APPLYNK_METRICS.reportingPeriod },
     ],
     dates: "Ingestion and listing figures are from Supabase. Usage figures are from PostHog.",
   },
   product: {
     screenshots: [
-      screenshot("/projects/applynk/covers/discovery-desktop.webp", "Opportunity discovery — find relevant opportunities by interest, location and eligibility."),
-      screenshot("/projects/applynk/covers/opportunity-detail.webp", "Opportunity details — review requirements, the deadline and original source."),
+      screenshot("/projects/applynk/covers/discovery-desktop.webp", "Opportunity discovery — find relevant opportunities by interest, location and eligibility.", "Discovery"),
+      screenshot("/projects/applynk/covers/opportunity-detail.webp", "Opportunity details — review requirements, the deadline and original source.", "Opportunity details"),
     ],
   },
   context: {
