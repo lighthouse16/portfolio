@@ -118,7 +118,7 @@ export const BAGGAGE_PROJECT: ProjectData = {
   title: "Baggage Recovery Copilot",
   subtitle: "Baggage transfer decision-support prototype",
   cardDescription: "An operations platform that helps ground teams identify at-risk baggage transfers and investigate recovery options.",
-  context: "Cathay Hackathon · Team project",
+  context: "Cathay Hackathon 2026 · Team project",
   origin: "cathay-hackathon",
   cover: { src: "/projects/baggage-recovery-copilot/covers/cathay-cover.png", width: 627, height: 418, position: "50% 20%", alt: "Baggage Recovery Copilot cover" },
   href: "/projects/baggage-recovery-copilot/",
@@ -132,7 +132,7 @@ export const FINSIGHT_PROJECT: ProjectData = {
   title: "FinSight CFO",
   subtitle: "Financial intelligence and credit-readiness advisory",
   cardDescription: "A financial intelligence copilot that helps Hong Kong SMEs understand credit readiness and prepare for funding conversations.",
-  context: "BOCHK Challenge 2026 · Team MVP",
+  context: "BOCHK Challenge 2026 · Team project",
   origin: "bochk-challenge",
   cover: { src: "/projects/finsight-cfo/covers/finsight-cover.png", width: 627, height: 418, position: "50% 50%", alt: "FinSight CFO workflow diagram: financial records and document retrieval feeding source-linked advisory" },
   href: "/projects/finsight-cfo/",
@@ -147,7 +147,6 @@ type ProjectPreview = {
   slug: string;
   title: string;
   href: string;
-  year: string;
   credit: string;
   category: string;
   summary: string;
@@ -160,7 +159,7 @@ type ProjectPreview = {
 export const PROJECTS: ProjectPreview[] = [
   {
     slug: APPLYNK_PROJECT.slug, title: APPLYNK_PROJECT.title, href: APPLYNK_PROJECT.href,
-    year: "2026", credit: "Independent full-stack product",
+    credit: "Independent full-stack product · 2026",
     category: "Data & Applied AI Engineering",
     summary: "A live platform turning scattered announcements into an up-to-date opportunity catalogue.",
     technical: "Recoverable data pipelines, structured extraction, factual validation, and provider cost monitoring.",
@@ -170,17 +169,17 @@ export const PROJECTS: ProjectPreview[] = [
   },
   {
     slug: BAGGAGE_PROJECT.slug, title: BAGGAGE_PROJECT.title, href: BAGGAGE_PROJECT.href,
-    year: "2026", credit: "Hackathon team project",
+    credit: "Cathay Hackathon 2026 · Team project",
     category: "AI Copilot & Backend Engineering",
     summary: "Helps ground teams identify at-risk baggage transfers and investigate recovery options.",
     technical: "Operational context, multi-provider streaming AI, privacy boundaries, and backend integration.",
-    evidence: ["Cathay finalist", "Operational AI"],
+    evidence: ["AI Copilot", "Backend Engineering"],
     tags: ["Applied AI", "Backend", "Integration"],
     image: { src: "/projects/baggage-recovery-copilot/baggage-logo.svg", width: 256, height: 256, alt: "Baggage Recovery Copilot logo" },
   },
   {
     slug: FINSIGHT_PROJECT.slug, title: FINSIGHT_PROJECT.title, href: FINSIGHT_PROJECT.href,
-    year: "2026", credit: "BOCHK Challenge team MVP",
+    credit: "BOCHK Challenge 2026 · Team project",
     category: "Financial Risk & Applied AI",
     summary: "Helps SMEs understand credit readiness and prepare for funding conversations.",
     technical: "Explainable risk scoring, workspace-scoped retrieval, source-linked AI advisory.",

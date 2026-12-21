@@ -7,14 +7,14 @@ import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://haidangtrih.me"),
-  title: "Hai Dang Trinh | Applied AI & Software Engineering",
+  title: "Hai Dang Trinh | CS@PolyU",
   description:
     "Computer Science student at PolyU focused on applied AI, backend engineering and data-intensive systems, with interests in financial technology and quantitative systems.",
   alternates: {
     canonical: "https://haidangtrih.me/",
   },
   openGraph: {
-    title: "Hai Dang Trinh | Applied AI & Software Engineering",
+    title: "Hai Dang Trinh | CS@PolyU",
     description:
       "Applied AI, backend engineering and data-intensive systems.",
     url: "https://haidangtrih.me/",

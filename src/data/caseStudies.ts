@@ -73,7 +73,7 @@ export const APPLYNK_CASE: CaseStudyData = {
 export const BAGGAGE_CASE: CaseStudyData = {
   project: BAGGAGE_PROJECT,
   lead: "An operations platform that helps airline ground teams identify at-risk baggage transfers, investigate exceptions and prioritise recovery.",
-  meta: "Cathay Hackathon 2026 · Team prototype · AI Copilot & Backend Engineering",
+  meta: "Cathay Hackathon 2026 · Team project · AI Copilot & Backend Engineering",
   results: { items: [{ value: "Top 5.4%", label: "Student Track finalist", detail: "36 of 666 student teams selected" }] },
   product: {
     intro: "Simulated operations workspace.",
@@ -116,7 +116,7 @@ export const BAGGAGE_CASE: CaseStudyData = {
 export const FINSIGHT_CASE: CaseStudyData = {
   project: FINSIGHT_PROJECT,
   lead: "A financial intelligence copilot that helps Hong Kong SMEs assess funding readiness and understand the factors behind their financial position.",
-  meta: "BOCHK Challenge 2026 · Team MVP · Financial Risk & Applied AI",
+  meta: "BOCHK Challenge 2026 · Team project · Financial Risk & Applied AI",
   product: {
     items: [
       { title: "Credit readiness", detail: "See financial strengths, risk drivers and areas requiring review." },

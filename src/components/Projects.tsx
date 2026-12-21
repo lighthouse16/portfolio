@@ -207,7 +207,7 @@ export const Projects = () => {
 
       <div ref={stageRef} className={`container ${styles.stage}`} onKeyDown={handleKeys}>
         <ul className={styles.cards} id="project-cards" role="list">
-          {PROJECTS.map(({ slug, title, year, credit, category, href, image, summary, technical, evidence, tags }, index) => {
+          {PROJECTS.map(({ slug, title, credit, category, href, image, summary, technical, evidence, tags }, index) => {
             const isActive = !orbit || index === active;
             return (
               <li key={slug} className={styles.slot} data-project={slug} data-active={isActive} aria-hidden={!isActive || undefined}>
@@ -221,7 +221,7 @@ export const Projects = () => {
                       <h3>{title}</h3>
                       <ArrowUpRight size={20} aria-hidden="true" />
                     </div>
-                    <p className={styles.meta}>{credit} <span aria-hidden="true">·</span> {year}</p>
+                    <p className={styles.meta}>{credit}</p>
                     <p className={styles.summary}>{summary}</p>
                     <div className={styles.proof}>
                       <ChartNoAxesColumnIncreasing size={16} aria-hidden="true" />
