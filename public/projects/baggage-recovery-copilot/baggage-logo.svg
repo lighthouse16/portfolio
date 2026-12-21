@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Baggage Recovery Copilot symbol</title>
+  <g fill="none" stroke="#00545B" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M164 82H71c-18 0-31 14-31 31v65c0 17 13 31 31 31h116c17 0 31-14 31-31v-29"/>
+    <path d="M94 82V64c0-12 9-21 21-21h26c12 0 21 9 21 21v18"/>
+  </g>
+  <path d="M84 169c32 0 46-15 65-40 17-22 35-36 63-36" fill="none" stroke="#198E86" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="218" cy="93" r="10" fill="#198E86"/>
+</svg>

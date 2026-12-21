@@ -69,6 +69,14 @@
   border-radius: 9px;
 }
 
+.slot:is([data-project="applynk"], [data-project="baggage-recovery-copilot"], [data-project="finsight-cfo"]) .media { background: #fff; }
+.slot:is([data-project="applynk"], [data-project="baggage-recovery-copilot"], [data-project="finsight-cfo"]) .media img {
+  object-fit: contain;
+  padding: 30px;
+  border: 0;
+  box-shadow: none;
+}
+
 .caption { padding: clamp(16px, 1.8vw, 25px); }
 
 .cardTitle {
@@ -218,6 +226,12 @@
   border-radius: 18px;
   box-shadow: 0 9px 24px rgb(23 39 76 / 14%);
   transform: none;
+}
+
+.stage[data-gallery="orbit"] .slot:is([data-project="applynk"], [data-project="baggage-recovery-copilot"], [data-project="finsight-cfo"]) .media img {
+  padding: 48px;
+  border: 0;
+  box-shadow: none;
 }
 
 .stage[data-gallery="orbit"] .details { display: none; }

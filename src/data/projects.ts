@@ -166,7 +166,7 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "Recoverable data pipelines, structured extraction, factual validation, and provider cost monitoring.",
     evidence: ["Data pipelines", "AI operations"],
     tags: ["Applied AI", "Backend", "Data Engineering"],
-    image: APPLYNK_PROJECT.cover,
+    image: { src: "/projects/applynk/applynk-logo.svg", width: 32, height: 32, alt: "AppLynk logo" },
   },
   {
     slug: BAGGAGE_PROJECT.slug, title: BAGGAGE_PROJECT.title, href: BAGGAGE_PROJECT.href,
@@ -176,7 +176,7 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "Operational context, multi-provider streaming AI, privacy boundaries, and backend integration.",
     evidence: ["Cathay finalist", "Operational AI"],
     tags: ["Applied AI", "Backend", "Integration"],
-    image: BAGGAGE_PROJECT.cover,
+    image: { src: "/projects/baggage-recovery-copilot/baggage-logo.svg", width: 256, height: 256, alt: "Baggage Recovery Copilot logo" },
   },
   {
     slug: FINSIGHT_PROJECT.slug, title: FINSIGHT_PROJECT.title, href: FINSIGHT_PROJECT.href,
@@ -186,6 +186,6 @@ export const PROJECTS: ProjectPreview[] = [
     technical: "Explainable risk scoring, workspace-scoped retrieval, source-linked AI advisory.",
     evidence: ["Financial risk scoring", "Document retrieval"],
     tags: ["FinTech", "Applied AI", "Retrieval"],
-    image: FINSIGHT_PROJECT.cover,
+    image: { src: "/projects/finsight-cfo/finsight-logo.svg", width: 257, height: 263, alt: "FinSight CFO logo" },
   },
 ];
