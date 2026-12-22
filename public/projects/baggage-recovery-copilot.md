@@ -4,6 +4,7 @@ An AI-assisted operations platform that helps airline ground teams identify at-r
 
 - **Context:** Cathay Hackathon 2026 · Team project · Applied AI & Backend Engineering
 - **GitHub repository:** https://github.com/lighthouse16/polyaero-cathay-smarttag
+- **Live website:** https://cathay.haidangtrih.me/
 - **Case study:** https://haidangtrih.me/projects/baggage-recovery-copilot/
 
 ## Results

@@ -87,6 +87,7 @@ export const BAGGAGE_CASE: CaseStudyData = {
   project: BAGGAGE_PROJECT,
   lead: "An AI-assisted operations platform that helps airline ground teams identify at-risk baggage transfers and decide which cases require immediate intervention.",
   meta: "Cathay Hackathon 2026 · Team project · Applied AI & Backend Engineering",
+  secondaryAction: { label: "Live website", href: "https://cathay.haidangtrih.me/" },
   results: {
     items: [
       { value: "99.5%", label: "Smaller AI context", detail: "2.43 MB → 13.3 KB" },

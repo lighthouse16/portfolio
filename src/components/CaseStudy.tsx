@@ -100,8 +100,18 @@ export default function CaseStudy({ data, architectureDiagrams, resultsVisual }:
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className={styles.primary}>
                 <ArrowUpRight size={14} aria-hidden="true" /> {project.ctaLabel}
               </a>
-              <a href={data.secondaryAction?.href ?? "#system"} className={styles.secondary}>
-                <ArrowDown size={16} aria-hidden="true" /> {data.secondaryAction?.label ?? (architecture.heading ? "View system" : "View architecture")}
+              <a
+                href={data.secondaryAction?.href ?? "#system"}
+                target={data.secondaryAction?.href.startsWith("http") ? "_blank" : undefined}
+                rel={data.secondaryAction?.href.startsWith("http") ? "noreferrer" : undefined}
+                className={styles.secondary}
+              >
+                {data.secondaryAction?.href.startsWith("http") ? (
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                ) : (
+                  <ArrowDown size={16} aria-hidden="true" />
+                )}{" "}
+                {data.secondaryAction?.label ?? (architecture.heading ? "View system" : "View architecture")}
               </a>
             </div>
             <TechStack items={stack} />
