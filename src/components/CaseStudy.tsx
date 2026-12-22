@@ -22,7 +22,7 @@ function Heading({ id, children }: { id: string; children: string }) {
   return <h2 id={id}><a href={`#${id}`} className={shared.headingAnchor} aria-label={`Link to ${children}`}>link</a>{children}</h2>;
 }
 
-export default function CaseStudy({ data, architectureDiagrams, resultsVisual }: { data: CaseStudyData; architectureDiagrams?: ReactNode; resultsVisual?: ReactNode }) {
+export default function CaseStudy({ data, architectureDiagrams }: { data: CaseStudyData; architectureDiagrams?: ReactNode }) {
   const { project, results, product, context, engineering, architecture, stack, links } = data;
   const { stages } = architecture;
   const pageRef = useRef<HTMLDivElement>(null);
@@ -64,13 +64,16 @@ export default function CaseStudy({ data, architectureDiagrams, resultsVisual }:
   const image = screenshots[activeScreenshot];
   const contextHeading = context.heading ?? "Context & solution";
   const architectureHeading = architecture.heading ?? "Architecture";
+  const engineeringAnchor = engineering.anchor ?? "ownership";
+  const architectureAnchor = architecture.anchor ?? "system";
+  const decisionsAsList = engineering.layout === "list";
   const contextInProduct = product && context.inProduct;
   const sections = [
     ...(results ? [{ label: "Results", id: "results" }] : []),
     ...(product ? [{ label: "Product", id: "product" }] : []),
     ...(!contextInProduct ? [{ label: contextHeading, id: "context" }] : []),
-    { label: engineering.heading, id: "ownership" },
-    { label: architectureHeading, id: "system" },
+    { label: engineering.heading, id: engineeringAnchor },
+    { label: architectureHeading, id: architectureAnchor },
   ];
   const contextDetails = context.solution ? (
     <div className={contextInProduct ? styles.productContext : styles.pair}>
@@ -101,7 +104,7 @@ export default function CaseStudy({ data, architectureDiagrams, resultsVisual }:
                 <ArrowUpRight size={14} aria-hidden="true" /> {project.ctaLabel}
               </a>
               <a
-                href={data.secondaryAction?.href ?? "#system"}
+                href={data.secondaryAction?.href ?? `#${architectureAnchor}`}
                 target={data.secondaryAction?.href.startsWith("http") ? "_blank" : undefined}
                 rel={data.secondaryAction?.href.startsWith("http") ? "noreferrer" : undefined}
                 className={styles.secondary}
@@ -127,7 +130,6 @@ export default function CaseStudy({ data, architectureDiagrams, resultsVisual }:
                   </div>
                 ))}
               </div>
-              {resultsVisual}
               {results.dates && <p className={styles.meta}>{results.dates}</p>}
               {results.note && <p className={styles.resultNote}>{results.note}</p>}
               {results.link && (
@@ -230,12 +232,47 @@ export default function CaseStudy({ data, architectureDiagrams, resultsVisual }:
             </section>
           )}
 
-          <section aria-labelledby="ownership" data-cs-reveal>
+          <section aria-labelledby={engineeringAnchor} data-cs-reveal>
             {architectureDiagrams && <span id="decisions" className={styles.anchorAlias} aria-hidden="true" />}
-            <Heading id="ownership">{engineering.heading}</Heading>
+            {engineeringAnchor !== "ownership" && <span id="ownership" className={styles.anchorAlias} aria-hidden="true" />}
+            <Heading id={engineeringAnchor}>{engineering.heading}</Heading>
             <SplitReveal text={engineering.intro} />
-            <div className={styles.accordion}>
+            <div className={decisionsAsList ? styles.decisionList : styles.accordion}>
               {engineering.items.map(({ title, detail, evidence, evidenceLinks }, index) => {
+                const references = evidenceLinks && evidenceLinks.length > 0 && (
+                  <span className={styles.evidenceLinks}>
+                    <span className={styles.evidenceLabel}>Evidence:</span>{" "}
+                    {evidenceLinks.map((link, linkIndex) => (
+                      <span key={`${link.href}-${link.label}`}>
+                        <a
+                          className={styles.evidenceLinkInline}
+                          href={link.href}
+                          target={link.href.startsWith("http") ? "_blank" : undefined}
+                          rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                        >
+                          {link.label}
+                        </a>
+                        {linkIndex < evidenceLinks.length - 1 ? " · " : ""}
+                      </span>
+                    ))}
+                  </span>
+                );
+                const evidenceLink = evidence && (
+                  <a className={styles.accordionLink} href={evidence.href}>
+                    <span>{evidence.label}</span>
+                    <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                );
+                if (decisionsAsList) {
+                  return (
+                    <div key={title} className={styles.decisionItem}>
+                      <h3>{title}</h3>
+                      <p>{detail}</p>
+                      {evidenceLink}
+                      {references}
+                    </div>
+                  );
+                }
                 const isOpen = openDecisions.includes(index);
                 const panelId = `decision-panel-${index}`;
                 return (
@@ -262,30 +299,8 @@ export default function CaseStudy({ data, architectureDiagrams, resultsVisual }:
                     >
                       <div className={styles.accordionInner}>
                         <p className={styles.accordionDetail}>{detail}</p>
-                        {evidence && (
-                          <a className={styles.accordionLink} href={evidence.href}>
-                            <span>{evidence.label}</span>
-                            <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
-                          </a>
-                        )}
-                        {evidenceLinks && evidenceLinks.length > 0 && (
-                          <span className={styles.evidenceLinks}>
-                            <span className={styles.evidenceLabel}>Evidence:</span>{" "}
-                            {evidenceLinks.map((link, linkIndex) => (
-                              <span key={`${link.href}-${link.label}`}>
-                                <a
-                                  className={styles.evidenceLinkInline}
-                                  href={link.href}
-                                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                                  rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                                >
-                                  {link.label}
-                                </a>
-                                {linkIndex < evidenceLinks.length - 1 ? " · " : ""}
-                              </span>
-                            ))}
-                          </span>
-                        )}
+                        {evidenceLink}
+                        {references}
                       </div>
                     </div>
                   </div>
@@ -294,8 +309,9 @@ export default function CaseStudy({ data, architectureDiagrams, resultsVisual }:
             </div>
           </section>
 
-          <section aria-labelledby="system" data-cs-reveal>
-            <Heading id="system">{architectureHeading}</Heading>
+          <section aria-labelledby={architectureAnchor} data-cs-reveal>
+            {architectureAnchor !== "system" && <span id="system" className={styles.anchorAlias} aria-hidden="true" />}
+            <Heading id={architectureAnchor}>{architectureHeading}</Heading>
             {architecture.explanation && <SplitReveal text={architecture.explanation} />}
             {architectureDiagrams}
             {stages && <ol className={styles.flow} aria-label="System stages">

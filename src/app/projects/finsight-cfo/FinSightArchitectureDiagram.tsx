@@ -251,9 +251,6 @@ export default function FinSightArchitectureDiagram() {
         <DesktopDiagram />
         <MobileDiagram />
       </div>
-      <figcaption className={styles.diagramCaption}>
-        <p>Logical data flow between deterministic financial analysis, credit scoring, BM25 retrieval, and AI CFO advisory.</p>
-      </figcaption>
     </figure>
   );
 }

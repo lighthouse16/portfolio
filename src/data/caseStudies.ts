@@ -19,8 +19,8 @@ export interface CaseStudyData {
   results?: { items: Result[]; dates?: string; note?: string; link?: { label: string; href: string } };
   product?: { intro?: string; screenshots?: Screenshot[]; items?: Entry[] };
   context: { heading?: string; problem: string; solution?: string; inProduct?: boolean };
-  engineering: { heading: string; intro: string; items: Entry[] };
-  architecture: { heading?: string; stages?: Entry[]; notes?: Entry[]; explanation?: string; branch?: string };
+  engineering: { heading: string; intro: string; items: Entry[]; anchor?: string; layout?: "list" };
+  architecture: { heading?: string; stages?: Entry[]; notes?: Entry[]; explanation?: string; branch?: string; anchor?: string };
   stack: string[];
   links?: { label: string; href: string }[];
 }
@@ -168,80 +168,65 @@ export const BAGGAGE_CASE: CaseStudyData = {
 
 export const FINSIGHT_CASE: CaseStudyData = {
   project: FINSIGHT_PROJECT,
-  lead: "A financial decision-support workspace that helps Hong Kong SMEs assess funding readiness and understand the risks behind their financial position.",
-  meta: "BOCHK Challenge 2026 · Team project · Financial Risk & Applied AI",
+  lead: "Financial intelligence and AI-assisted funding readiness for SMEs.",
+  meta: "BOCHK Challenge 2026 · Team project",
+  secondaryAction: { label: "View architecture", href: "#architecture" },
   endNav: {
     allHref: "/#projects",
     allLabel: "All projects",
     nextHref: APPLYNK_PROJECT.href,
     nextLabel: `Next project (${APPLYNK_PROJECT.title})`,
   },
-  results: {
-    items: [
-      {
-        value: "198",
-        label: "Valuation scenarios validated",
-        detail: "162 valid calculations matched the numerical reference within HK$0.01; 36 invalid scenarios rejected.",
-      },
-      {
-        value: "5/5",
-        label: "Accounting errors detected",
-        detail: "Funding readiness correctly restricted.",
-      },
-    ],
-    link: {
-      label: "Validation benchmark · Methodology",
-      href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/ENGINEERING_BENCHMARKS.md",
-    },
-  },
   product: {
-    intro: "Local demo environment using synthetic financial records (Novus Retail Solutions Ltd).",
+    intro: "Product demo using synthetic company financial records.",
     screenshots: [
       {
         src: "/projects/finsight-cfo/screenshots/credit-readiness.png",
         width: 1200,
         height: 800,
-        label: "Credit Readiness — deterministic seven-factor planning tier scorecard with positive and risk drivers.",
+        label: "Credit Readiness — credit scorecard, risk drivers and funding readiness.",
         shortLabel: "Credit Readiness",
       },
       {
         src: "/projects/finsight-cfo/screenshots/ai-cfo.png",
         width: 1200,
         height: 800,
-        label: "AI CFO — workspace-scoped assistant grounded in computed financial context and visible sources.",
+        label: "AI CFO — financial advice with source references.",
         shortLabel: "AI CFO",
       },
     ],
   },
   context: {
     inProduct: true,
-    problem: "SMEs seeking financing need to understand their repayment capacity, financial risks and the evidence supporting their funding applications.",
-    solution: "Our team built a financial intelligence workspace that turns company financial records into financial diagnostics, credit-readiness assessments and AI-assisted advisory.",
+    problem: "SMEs preparing for financing need to understand their financial position, repayment capacity and risks before speaking to lenders.",
+    solution: "Our team built a workspace that turns company financial statements into credit assessments, business valuations and source-grounded financial advice.",
   },
   engineering: {
-    heading: "Engineering decisions",
-    intro: "My work focused on rule-based credit scoring, financial risk hardening, AI CFO retrieval and reliable backend services. The valuation foundation includes teammate contributions.",
+    heading: "Engineering & validation",
+    anchor: "engineering",
+    layout: "list",
+    intro: "My contributions covered credit scoring, benchmark validation, AI CFO retrieval and backend persistence. The valuation engine was developed by the team.",
     items: [
       {
-        title: "Accounting integrity before credit scoring",
-        detail: "Financial inconsistencies can make a favorable composite score misleading. Hard integrity constraints override the rule-based scorecard and restrict funding readiness until records reconcile.",
+        title: "Financial risk controls",
+        detail: "Accounting integrity checks override the credit score when financial records are inconsistent. All five accounting errors injected into the demo records correctly restricted funding readiness.",
         evidenceLinks: [
           { label: "Credit scorecard", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/credit_scoring_engine.py" },
           { label: "Integrity checks", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/financials/integrity_checks.py" },
-          { label: "Rule traceability", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/FINANCE_RULE_TRACEABILITY.md" },
+          { label: "Validation benchmark", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/ENGINEERING_BENCHMARKS.md" },
         ],
       },
       {
-        title: "Safe DCF valuation boundaries",
-        detail: "Discounted cash flow formulas become invalid when discount rates fall below perpetual growth. Validation guards suppress unstable outputs and verify calculations against an independent reference.",
+        title: "Reliable valuation",
+        detail: "I validated the team's discounted cash flow (DCF) engine against an independent numerical reference. Across 198 demo scenarios, valid calculations matched within HK$0.01 and 36 invalid scenarios were correctly rejected when the discount rate was at or below terminal growth.",
         evidenceLinks: [
           { label: "Valuation engine", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/financials/valuation_engine.py" },
           { label: "Benchmark script", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/scripts/run_engineering_benchmarks.py" },
         ],
       },
       {
-        title: "Evidence-grounded AI advisory",
-        detail: "Generic model responses risk hallucinating financial claims. Workspace-scoped document retrieval combines computed metrics with source references and deterministic template fallbacks.",
+        title: "Evidence-grounded AI",
+        detail: "I combined computed financial metrics with workspace-scoped BM25 document retrieval to support traceable AI-generated advice, with source references and a deterministic fallback.",
         evidenceLinks: [
           { label: "BM25 retrieval", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/data_room/document_index.py" },
           { label: "AI advisory", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/ai_provider.py" },
@@ -249,17 +234,19 @@ export const FINSIGHT_CASE: CaseStudyData = {
         ],
       },
       {
-        title: "Reliable analysis and report persistence",
-        detail: "Long-running financial analyses and generated reports need recoverable state. Repository-backed persistence tracks runs, audit events and report job lifecycles with explicit retry and failure states.",
+        title: "Backend reliability",
+        detail: "I added persistent analysis and report state, along with a report job lifecycle that records failures and supports controlled retries.",
         evidenceLinks: [
-          { label: "Database smoke test", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/tests/test_product_smoke_flow.py" },
-          { label: "QA release report", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/QA_RELEASE_REPORT.md" },
+          { label: "Analysis persistence test", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/tests/test_analysis_run_runtime_persistence.py" },
+          { label: "Report job test", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/tests/test_report_generation_job_service.py" },
+          { label: "Retry tests", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/tests/test_job_service.py" },
         ],
       },
     ],
   },
   architecture: {
-    explanation: "Financial calculations and rule-based credit scoring remain deterministic, while the AI CFO interprets computed financial context and retrieved document chunks to support human review.",
+    anchor: "architecture",
+    explanation: "The finance engine computes valuations and credit-readiness inputs. AI CFO uses calculated financial context and retrieved document excerpts to support human review.",
   },
   stack: ["Python", "FastAPI", "SQLAlchemy", "BM25", "React", "TypeScript"],
 };
