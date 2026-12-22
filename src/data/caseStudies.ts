@@ -253,41 +253,60 @@ export const FINSIGHT_CASE: CaseStudyData = {
 export const AI_MMI_CASE: CaseStudyData = {
   project: AI_MMI_PROJECT,
   backHref: "/#experience",
-  lead: "Production hosting migration and backend modernisation for an AI-assisted overseas study, work and migration platform.",
-  meta: "Wealthskey project · Infrastructure Migration · Backend Engineering · Applied AI · 2026",
+  lead: "Production migration and backend modernization for an AI-assisted study and mobility platform.",
+  meta: "Wealthskey project · Production Engineering · Applied AI · 2026",
+  secondaryAction: { label: "View migration flow", href: "#system" },
   endNav: {
     allHref: "/#experience",
     allLabel: "All experience",
     nextHref: CANDYYDATE_PROJECT.href,
     nextLabel: `Next project (${CANDYYDATE_PROJECT.title})`,
   },
-  results: { items: [
-    { value: "74 of 74", label: "Business tables reconciled", detail: "Matching source and destination row counts after production migration." },
-    { value: "+14.3 pp", label: "Language identification accuracy", detail: "42-sample multilingual benchmark." },
-  ] },
-  product: { screenshots: [screenshot("/projects/ai-mmi/covers/assistant-desktop.webp", "Public AI-mmi assistant")] },
+  results: {
+    items: [
+      {
+        value: "Cloudways → Bluehost",
+        label: "Production cutover completed",
+        detail: "Cross-engine database compatibility validated across MariaDB 10.11 and MySQL 5.7-compatible hosting.",
+      },
+      {
+        value: "+14.3 pp",
+        label: "Language identification accuracy",
+        detail: "42-sample exploratory benchmark across seven languages (Qwen 42/42 vs Whisper 36/42); evaluation only, not deployed in production.",
+      },
+    ],
+  },
+  product: {
+    screenshots: [
+      screenshot("/projects/ai-mmi/covers/assistant-desktop.webp", "Public AI-mmi study and migration assistant interface."),
+    ],
+  },
   context: {
-    heading: "Challenge",
-    problem: "Moving the existing Laravel application from Cloudways to Bluehost required adapting MariaDB 10.11 behaviour to a MySQL 5.7-compatible environment while preserving business data and application behaviour.",
+    inProduct: true,
+    problem: "Moving an existing customer-facing application between hosting environments required reconciling database engine differences without disrupting study, migration or advisory workflows.",
+    solution: "Handled the infrastructure migration, cross-engine compatibility checks, controlled release process and exploratory multilingual voice AI evaluation (staged separately from the historical migration).",
   },
   engineering: {
-    heading: "Engineering Delivery & Validation",
-    intro: "I worked on the hosting cutover, backend release readiness and multilingual AI validation.",
+    heading: "Engineering decisions",
+    intro: "AI-mmi is an existing commercial platform at Wealthskey. My work focused on hosting migration, database compatibility, release reliability and staged multilingual AI evaluation.",
     items: [
-      { title: "Production cutover", detail: "Rehearsed database restoration, resolved MariaDB-to-MySQL compatibility issues, reconciled source and destination business tables and retained a rollback target before switching production hosting." },
-      { title: "Verified deployment", detail: "Contributed to the Laravel 12 upgrade and repeatable staging release automation. Verified 68 release checksums, DB/file backups, HTTP smoke tests, dependency parity and recovery via automatic rollback before staging acceptance." },
-      { title: "AI evaluation & operational controls", detail: "Benchmarked multilingual speech and language-identification approaches. Built and exercised bounded staging acceptance checks for provider-quota failures, concurrent requests and non-billable kill switches, with billable voice features kept disabled by default." },
+      {
+        title: "Cross-engine data integrity",
+        detail: "A clean SQL import does not guarantee identical behavior across database engines. Compared MariaDB 10.11 against a MySQL 5.7-compatible target to preserve validation invariants and verify existing application behavior on both engines before cutover.",
+      },
+      {
+        title: "Recoverable production releases",
+        detail: "Separated the historical hosting cutover from later staged modernization. Used isolated rehearsal, artifact validation, staged swaps, post-cutover checks and a recoverable rollback path so release issues could be reversed safely.",
+      },
+      {
+        title: "Multilingual AI evaluation and integration",
+        detail: "Evaluated speech language-identification models to distinguish Cantonese from Mandarin in an existing voice-chat workflow, informing provider selection. Added bounded concurrency, cost safeguards and kill switches for controlled staging pilots; final voice rollout remains staged.",
+      },
     ],
   },
   architecture: {
-    heading: "Delivery scope",
-    stages: [
-      { title: "Cloudways", detail: "Existing production hosting" },
-      { title: "Compatibility rehearsal", detail: "Database restoration and checks" },
-      { title: "Bluehost", detail: "Destination environment" },
-      { title: "Verified cutover", detail: "Data reconciliation and rollback path" },
-    ],
-    explanation: "Completed the production hosting migration, then verified the integrated framework upgrade on staging with billable AI endpoints disabled.",
+    heading: "Migration flow",
+    explanation: "Isolated compatibility rehearsal and post-cutover validation gated the hosting move while keeping the prior state recoverable.",
   },
   stack: ["PHP", "Laravel", "MariaDB", "MySQL", "Linux", "Git"],
 };
@@ -295,43 +314,49 @@ export const AI_MMI_CASE: CaseStudyData = {
 export const CANDYYDATE_CASE: CaseStudyData = {
   project: CANDYYDATE_PROJECT,
   backHref: "/#experience",
-  lead: "Backend engineering for reliable booking, payment and membership workflows.",
-  meta: "Wealthskey project · Backend Engineering · Transaction Integrity · 2026",
+  lead: "Event booking and payment workflows for a community platform, keeping reservations, payment settlement and financial records consistent.",
+  meta: "Wealthskey project · Backend Engineering · Transactional Systems · 2026",
+  secondaryAction: { label: "View transaction flow", href: "#system" },
   endNav: {
     allHref: "/#experience",
     allLabel: "All experience",
     nextHref: AI_MMI_PROJECT.href,
     nextLabel: `Next project (${AI_MMI_PROJECT.title})`,
   },
-  product: { screenshots: [screenshot("/projects/candyydate/covers/events-discovery.webp", "Public Events discovery")] },
+  product: {
+    screenshots: [
+      screenshot("/projects/candyydate/covers/events-discovery.webp", "Public event discovery with member pricing and private venue protection.", "Event discovery"),
+      screenshot("/projects/candyydate/covers/events-booking-overview.webp", "Member and guest booking flow leading to post-confirmation venue access.", "Booking overview"),
+    ],
+  },
   context: {
-    heading: "Problem",
-    problem: "Candyydate's social events allow both guests and members to register. Customer identity, ownership and payment state must remain consistent through sign-in, external checkout and asynchronous payment events.",
+    inProduct: true,
+    problem: "Public and member event registrations share limited capacity across asynchronous external checkout, delayed payment confirmations and existing registration flows.",
+    solution: "Built the Events booking, payment reconciliation and financial reporting workflows within the existing platform, preserving compatibility with legacy registrations and waitlists. Delivered across merged Events workstreams; live database migration and publication are separate release gates.",
   },
   engineering: {
-    heading: "Transaction Integrity",
-    intro: "I contributed to booking and payment workflows, focusing on preserving correct state under retries, contention and asynchronous provider events.",
+    heading: "Engineering decisions",
+    intro: "Candyydate is an existing community platform at Wealthskey. My work covered the Events domain — reservations, payment reconciliation and financial reporting — not matching, AI companion or the full product.",
     items: [
-      { title: "Booking access", detail: "Enforced ownership independently of sign-in state and limited guests' confirmation access; validated cancellation permissions and booking-state transitions." },
-      { title: "Payment and seat consistency", detail: "Handled late payments and competing requests for the final available seat. Payments requiring investigation enter a staff-review state rather than issuing an invalid booking confirmation." },
-      { title: "Idempotent transactions", detail: "Used verified payment evidence and correct checkout-session references; guarded duplicate and out-of-order events, refunds and entitlements. Verified conflict, replay and cancellation scenarios with database-backed acceptance tests." },
+      {
+        title: "Atomic seat reservations",
+        detail: "Treated availability, temporary holds and confirmed bookings as distinct states. Transactional capacity checks protect competing registrations while keeping legacy registrations, duplicate checks and complimentary waitlists coherent across old and new flows.",
+      },
+      {
+        title: "Payment reconciliation and exception recovery",
+        detail: "External payment settlement does not always align with seat availability. If a hold expires and another attendee claims the final seat before a late payment arrives, the system rechecks eligibility and capacity, records the received funds and routes the case for staff review and refund instead of confirming a second booking.",
+      },
+      {
+        title: "Auditable financial records",
+        detail: "Retained payment and refund records independently of booking status. Supported settlement and refund reconciliation, currency-specific totals, GST-inclusive calculations, partial-refund allocation and operational financial reporting without mixing currencies.",
+      },
     ],
   },
   architecture: {
     heading: "Transaction flow",
-    stages: [
-      { title: "Checkout", detail: "Member or guest booking" },
-      { title: "Payment evidence", detail: "Verified provider events" },
-      { title: "Seat allocation", detail: "Transactional availability checks" },
-      { title: "Confirmed / review", detail: "Correct booking state" },
-    ],
-    branch: "Duplicate events → idempotent result",
-    explanation: "Database-backed acceptance scenarios covered booking conflicts, cancellations, payment replays and payments requiring staff review.",
+    explanation: "Verified payment triggers a fresh eligibility and capacity check so both valid and contested settlements preserve an auditable financial record.",
   },
-  stack: ["TypeScript", "PostgreSQL", "Stripe", "React"],
+  stack: ["TypeScript", "React", "PostgreSQL", "Stripe"],
 };
 
-export const REFERENCED_CASES: Record<string, CaseStudyData> = {
-  [AI_MMI_PROJECT.slug]: AI_MMI_CASE,
-  [CANDYYDATE_PROJECT.slug]: CANDYYDATE_CASE,
-};
+export const REFERENCED_CASES: Record<string, CaseStudyData> = {};
