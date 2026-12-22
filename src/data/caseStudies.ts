@@ -87,6 +87,12 @@ export const BAGGAGE_CASE: CaseStudyData = {
   lead: "An AI-assisted operations platform that helps airline ground teams identify at-risk baggage transfers and decide which cases require immediate intervention.",
   meta: "Cathay Hackathon 2026 · Team project · Applied AI & Backend Engineering",
   secondaryAction: { label: "Live website", href: "https://cathay.haidangtrih.me/" },
+  endNav: {
+    allHref: "/#projects",
+    allLabel: "All projects",
+    nextHref: FINSIGHT_PROJECT.href,
+    nextLabel: `Next project (${FINSIGHT_PROJECT.title})`,
+  },
   results: {
     items: [
       { value: "99.5%", label: "Smaller AI context", detail: "2.43 MB → 13.3 KB" },
@@ -164,6 +170,12 @@ export const FINSIGHT_CASE: CaseStudyData = {
   project: FINSIGHT_PROJECT,
   lead: "A financial decision-support workspace that helps Hong Kong SMEs assess funding readiness and understand the risks behind their financial position.",
   meta: "BOCHK Challenge 2026 · Team project · Financial Risk & Applied AI",
+  endNav: {
+    allHref: "/#projects",
+    allLabel: "All projects",
+    nextHref: APPLYNK_PROJECT.href,
+    nextLabel: `Next project (${APPLYNK_PROJECT.title})`,
+  },
   results: {
     items: [
       { value: "198", label: "valuation scenarios evaluated", detail: "WACC 3–20% × terminal growth 0–10%" },
@@ -252,6 +264,12 @@ export const AI_MMI_CASE: CaseStudyData = {
   backHref: "/#experience",
   lead: "Production hosting migration and backend modernisation for an AI-assisted overseas study, work and migration platform.",
   meta: "Wealthskey project · Infrastructure Migration · Backend Engineering · Applied AI · 2026",
+  endNav: {
+    allHref: "/#experience",
+    allLabel: "All experience",
+    nextHref: CANDYYDATE_PROJECT.href,
+    nextLabel: `Next project (${CANDYYDATE_PROJECT.title})`,
+  },
   results: { items: [
     { value: "74 of 74", label: "Business tables reconciled", detail: "Matching source and destination row counts after production migration." },
     { value: "+14.3 pp", label: "Language identification accuracy", detail: "42-sample multilingual benchmark." },
@@ -288,6 +306,12 @@ export const CANDYYDATE_CASE: CaseStudyData = {
   backHref: "/#experience",
   lead: "Backend engineering for reliable booking, payment and membership workflows.",
   meta: "Wealthskey project · Backend Engineering · Transaction Integrity · 2026",
+  endNav: {
+    allHref: "/#experience",
+    allLabel: "All experience",
+    nextHref: AI_MMI_PROJECT.href,
+    nextLabel: `Next project (${AI_MMI_PROJECT.title})`,
+  },
   product: { screenshots: [screenshot("/projects/candyydate/covers/events-discovery.webp", "Public Events discovery")] },
   context: {
     heading: "Problem",
