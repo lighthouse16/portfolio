@@ -178,14 +178,19 @@ export const FINSIGHT_CASE: CaseStudyData = {
   },
   results: {
     items: [
-      { value: "198", label: "valuation scenarios evaluated", detail: "WACC 3–20% × terminal growth 0–10%" },
-      { value: "162 / 162", label: "valid scenarios matched", detail: "Within HK$0.01 (max err HK$0.0000004)" },
-      { value: "36 / 36", label: "invalid scenarios suppressed", detail: "WACC ≤ g returned null EV, equity & TV" },
-      { value: "5 / 5", label: "accounting faults caught", detail: "Downgraded readiness to not_ready" },
+      {
+        value: "198",
+        label: "Valuation scenarios validated",
+        detail: "162 valid calculations matched the numerical reference within HK$0.01; 36 invalid scenarios rejected.",
+      },
+      {
+        value: "5/5",
+        label: "Accounting errors detected",
+        detail: "Funding readiness correctly restricted.",
+      },
     ],
-    dates: "Numerical correctness and rule-enforcement validation against the demo snapshot — not predictive valuation accuracy, calibrated credit-approval scoring or production traffic.",
     link: {
-      label: "Benchmark methodology & script",
+      label: "Validation benchmark · Methodology",
       href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/ENGINEERING_BENCHMARKS.md",
     },
   },
@@ -218,8 +223,8 @@ export const FINSIGHT_CASE: CaseStudyData = {
     intro: "My work focused on rule-based credit scoring, financial risk hardening, AI CFO retrieval and reliable backend services. The valuation foundation includes teammate contributions.",
     items: [
       {
-        title: "Enforce accounting integrity before readiness",
-        detail: "Built a seven-factor, rule-based credit scorecard where accounting inconsistencies and weak debt-service coverage independently constrain funding readiness regardless of composite score. Fault injection across 5 single-field perturbations (equity +100k, long-term debt +20M, inventory +100k, net PPE +100k, net change in cash +100k) downgraded readiness from bank_review_ready to not_ready in all 5 cases.",
+        title: "Accounting integrity before credit scoring",
+        detail: "Financial inconsistencies can make a favorable composite score misleading. Hard integrity constraints override the rule-based scorecard and restrict funding readiness until records reconcile.",
         evidenceLinks: [
           { label: "Credit scorecard", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/credit_scoring_engine.py" },
           { label: "Integrity checks", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/financials/integrity_checks.py" },
@@ -227,16 +232,16 @@ export const FINSIGHT_CASE: CaseStudyData = {
         ],
       },
       {
-        title: "Validate DCF boundaries numerically",
-        detail: "Verified the team's DCF valuation engine across 198 scenarios (WACC 3–20%, terminal growth 0–10%, 1pp steps) against an independent 50-digit Decimal reference. All 162 valid scenarios matched within HK$0.01 (max error HK$0.0000003806), and all 36 mathematically invalid scenarios (WACC ≤ g) suppressed enterprise value, equity value and Gordon-growth terminal value.",
+        title: "Safe DCF valuation boundaries",
+        detail: "Discounted cash flow formulas become invalid when discount rates fall below perpetual growth. Validation guards suppress unstable outputs and verify calculations against an independent reference.",
         evidenceLinks: [
           { label: "Valuation engine", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/financials/valuation_engine.py" },
           { label: "Benchmark script", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/scripts/run_engineering_benchmarks.py" },
         ],
       },
       {
-        title: "Ground AI in financial evidence",
-        detail: "Implemented workspace-filtered BM25 retrieval over existing indexed document chunks alongside computed financial context. The AI CFO returns explanations with source references and uses deterministic templates when the configured model provider fails.",
+        title: "Evidence-grounded AI advisory",
+        detail: "Generic model responses risk hallucinating financial claims. Workspace-scoped document retrieval combines computed metrics with source references and deterministic template fallbacks.",
         evidenceLinks: [
           { label: "BM25 retrieval", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/data_room/document_index.py" },
           { label: "AI advisory", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/ai_provider.py" },
@@ -244,8 +249,8 @@ export const FINSIGHT_CASE: CaseStudyData = {
         ],
       },
       {
-        title: "Preserve analysis and report state",
-        detail: "Implemented repository-backed persistence for analysis runs, reports and audit events, and developed a report-generation job lifecycle with progress tracking, retry limits and explicit failure states. Validated the workflow through database-backed integration tests.",
+        title: "Reliable analysis and report persistence",
+        detail: "Long-running financial analyses and generated reports need recoverable state. Repository-backed persistence tracks runs, audit events and report job lifecycles with explicit retry and failure states.",
         evidenceLinks: [
           { label: "Database smoke test", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/tests/test_product_smoke_flow.py" },
           { label: "QA release report", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/QA_RELEASE_REPORT.md" },

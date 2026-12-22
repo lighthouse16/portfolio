@@ -5,15 +5,18 @@ A financial decision-support workspace that helps Hong Kong SMEs assess funding 
 - **Context:** BOCHK Challenge 2026 · Team project · Financial Risk & Applied AI
 - **Source:** https://github.com/lighthouse16/finsight-cfo
 - **Case study:** https://haidangtrih.me/projects/finsight-cfo/
-- **Benchmarks:** https://github.com/lighthouse16/finsight-cfo/blob/main/docs/ENGINEERING_BENCHMARKS.md
 
 ## Results
-- **198 valuation scenarios evaluated** (WACC 3–20% × terminal growth 0–10%, 1pp increments)
-- **162 / 162 valid scenarios matched** independent 50-digit `Decimal` reference within `HK$0.01` (max error `HK$0.0000003806`)
-- **36 / 36 invalid scenarios suppressed** (`WACC <= g` returned `None` EV, equity value and Gordon-growth terminal value)
-- **5 / 5 accounting faults caught** (baseline `scheduled_principal = HK$1M`, `bank_review_ready`, score `74` → all 5 perturbations downgraded to `not_ready`)
-- Numerical correctness and rule-enforcement validation against the demo snapshot — not predictive valuation accuracy, calibrated credit-approval scoring or production traffic.
-- Secondary team release QA: 664 backend tests passed (local mode); 662 passed, 2 skipped (database mode). [QA release report](https://github.com/lighthouse16/finsight-cfo/blob/main/docs/QA_RELEASE_REPORT.md)
+- **198** Valuation scenarios validated — 162 valid calculations matched the numerical reference within HK$0.01; 36 invalid scenarios rejected.
+- **5/5** Accounting errors detected — Funding readiness correctly restricted.
+
+### Financial integrity before funding readiness
+- **Consistent financial records:** Score 74 · Ready for bank review
+- **Balance sheet inconsistency:** Score 70 · Not ready
+
+*Illustrative scenario from the financial validation benchmark.*
+
+- [Validation benchmark · Methodology](https://github.com/lighthouse16/finsight-cfo/blob/main/docs/ENGINEERING_BENCHMARKS.md)
 
 ## Product
 Local demo environment using synthetic financial records (Novus Retail Solutions Ltd).
@@ -25,13 +28,13 @@ Local demo environment using synthetic financial records (Novus Retail Solutions
 ## Engineering decisions
 My work focused on rule-based credit scoring, financial risk hardening, AI CFO retrieval and reliable backend services. The valuation foundation includes teammate contributions.
 
-- **Enforce accounting integrity before readiness:** Fault injection across 5 single-field perturbations (`equity +100k`, `long_term_debt +20M`, `inventory +100k`, `ppe_net +100k`, `net_change_cash +100k`) triggered each respective integrity check and downgraded funding readiness from `bank_review_ready` to `not_ready`.
+- **Accounting integrity before credit scoring:** Financial inconsistencies can make a favorable composite score misleading. Hard integrity constraints override the rule-based scorecard and restrict funding readiness until records reconcile.
   - Evidence: [Credit scorecard](https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/credit_scoring_engine.py) · [Integrity checks](https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/financials/integrity_checks.py) · [Rule traceability](https://github.com/lighthouse16/finsight-cfo/blob/main/docs/FINANCE_RULE_TRACEABILITY.md)
-- **Validate DCF boundaries numerically:** Verified the team's DCF valuation engine across 198 scenarios against an independent 50-digit `Decimal` reference (`162/162` within `HK$0.01`, `36/36` `WACC <= g` suppressed).
+- **Safe DCF valuation boundaries:** Discounted cash flow formulas become invalid when discount rates fall below perpetual growth. Validation guards suppress unstable outputs and verify calculations against an independent reference.
   - Evidence: [Valuation engine](https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/financials/valuation_engine.py) · [Benchmark script](https://github.com/lighthouse16/finsight-cfo/blob/main/backend/scripts/run_engineering_benchmarks.py)
-- **Ground AI in financial evidence:** Implemented workspace-filtered BM25 retrieval over existing indexed document chunks alongside computed financial context, with source references and deterministic template fallback.
+- **Evidence-grounded AI advisory:** Generic model responses risk hallucinating financial claims. Workspace-scoped document retrieval combines computed metrics with source references and deterministic template fallbacks.
   - Evidence: [BM25 retrieval](https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/data_room/document_index.py) · [AI advisory](https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/ai_provider.py) · [Retrieval tests](https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/tests/test_document_index.py)
-- **Preserve analysis and report state:** Implemented repository-backed persistence for analysis runs, reports and audit events, plus a report-generation job lifecycle with progress tracking, retry limits and explicit failure states.
+- **Reliable analysis and report persistence:** Long-running financial analyses and generated reports need recoverable state. Repository-backed persistence tracks runs, audit events and report job lifecycles with explicit retry and failure states.
   - Evidence: [Database smoke test](https://github.com/lighthouse16/finsight-cfo/blob/main/backend/tests/test_product_smoke_flow.py) · [QA release report](https://github.com/lighthouse16/finsight-cfo/blob/main/docs/QA_RELEASE_REPORT.md)
 
 ## Architecture
