@@ -89,13 +89,12 @@ export const BAGGAGE_CASE: CaseStudyData = {
   meta: "Cathay Hackathon 2026 · Team project · Applied AI & Backend Engineering",
   results: {
     items: [
-      { value: "99.5%", label: "smaller serialized AI context", detail: "2.43 MB → 13.3 KB UTF-8 JSON" },
-      { value: "1 of 100", label: "upstream fetch under burst", detail: "Concurrent reads for one cache key" },
-      { value: "Top 5.4%", label: "Student Track finalist", detail: "36 of 666 student teams selected" },
+      { value: "99.5%", label: "Smaller AI context", detail: "2.43 MB → 13.3 KB" },
+      { value: "100 → 1", label: "Coalesced reads", detail: "Concurrent requests for the same data" },
+      { value: "Top 5.4%", label: "Cathay Hackathon", detail: "Student Track finalist" },
     ],
-    dates: "Offline benchmark against the deterministic synthetic snapshot (anchor 2026-12-13T05:15:32Z) — not measured token savings, API cost reduction or production traffic.",
     link: {
-      label: "Benchmark methodology & script",
+      label: "Simulated workload benchmark · Methodology",
       href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/docs/ENGINEERING_BENCHMARKS.md",
     },
   },
@@ -130,31 +129,27 @@ export const BAGGAGE_CASE: CaseStudyData = {
     intro: "I built the AI Copilot and staff-side backend services, and contributed to the React Native passenger app. The ML risk model and data collection were built by teammates.",
     items: [
       {
-        title: "Shrink and ground AI context",
-        detail: "Summarized 1,000 synthetic baggage records into 7 flight summaries and 24 priority bag records alongside intervention deadlines and the team's ML risk assessments. In an offline UTF-8 JSON benchmark (anchor 2026-12-13T05:15:32Z), payload size dropped from 2,428,520 bytes to 13,323 bytes (99.45% smaller).",
+        title: "Context-efficient AI",
+        detail: "Aggregated flight conditions and prioritized at-risk baggage to give the Copilot relevant operational context instead of the entire dataset.",
         evidenceLinks: [
           { label: "Copilot implementation", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/copilot.ts" },
-          { label: "Synthetic snapshot", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/staticDemoData.ts" },
-          { label: "Benchmark test", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/engineering-benchmarks.test.ts" },
-          { label: "Streaming API", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/app/api/v1/copilot/chat/route.ts" },
+          { label: "Benchmark methodology", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/docs/ENGINEERING_BENCHMARKS.md" },
         ],
       },
       {
-        title: "Control what AI can access",
-        detail: "Built a validated operational context that excludes passenger names, booking references and seat numbers. The assistant is instructed to identify missing information rather than invent operational facts, while recovery decisions remain with staff.",
+        title: "Privacy-aware decision support",
+        detail: "Grounded AI responses in validated operational data while keeping sensitive passenger information outside the model's context.",
         evidenceLinks: [
           { label: "Context validation", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/copilot.ts" },
-          { label: "Copilot regression tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/copilot.test.tsx" },
+          { label: "Copilot tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/copilot.test.tsx" },
         ],
       },
       {
-        title: "Coalesce burst reads and keep data reliable",
-        detail: "Implemented backend adapters and an in-process read cache with in-flight promise deduplication. In a deterministic benchmark, 100 concurrent reads sharing one cache key triggered exactly 1 upstream loader execution. Also handled stale assessments, cancelled flights and explicit refreshes.",
+        title: "Efficient concurrent data access",
+        detail: "Implemented request coalescing and server-side caching to avoid redundant backend calls during concurrent requests.",
         evidenceLinks: [
           { label: "Read cache", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/readCache.ts" },
           { label: "Cache tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/read-cache.test.ts" },
-          { label: "Transfer adapter", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/liveTransferAdapter.ts" },
-          { label: "Adapter tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/live-transfer-adapter.test.ts" },
         ],
       },
     ],
