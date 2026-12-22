@@ -1,227 +1,279 @@
 "use client";
 
-import React, { useRef } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { useReducedMotion } from "framer-motion";
-import { gsap } from "gsap";
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowLeft } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
 import LineSidebar from "@/components/LineSidebar";
 import { GitHubIcon } from "@/components/GitHubIcon";
+import { SplitReveal } from "@/components/SplitReveal";
 import TechStack from "@/components/TechStack";
 import { DEEPFLOOD_PROJECT } from "@/data/projects";
-import styles from "./DeepFlood.module.css";
+import ValidationChart from "./ValidationChart";
+import DeepFloodArchitectureDiagram from "./DeepFloodArchitectureDiagram";
+import shared from "./DeepFlood.module.css";
+import styles from "@/app/projects/applynk/AppLynk.module.css";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const SOURCE_URL = "https://github.com/lighthouse16/deepflood";
+
+const DECISIONS = [
+  {
+    title: "Time-aware features & validation",
+    detail:
+      "Engineered lagged streamflow, multi-scale rainfall and seasonal features using a chronological 70/30 split and training-only scaling to control data leakage.",
+    evidenceLinks: [
+      { label: "Feature pipeline", href: `${SOURCE_URL}/blob/main/scripts/pipeline.py` },
+      { label: "Pipeline tests", href: `${SOURCE_URL}/blob/main/scripts/test_pipeline.py` },
+    ],
+  },
+  {
+    title: "Peak-sensitive sequence modeling",
+    detail:
+      "Combined Conv1D, BiLSTM and temporal attention with magnitude-weighted training to emphasize large flow events. Weighting was a modeling choice rather than an isolated ablation result.",
+    evidenceLinks: [
+      { label: "Training script", href: `${SOURCE_URL}/blob/main/scripts/train_longdai_v3.py` },
+      { label: "Inference script", href: `${SOURCE_URL}/blob/main/scripts/generate_predictions_v3.py` },
+    ],
+  },
+  {
+    title: "52.6% lower RMSE vs persistence",
+    detail:
+      "Across 107 chronological validation days (24 Apr–8 Aug 2025), RMSE was 148.1 vs 312.8 m³/s; MAE was slightly higher (130.8 vs 126.9 m³/s). This validation period was also used for model selection.",
+    evidenceLinks: [
+      { label: "Evaluation script", href: `${SOURCE_URL}/blob/main/scripts/evaluate_model.py` },
+      { label: "Evaluation report", href: `${SOURCE_URL}/blob/main/frontend/data/evaluation_report.json` },
+      { label: "Validation CSV", href: `${SOURCE_URL}/blob/main/frontend/data/model_comparison_data.csv` },
+    ],
+  },
+];
 
 const sections = [
-  { label: "Problem", id: "problem" },
-  { label: "Modelling & Evaluation", id: "data-method" },
-  { label: "Results", id: "results" },
-  { label: "Interpretation & limitations", id: "interpretation" },
-  { label: "Evaluation dashboard", id: "artifact" },
+  { label: "Research & approach", id: "problem" },
+  { label: "Modeling & validation", id: "data-method" },
+  { label: "Validation results", id: "results" },
+  { label: "Architecture", id: "system" },
 ];
 
 export default function DeepFloodCaseStudy() {
-  const reduceMotion = useReducedMotion();
   const pageRef = useRef<HTMLDivElement>(null);
+  const [openDecisions, setOpenDecisions] = useState<number[]>([0]);
 
-  useGSAP(() => {
-    if (reduceMotion) return;
-    gsap.to(".reveal", {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      stagger: 0.08,
-      ease: "power3.out",
-    });
-  }, { scope: pageRef });
+  const toggleDecision = (index: number) => {
+    setOpenDecisions((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index],
+    );
+  };
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        ScrollTrigger.batch("[data-cs-reveal]", {
+          onEnter: (els) => {
+            gsap.to(els, {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.08,
+              ease: "power3.out",
+              overwrite: true,
+            });
+          },
+          start: "top 92%",
+          once: true,
+        });
+        gsap.set("[data-cs-reveal]", { opacity: 0, y: 20 });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: pageRef },
+  );
 
   return (
-    <div className={styles.page} ref={pageRef}>
-      <div className={`container ${styles.gridContainer}`}>
-        
-        {/* Main Content Column */}
-        <div className={styles.mainContent}>
-          <Link href="/#experience" className={styles.backLink}>
-            <ArrowLeft size={16} /> Back
-          </Link>
-          
-          <header className={`${styles.header} reveal`}>
-            <h1 className={styles.title}>
-              DeepFlood
-            </h1>
-            <p className={styles.subtitle}>
-              Same-day streamflow nowcasting for local extremes.
+    <div ref={pageRef} className={shared.page}>
+      <div className={`container ${shared.gridContainer} ${styles.appLynkGrid}`}>
+        <article className={`${shared.mainContent} ${styles.content}`}>
+          <header className={styles.hero}>
+            <Link href="/#experience" prefetch={false} className={shared.backLink}>
+              <ArrowLeft size={16} aria-hidden="true" /> Back
+            </Link>
+            <h1>DeepFlood</h1>
+            <p className={styles.lead}>
+              Time-series machine learning for same-day river flow estimation, with a focus on
+              extreme events.
             </p>
-            <div className={styles.metaRow}>
-              <span>Time-Series ML · Quantitative Evaluation</span>
-              <span className={styles.metaDot}>·</span>
-              <span>SEAS 2025 team origin · Continued independently</span>
-              <span className={styles.metaDot}>·</span>
-              <span>{DEEPFLOOD_PROJECT.status}</span>
-              <span className={styles.metaDot}>·</span>
-              <a href={DEEPFLOOD_PROJECT.liveUrl} target="_blank" rel="noreferrer" className={styles.metaLink}>
-                <span aria-hidden="true">↗</span> {DEEPFLOOD_PROJECT.ctaLabel.toLowerCase()}
+            <p className={styles.meta}>
+              SEAS 2025 · Independently extended from a team prototype
+            </p>
+            <div className={styles.actions}>
+              <a
+                href={DEEPFLOOD_PROJECT.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.primary}
+              >
+                <ArrowUpRight size={14} aria-hidden="true" /> View evaluation dashboard
+              </a>
+              <a
+                href={SOURCE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.secondary}
+              >
+                <GitHubIcon size={14} /> View source code
               </a>
             </div>
             <TechStack items={["Python", "TensorFlow", "Keras", "Pandas", "Scikit-learn"]} />
           </header>
 
-          <article className={styles.postProse}>
-            <span id="origin" />
-            <h2 id="problem" className="reveal">
-              <a href="#problem" className={styles.headingAnchor}>link</a>Problem
-            </h2>
-            <p className="reveal">
-              Extreme streamflow events are rare but can account for the largest practical forecasting errors. A model trained on ordinary flow may miss those peaks, and careless time-series validation can introduce future information.
-            </p>
-
-            <h2 id="data-method" className="reveal">
-              <a href="#data-method" className={styles.headingAnchor}>link</a>Modelling &amp; Evaluation
-            </h2>
-            <p className="reveal">
-              After the initial SEAS team prototype, I independently refined the Long Đại basin model and its evaluation.
-            </p>
-            <div className={`${styles.architectureStack} reveal`}>
-              <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Temporal features</div>
-                <div className={styles.layerItems}>Seven-day inputs · weather observations · strictly lagged streamflow · rolling rainfall · seasonal signals</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.architectureLayer} id="refinement">
-                <div className={styles.layerHeader}>Peak-sensitive model</div>
-                <div className={styles.layerItems}>Conv1D · BiLSTM · temporal attention · magnitude-weighted training</div>
-              </div>
-              <div className={styles.layerArrow}>↓</div>
-              <div className={styles.architectureLayer}>
-                <div className={styles.layerHeader}>Reproducible evaluation</div>
-                <div className={styles.layerItems}>Training-only scaling · tests for past-only streamflow features · persistence baseline</div>
-              </div>
-            </div>
-            <p className="reveal">
-              The model uses same-day observed weather and streamflow observed before the prediction day. It is not a multi-day forecast.
-            </p>
-            <div className={`${styles.chronoSplit} reveal`} id="validation">
-              <div className={styles.chronoHeader}><span>EARLIER</span><span>LATER</span></div>
-              <div className={styles.chronoBar}>
-                <div className={styles.chronoTrain}>Training period · 70%</div>
-                <div className={styles.chronoVal}>Validation period · 30%</div>
-              </div>
-              <div className={styles.chronoCaption}>107 chronological validation observations; training-only scaling. The validation period was also used for checkpoint selection.</div>
-            </div>
-
-            <h2 id="results" className="reveal">
-              <a href="#results" className={styles.headingAnchor}>link</a>Results
-            </h2>
-            <p className="reveal">
-              Performance comparison across the 107-observation validation period:
-            </p>
-            <div className={`${styles.editorialTableWrapper} reveal`}>
-              <table className={styles.editorialTable}>
-                <thead>
-                  <tr>
-                    <th>Metric</th>
-                    <th className={styles.numCol}>DeepFlood</th>
-                    <th className={styles.numCol}>Persistence baseline</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>MAE</strong></td>
-                    <td className={styles.numCol}>130.8 m³/s</td>
-                    <td className={styles.numCol}>126.9 m³/s</td>
-                  </tr>
-                  <tr>
-                    <td><strong>RMSE</strong></td>
-                    <td className={styles.numCol}>148.1 m³/s</td>
-                    <td className={styles.numCol}>312.8 m³/s</td>
-                  </tr>
-                  <tr>
-                    <td><strong>NSE</strong></td>
-                    <td className={styles.numCol}>0.726</td>
-                    <td className={styles.numCol}>−0.222</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p className="reveal">
-              DeepFlood reduces RMSE by approximately 52.6% relative to persistence. DeepFlood MAE is approximately 3.0% higher than persistence.
-            </p>
-
-            <p className="reveal">
-              Diagnostic on the largest event in the validation period:
-            </p>
-            <div className={`${styles.editorialTableWrapper} reveal`}>
-              <table className={styles.editorialTable}>
-                <thead>
-                  <tr>
-                    <th>Validation peak diagnostic</th>
-                    <th className={styles.numCol}>Value</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Observed peak</strong></td>
-                    <td className={styles.numCol}>2,576.39 m³/s</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Predicted peak</strong></td>
-                    <td className={styles.numCol}>2,800.68 m³/s</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Magnitude error</strong></td>
-                    <td className={styles.numCol}>+8.7%</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Timing lag</strong></td>
-                    <td className={styles.numCol}>0 days</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p className={`reveal ${styles.metricsNote}`}>
-              This diagnostic covers a single event and is not evidence of reliable peak performance across extreme events.
-            </p>
-
-            <span id="limitations" />
-            <h2 id="interpretation" className="reveal">
-              <a href="#interpretation" className={styles.headingAnchor}>link</a>Interpretation &amp; limitations
-            </h2>
-            <p className="reveal">
-              The model better captures large errors in this validation period, but persistence retains a slight MAE advantage. The validation period was also used for checkpoint selection; the single-basin, small-sample experiment does not establish independent-test or cross-basin performance, nor isolate the benefit of weighting.
-            </p>
-
-            <h2 id="artifact" className="reveal">
-              <a href="#artifact" className={styles.headingAnchor}>link</a>Evaluation dashboard
-            </h2>
-            <p className="reveal">
-              The published dashboard presents precomputed predictions and baseline comparisons, not live inference or an operational flood-warning system.
-            </p>
-            <figure className="reveal">
-              <a href={DEEPFLOOD_PROJECT.liveUrl} target="_blank" rel="noreferrer">
-                <Image src="/projects/deepflood/covers/streamflow-evaluation.webp" width={1023} height={682} alt="DeepFlood streamflow evaluation dashboard" style={{ width: "100%", height: "auto" }} />
+          {/* Research & approach (preserving legacy anchors #origin & #problem & #artifact) */}
+          <section aria-labelledby="problem" data-cs-reveal>
+            <span id="origin" className={styles.anchorAlias} aria-hidden="true" />
+            <span id="artifact" className={styles.anchorAlias} aria-hidden="true" />
+            <h2 id="problem">
+              <a href="#problem" className={shared.headingAnchor} aria-label="Link to Research & approach">
+                link
               </a>
-            </figure>
-            <p className="reveal">
-              <a href="https://github.com/lighthouse16/deepflood/blob/main/scripts/evaluate_model.py" target="_blank" rel="noreferrer" className={styles.metaLink} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                <GitHubIcon size={13} /> Evaluation script
-              </a>
-              {" · "}
-              <a href="https://github.com/lighthouse16/deepflood/blob/main/scripts/test_pipeline.py" target="_blank" rel="noreferrer" className={styles.metaLink} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                <GitHubIcon size={13} /> Temporal pipeline tests
-              </a>
-            </p>
-          </article>
-        </div>
+              Research &amp; approach
+            </h2>
+            <div className={styles.productLayout}>
+              <div className={styles.productContext}>
+                <div className={styles.panel}>
+                  <h3>The challenge</h3>
+                  <SplitReveal text="Rare river-flow surges are difficult to model because ordinary-flow days dominate training data, and careless time-series splits can leak future information." />
+                </div>
+                <div className={styles.panel}>
+                  <h3>My extension</h3>
+                  <SplitReveal text="I independently extended the original SEAS team prototype for the Long Đại basin, refining its temporal pipeline, sequence model and chronological evaluation. The model uses same-day weather and streamflow observations through the previous day." />
+                </div>
+              </div>
+              <div>
+                <figure className={styles.gallery}>
+                  <a
+                    href={DEEPFLOOD_PROJECT.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Open DeepFlood evaluation dashboard (opens in a new tab)"
+                  >
+                    <Image
+                      src="/projects/deepflood/covers/streamflow-evaluation.webp"
+                      width={1023}
+                      height={682}
+                      alt="DeepFlood precomputed streamflow evaluation dashboard"
+                      sizes="(max-width: 1040px) 100vw, 36rem"
+                    />
+                  </a>
+                  <figcaption>
+                    Published evaluation dashboard showing precomputed predictions and baseline
+                    comparisons (not live TensorFlow inference).
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
 
-        {/* Sticky Table of Contents Sidebar */}
-        <aside className={styles.sidebar} aria-label="Table of contents">
-          <div className={styles.tocHeader}>
-            On This Page
-          </div>
+          {/* Modeling & validation accordion (preserving legacy anchors #data-method, #refinement, #validation) */}
+          <section aria-labelledby="data-method" data-cs-reveal>
+            <span id="refinement" className={styles.anchorAlias} aria-hidden="true" />
+            <span id="validation" className={styles.anchorAlias} aria-hidden="true" />
+            <h2 id="data-method">
+              <a href="#data-method" className={shared.headingAnchor} aria-label="Link to Modeling & validation">
+                link
+              </a>
+              Modeling &amp; validation
+            </h2>
+            <div className={styles.accordion}>
+              {DECISIONS.map(({ title, detail, evidenceLinks }, index) => {
+                const isOpen = openDecisions.includes(index);
+                const panelId = `df-decision-panel-${index}`;
+                return (
+                  <div key={title} className={styles.accordionItem}>
+                    <button
+                      type="button"
+                      className={styles.accordionTrigger}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => toggleDecision(index)}
+                    >
+                      <span className={styles.accordionTitle}>{title}</span>
+                      <span
+                        className={`${styles.accordionChevron}${isOpen ? ` ${styles.accordionChevronOpen}` : ""}`}
+                        aria-hidden="true"
+                      >
+                        <ChevronDown size={16} strokeWidth={1.75} />
+                      </span>
+                    </button>
+                    <div
+                      id={panelId}
+                      role="region"
+                      className={`${styles.accordionPanel}${isOpen ? ` ${styles.accordionPanelOpen}` : ""}`}
+                    >
+                      <div className={styles.accordionInner}>
+                        <p className={styles.accordionDetail}>{detail}</p>
+                        <span className={styles.evidenceLinks}>
+                          <span className={styles.evidenceLabel}>Evidence:</span>{" "}
+                          {evidenceLinks.map((link, linkIndex) => (
+                            <span key={link.href}>
+                              <a
+                                className={styles.evidenceLinkInline}
+                                href={link.href}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {link.label}
+                              </a>
+                              {linkIndex < evidenceLinks.length - 1 ? " · " : ""}
+                            </span>
+                          ))}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Evaluation visual (preserving legacy anchors #results, #interpretation, #limitations) */}
+          <section aria-labelledby="results" data-cs-reveal>
+            <span id="interpretation" className={styles.anchorAlias} aria-hidden="true" />
+            <span id="limitations" className={styles.anchorAlias} aria-hidden="true" />
+            <h2 id="results">
+              <a href="#results" className={shared.headingAnchor} aria-label="Link to Validation results">
+                link
+              </a>
+              Validation results
+            </h2>
+            <p className={styles.meta}>
+              RMSE 148.1 vs 312.8 m³/s (52.6% lower) · MAE 130.8 vs 126.9 m³/s · NSE 0.726 vs −0.222.
+            </p>
+            <ValidationChart />
+          </section>
+
+          {/* Architecture diagram */}
+          <section aria-labelledby="system" data-cs-reveal>
+            <h2 id="system">
+              <a href="#system" className={shared.headingAnchor} aria-label="Link to Architecture">
+                link
+              </a>
+              Architecture
+            </h2>
+            <p className={styles.meta}>
+              Same-day weather and prior observed streamflow drive the 7-day sequence model, while
+              chronological splitting, scaler fitting and peak-weighted training remain offline.
+            </p>
+            <DeepFloodArchitectureDiagram />
+          </section>
+        </article>
+
+        <aside className={`${shared.sidebar} ${styles.sidebar}`} aria-label="Table of contents">
+          <div className={shared.tocHeader}>On This Page</div>
           <LineSidebar
             items={sections.map(({ label }) => label)}
             accentColor="var(--ink)"
@@ -230,15 +282,17 @@ export default function DeepFloodCaseStudy() {
             showIndex={false}
             itemGap={12}
             fontSize={0.85}
-            onItemClick={(index) => {
-              const el = document.getElementById(sections[index].id);
-              if (el) {
-                el.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth" });
-              }
-            }}
+            markerLength={36}
+            maxShift={12}
+            onItemClick={(index) =>
+              document.getElementById(sections[index].id)?.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              })
+            }
           />
         </aside>
-
       </div>
     </div>
   );
