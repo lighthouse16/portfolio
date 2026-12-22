@@ -30,19 +30,25 @@
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 clamp(10px, 2vw, 28px);
-  margin-bottom: clamp(20px, 3vw, 36px);
+  gap: 0 clamp(4px, 1.2vw, 12px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
 
 .tab {
   position: relative;
   min-height: 44px;
-  padding: 8px 0;
+  padding: 10px clamp(10px, 1.6vw, 18px);
   background: transparent;
   color: var(--muted);
-  font-size: clamp(0.8rem, 2.2vw, 0.95rem);
-  font-weight: 600;
+  font-size: clamp(0.84rem, 2.2vw, 0.96rem);
+  font-weight: 500;
   cursor: pointer;
+  transition: color 180ms var(--ease-out);
+}
+
+.tab:first-child {
+  padding-left: clamp(8px, 1.2vw, 14px);
 }
 
 .tab:hover {
@@ -50,20 +56,25 @@
 }
 
 .tab[aria-selected="true"] {
-  color: var(--link-blue);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .tabIndicator {
   position: absolute;
   top: 0;
-  left: -13px;
-  width: 26px;
-  height: 1px;
-  border-radius: 2px;
-  background: var(--muted);
+  left: 0;
+  width: var(--indicator-w, 0px);
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--link-blue);
   transform: translate(var(--indicator-x, 0), var(--indicator-y, 0));
   opacity: 0;
   pointer-events: none;
+  transition:
+    transform 240ms var(--ease-out),
+    width 240ms var(--ease-out),
+    opacity 160ms ease;
 }
 
 .tabIndicator[data-ready="true"] { opacity: 1; }

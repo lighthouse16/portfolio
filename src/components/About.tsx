@@ -56,8 +56,8 @@ export const About = () => {
                   "Turning data into dependable\nsystems.",
                   "From experimentation\nto deployment."
                 ]}
-                typingSpeed={45}
-                deletingSpeed={25}
+                typingSpeed={28}
+                deletingSpeed={16}
                 pauseDuration={2500}
                 showCursor={true}
                 cursorCharacter="|"
@@ -68,11 +68,11 @@ export const About = () => {
           <div className={styles.bio}>
             <SplitReveal text="I'm a Computer Science student at The Hong Kong Polytechnic University, pursuing a minor in Applied Mathematics." />
             <SplitReveal
-              delay={0.08}
+              delay={0.04}
               text="I build software for AI and data-intensive systems, focusing on backend engineering, data pipelines and model evaluation. I turn unstructured data and model outputs into usable applications, with attention to correctness, evaluation and reliable delivery."
             />
             <SplitReveal
-              delay={0.14}
+              delay={0.08}
               text="I'm especially interested in financial technology and the engineering behind quantitative research and decision-making."
             />
           </div>

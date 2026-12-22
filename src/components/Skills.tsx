@@ -109,8 +109,9 @@ export const Skills = () => {
       if (!tabs) return;
       const tabRect = tab.getBoundingClientRect();
       const tabsRect = tabs.getBoundingClientRect();
-      indicator.style.setProperty("--indicator-x", `${tabRect.left - tabsRect.left + tabRect.width / 2}px`);
-      indicator.style.setProperty("--indicator-y", `${tabRect.bottom - tabsRect.top - 7}px`);
+      indicator.style.setProperty("--indicator-x", `${tabRect.left - tabsRect.left}px`);
+      indicator.style.setProperty("--indicator-y", `${tabRect.bottom - tabsRect.top - 2}px`);
+      indicator.style.setProperty("--indicator-w", `${tabRect.width}px`);
       indicator.dataset.ready = "true";
     };
 

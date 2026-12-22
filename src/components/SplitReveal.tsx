@@ -31,8 +31,8 @@ export function SplitReveal({ text, className, delay = 0 }: SplitRevealProps) {
 
         gsap.to(chars, {
           opacity: 1,
-          duration: 0.2,
-          stagger: 0.012,
+          duration: 0.12,
+          stagger: 0.0045,
           delay,
           ease: "power2.out",
           scrollTrigger: {
