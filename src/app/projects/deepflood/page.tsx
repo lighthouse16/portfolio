@@ -113,20 +113,20 @@ export default function DeepFloodCaseStudy() {
             </p>
             <div className={styles.actions}>
               <a
-                href={DEEPFLOOD_PROJECT.liveUrl}
+                href={SOURCE_URL}
                 target="_blank"
                 rel="noreferrer"
                 className={styles.primary}
               >
-                <ArrowUpRight size={14} aria-hidden="true" /> View evaluation dashboard
+                <GitHubIcon size={15} /> View source code
               </a>
               <a
-                href={SOURCE_URL}
+                href={DEEPFLOOD_PROJECT.liveUrl}
                 target="_blank"
                 rel="noreferrer"
                 className={styles.secondary}
               >
-                <GitHubIcon size={14} /> View source code
+                <ArrowUpRight size={14} aria-hidden="true" /> {DEEPFLOOD_PROJECT.ctaLabel}
               </a>
             </div>
             <TechStack items={["Python", "TensorFlow", "Keras", "Pandas", "Scikit-learn"]} />
