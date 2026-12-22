@@ -8,6 +8,7 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft } from "lucide-react";
 import LineSidebar from "@/components/LineSidebar";
+import { GitHubIcon } from "@/components/GitHubIcon";
 import TechStack from "@/components/TechStack";
 import { DEEPFLOOD_PROJECT } from "@/data/projects";
 import styles from "./DeepFlood.module.css";
@@ -205,9 +206,13 @@ export default function DeepFloodCaseStudy() {
               </a>
             </figure>
             <p className="reveal">
-              <a href="https://github.com/lighthouse16/deepflood/blob/main/scripts/evaluate_model.py" target="_blank" rel="noreferrer" className={styles.metaLink}>Evaluation script</a>
+              <a href="https://github.com/lighthouse16/deepflood/blob/main/scripts/evaluate_model.py" target="_blank" rel="noreferrer" className={styles.metaLink} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <GitHubIcon size={13} /> Evaluation script
+              </a>
               {" · "}
-              <a href="https://github.com/lighthouse16/deepflood/blob/main/scripts/test_pipeline.py" target="_blank" rel="noreferrer" className={styles.metaLink}>Temporal pipeline tests</a>
+              <a href="https://github.com/lighthouse16/deepflood/blob/main/scripts/test_pipeline.py" target="_blank" rel="noreferrer" className={styles.metaLink} style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <GitHubIcon size={13} /> Temporal pipeline tests
+              </a>
             </p>
           </article>
         </div>

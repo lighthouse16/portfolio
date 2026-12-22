@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Database, Layers, Monitor, Search, Target } from "lucide-react";
 import LineSidebar from "@/components/LineSidebar";
+import { GitHubIcon } from "@/components/GitHubIcon";
 import { SplitReveal } from "@/components/SplitReveal";
 import TechStack from "@/components/TechStack";
 import type { CaseStudyData } from "@/data/caseStudies";
@@ -66,7 +67,6 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
   const architectureHeading = architecture.heading ?? "Architecture";
   const engineeringAnchor = engineering.anchor ?? "ownership";
   const architectureAnchor = architecture.anchor ?? "system";
-  const decisionsAsList = engineering.layout === "list";
   const contextInProduct = product && context.inProduct;
   const sections = [
     ...(results ? [{ label: "Results", id: "results" }] : []),
@@ -101,7 +101,12 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
             <p className={styles.meta}>{data.meta}</p>
             <div className={styles.actions}>
               <a href={project.liveUrl} target="_blank" rel="noreferrer" className={styles.primary}>
-                <ArrowUpRight size={14} aria-hidden="true" /> {project.ctaLabel}
+                {project.liveUrl.includes("github.com") ? (
+                  <GitHubIcon size={15} />
+                ) : (
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                )}{" "}
+                {project.ctaLabel}
               </a>
               <a
                 href={data.secondaryAction?.href ?? `#${architectureAnchor}`}
@@ -109,7 +114,9 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
                 rel={data.secondaryAction?.href.startsWith("http") ? "noreferrer" : undefined}
                 className={styles.secondary}
               >
-                {data.secondaryAction?.href.startsWith("http") ? (
+                {data.secondaryAction?.href.includes("github.com") ? (
+                  <GitHubIcon size={15} />
+                ) : data.secondaryAction?.href.startsWith("http") ? (
                   <ArrowUpRight size={14} aria-hidden="true" />
                 ) : (
                   <ArrowDown size={16} aria-hidden="true" />
@@ -237,7 +244,7 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
             {engineeringAnchor !== "ownership" && <span id="ownership" className={styles.anchorAlias} aria-hidden="true" />}
             <Heading id={engineeringAnchor}>{engineering.heading}</Heading>
             <SplitReveal text={engineering.intro} />
-            <div className={decisionsAsList ? styles.decisionList : styles.accordion}>
+            <div className={styles.accordion}>
               {engineering.items.map(({ title, detail, evidence, evidenceLinks }, index) => {
                 const references = evidenceLinks && evidenceLinks.length > 0 && (
                   <span className={styles.evidenceLinks}>
@@ -263,16 +270,6 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
                     <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 );
-                if (decisionsAsList) {
-                  return (
-                    <div key={title} className={styles.decisionItem}>
-                      <h3>{title}</h3>
-                      <p>{detail}</p>
-                      {evidenceLink}
-                      {references}
-                    </div>
-                  );
-                }
                 const isOpen = openDecisions.includes(index);
                 const panelId = `decision-panel-${index}`;
                 return (
@@ -340,7 +337,13 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
             {links && (
               <ul className={styles.sourceLinks} aria-label="Source code">
                 {links.map(({ label, href }) => (
-                  <li key={href}><a href={href} target="_blank" rel="noreferrer">{label} <ArrowUpRight size={12} aria-hidden="true" /></a></li>
+                  <li key={href}>
+                    <a href={href} target="_blank" rel="noreferrer">
+                      {href.includes("github.com") && <GitHubIcon size={14} />}
+                      {label}
+                      <ArrowUpRight size={12} aria-hidden="true" />
+                    </a>
+                  </li>
                 ))}
               </ul>
             )}

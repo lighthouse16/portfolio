@@ -19,7 +19,7 @@ export interface CaseStudyData {
   results?: { items: Result[]; dates?: string; note?: string; link?: { label: string; href: string } };
   product?: { intro?: string; screenshots?: Screenshot[]; items?: Entry[] };
   context: { heading?: string; problem: string; solution?: string; inProduct?: boolean };
-  engineering: { heading: string; intro: string; items: Entry[]; anchor?: string; layout?: "list" };
+  engineering: { heading: string; intro: string; items: Entry[]; anchor?: string };
   architecture: { heading?: string; stages?: Entry[]; notes?: Entry[]; explanation?: string; branch?: string; anchor?: string };
   stack: string[];
   links?: { label: string; href: string }[];
@@ -204,7 +204,6 @@ export const FINSIGHT_CASE: CaseStudyData = {
   engineering: {
     heading: "Engineering & validation",
     anchor: "engineering",
-    layout: "list",
     intro: "My contributions covered credit scoring, benchmark validation, AI CFO retrieval and backend persistence. The valuation engine was developed by the team.",
     items: [
       {
