@@ -32,7 +32,6 @@ export const APPLYNK_CASE: CaseStudyData = {
   project: APPLYNK_PROJECT,
   lead: "A live platform that turns scattered posts about scholarships, internships and competitions into a searchable, up-to-date opportunity catalogue for students in Vietnam.",
   meta: "Independent full-stack product · Data & Applied AI Engineering · 2026",
-  secondaryAction: { label: "View engineering", href: "#ownership" },
   endNav: {
     allHref: "/#projects",
     allLabel: "All projects",
