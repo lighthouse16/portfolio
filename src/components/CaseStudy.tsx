@@ -141,7 +141,10 @@ export default function CaseStudy({ data, architectureDiagrams, resultsVisual }:
                 {contextInProduct && <div id="context" className={styles.anchorAlias}>{contextDetails}</div>}
                 {image && (
                   <div>
-                    <figure className={styles.gallery} id={`${project.slug}-screenshots`}>
+                    <figure
+                      className={`${styles.gallery}${image.height > image.width ? ` ${styles.galleryPortraitFrame}` : ""}`}
+                      id={`${project.slug}-screenshots`}
+                    >
                       <a href={project.slug === "applynk" ? project.liveUrl : image.src}
                         target={project.slug === "applynk" ? "_blank" : undefined}
                         rel={project.slug === "applynk" ? "noreferrer" : undefined}

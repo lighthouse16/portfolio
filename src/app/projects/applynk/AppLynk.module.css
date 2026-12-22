@@ -53,11 +53,13 @@
 
 .gallery, .galleryControls { max-width: 36rem; margin-inline: auto; }
 .gallery { padding: 8px; margin-top: 8px; background: var(--white); border-radius: 16px; }
+.galleryPortraitFrame { width: fit-content; max-width: 100%; margin-inline: auto; }
 .gallery a { display: block; border-radius: 10px; }
-.gallery a.galleryPortraitLink { display: flex; justify-content: center; padding: 12px; background: var(--paper); }
+.gallery a.galleryPortraitLink { display: flex; justify-content: center; padding: 0; background: transparent; }
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: inherit; background: var(--paper); }
-.gallery img.galleryPortrait { width: auto; max-width: min(100%, 18rem); max-height: 30rem; aspect-ratio: auto; border-radius: 6px; }
+.gallery img.galleryPortrait { width: auto; max-width: min(100%, 15rem); max-height: 25rem; aspect-ratio: auto; border-radius: 10px; }
 .gallery figcaption { margin-top: 4px; color: var(--muted); font-size: 0.8rem; }
+.galleryPortraitFrame figcaption { max-width: 15rem; margin-top: 8px; text-align: center; }
 .galleryControls { display: flex; justify-content: center; margin-top: 12px; }
 .galleryPill {
   display: inline-flex;
