@@ -126,7 +126,7 @@ export const BAGGAGE_PROJECT: ProjectData = {
   href: "/projects/baggage-recovery-copilot/",
   liveUrl: "https://github.com/lighthouse16/polyaero-cathay-smarttag",
   status: "Static demo · Synthetic data",
-  ctaLabel: "View GitHub repository",
+  ctaLabel: "View source code",
 };
 
 export const FINSIGHT_PROJECT: ProjectData = {
@@ -140,7 +140,7 @@ export const FINSIGHT_PROJECT: ProjectData = {
   href: "/projects/finsight-cfo/",
   liveUrl: "https://github.com/lighthouse16/finsight-cfo",
   status: "Challenge MVP",
-  ctaLabel: "View source",
+  ctaLabel: "View source code",
 };
 
 export const PROJECT_REFERENCES = [AI_MMI_PROJECT, CANDYYDATE_PROJECT, BAGGAGE_PROJECT, FINSIGHT_PROJECT];
