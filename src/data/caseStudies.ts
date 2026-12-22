@@ -88,10 +88,15 @@ export const BAGGAGE_CASE: CaseStudyData = {
   lead: "An AI-assisted operations platform that helps airline ground teams identify at-risk baggage transfers and decide which cases require immediate intervention.",
   meta: "Cathay Hackathon 2026 · Team project · Applied AI & Backend Engineering",
   results: {
-    items: [{ value: "Top 5.4%", label: "Student Track finalist", detail: "36 of 666 student teams selected" }],
+    items: [
+      { value: "99.5%", label: "smaller serialized AI context", detail: "2.43 MB → 13.3 KB UTF-8 JSON" },
+      { value: "1 of 100", label: "upstream fetch under burst", detail: "Concurrent reads for one cache key" },
+      { value: "Top 5.4%", label: "Student Track finalist", detail: "36 of 666 student teams selected" },
+    ],
+    dates: "Offline benchmark against the deterministic synthetic snapshot (anchor 2026-12-13T05:15:32Z) — not measured token savings, API cost reduction or production traffic.",
     link: {
-      label: "Android release (v1.0.0)",
-      href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/releases/tag/v1.0.0",
+      label: "Benchmark methodology & script",
+      href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/docs/ENGINEERING_BENCHMARKS.md",
     },
   },
   product: {
@@ -122,13 +127,15 @@ export const BAGGAGE_CASE: CaseStudyData = {
   },
   engineering: {
     heading: "Engineering decisions",
-    intro: "I built the AI Copilot and staff-side backend services, and contributed to the React Native passenger app.",
+    intro: "I built the AI Copilot and staff-side backend services, and contributed to the React Native passenger app. The ML risk model and data collection were built by teammates.",
     items: [
       {
-        title: "Ground AI in operational evidence",
-        detail: "Integrated a streaming AI assistant with flight schedules, baggage status, intervention deadlines and the team's ML risk assessments. Staff can investigate why a transfer is at risk and review potential recovery actions.",
+        title: "Shrink and ground AI context",
+        detail: "Summarized 1,000 synthetic baggage records into 7 flight summaries and 24 priority bag records alongside intervention deadlines and the team's ML risk assessments. In an offline UTF-8 JSON benchmark (anchor 2026-12-13T05:15:32Z), payload size dropped from 2,428,520 bytes to 13,323 bytes (99.45% smaller).",
         evidenceLinks: [
           { label: "Copilot implementation", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/copilot.ts" },
+          { label: "Synthetic snapshot", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/staticDemoData.ts" },
+          { label: "Benchmark test", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/engineering-benchmarks.test.ts" },
           { label: "Streaming API", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/app/api/v1/copilot/chat/route.ts" },
         ],
       },
@@ -141,19 +148,19 @@ export const BAGGAGE_CASE: CaseStudyData = {
         ],
       },
       {
-        title: "Keep operational data reliable",
-        detail: "Implemented backend adapters and server-side caching for flight and baggage data. Handled stale assessments, cancelled flights, concurrent reads and explicit refreshes to prevent outdated information from being presented as current.",
+        title: "Coalesce burst reads and keep data reliable",
+        detail: "Implemented backend adapters and an in-process read cache with in-flight promise deduplication. In a deterministic benchmark, 100 concurrent reads sharing one cache key triggered exactly 1 upstream loader execution. Also handled stale assessments, cancelled flights and explicit refreshes.",
         evidenceLinks: [
-          { label: "Transfer adapter", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/liveTransferAdapter.ts" },
           { label: "Read cache", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/readCache.ts" },
-          { label: "Adapter tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/live-transfer-adapter.test.ts" },
           { label: "Cache tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/read-cache.test.ts" },
+          { label: "Transfer adapter", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/src/lib/liveTransferAdapter.ts" },
+          { label: "Adapter tests", href: "https://github.com/lighthouse16/polyaero-cathay-smarttag/blob/main/apps/staff/tests/live-transfer-adapter.test.ts" },
         ],
       },
     ],
   },
   architecture: {
-    explanation: "The ML model identifies risky transfers, while the Copilot interprets operational evidence to support staff decisions.",
+    explanation: "The ML model identifies risky transfers, while the Copilot interprets a compact, sanitized operational snapshot to support staff decisions.",
   },
   stack: ["TypeScript", "Next.js", "React Native", "Expo", "FastAPI", "PostgreSQL"],
 };
@@ -163,27 +170,61 @@ export const FINSIGHT_CASE: CaseStudyData = {
   lead: "A financial decision-support workspace that helps Hong Kong SMEs assess funding readiness and understand the risks behind their financial position.",
   meta: "BOCHK Challenge 2026 · Team project · Financial Risk & Applied AI",
   results: {
-    items: [{ value: "664", label: "backend tests passed", detail: "Team release QA · Local mode" }],
-    note: "Database mode: 662 passed, 2 skipped. Ready for limited public beta, not formal bank-production underwriting.",
+    items: [
+      { value: "198", label: "valuation scenarios evaluated", detail: "WACC 3–20% × terminal growth 0–10%" },
+      { value: "162 / 162", label: "valid scenarios matched", detail: "Within HK$0.01 (max err HK$0.0000004)" },
+      { value: "36 / 36", label: "invalid scenarios suppressed", detail: "WACC ≤ g returned null EV, equity & TV" },
+      { value: "5 / 5", label: "accounting faults caught", detail: "Downgraded readiness to not_ready" },
+    ],
+    dates: "Numerical correctness and rule-enforcement validation against the demo snapshot — not predictive valuation accuracy, calibrated credit-approval scoring or production traffic.",
     link: {
-      label: "QA release report",
-      href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/QA_RELEASE_REPORT.md",
+      label: "Benchmark methodology & script",
+      href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/ENGINEERING_BENCHMARKS.md",
     },
   },
+  product: {
+    intro: "Local demo environment using synthetic financial records (Novus Retail Solutions Ltd).",
+    screenshots: [
+      {
+        src: "/projects/finsight-cfo/screenshots/credit-readiness.png",
+        width: 1200,
+        height: 800,
+        label: "Credit Readiness — deterministic seven-factor planning tier scorecard with positive and risk drivers.",
+        shortLabel: "Credit Readiness",
+      },
+      {
+        src: "/projects/finsight-cfo/screenshots/ai-cfo.png",
+        width: 1200,
+        height: 800,
+        label: "AI CFO — workspace-scoped assistant grounded in computed financial context and visible sources.",
+        shortLabel: "AI CFO",
+      },
+    ],
+  },
   context: {
-    heading: "Product",
+    inProduct: true,
     problem: "SMEs seeking financing need to understand their repayment capacity, financial risks and the evidence supporting their funding applications.",
     solution: "Our team built a financial intelligence workspace that turns company financial records into financial diagnostics, credit-readiness assessments and AI-assisted advisory.",
   },
   engineering: {
     heading: "Engineering decisions",
-    intro: "My work focused on credit-risk scoring, AI advisory and reliable backend services.",
+    intro: "My work focused on rule-based credit scoring, financial risk hardening, AI CFO retrieval and reliable backend services. The valuation foundation includes teammate contributions.",
     items: [
       {
-        title: "Make credit readiness explainable",
-        detail: "Built a seven-factor, rule-based credit scorecard covering liquidity, leverage, repayment capacity and other financial risks. Accounting inconsistencies and weak debt-service coverage constrain the readiness classification independently of the composite score. It supports review rather than serving as a calibrated PD model or credit-approval decision.",
+        title: "Enforce accounting integrity before readiness",
+        detail: "Built a seven-factor, rule-based credit scorecard where accounting inconsistencies and weak debt-service coverage independently constrain funding readiness regardless of composite score. Fault injection across 5 single-field perturbations (equity +100k, long-term debt +20M, inventory +100k, net PPE +100k, net change in cash +100k) downgraded readiness from bank_review_ready to not_ready in all 5 cases.",
         evidenceLinks: [
           { label: "Credit scorecard", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/advisory/credit_scoring_engine.py" },
+          { label: "Integrity checks", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/financials/integrity_checks.py" },
+          { label: "Rule traceability", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/FINANCE_RULE_TRACEABILITY.md" },
+        ],
+      },
+      {
+        title: "Validate DCF boundaries numerically",
+        detail: "Verified the team's DCF valuation engine across 198 scenarios (WACC 3–20%, terminal growth 0–10%, 1pp steps) against an independent 50-digit Decimal reference. All 162 valid scenarios matched within HK$0.01 (max error HK$0.0000003806), and all 36 mathematically invalid scenarios (WACC ≤ g) suppressed enterprise value, equity value and Gordon-growth terminal value.",
+        evidenceLinks: [
+          { label: "Valuation engine", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/app/services/financials/valuation_engine.py" },
+          { label: "Benchmark script", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/scripts/run_engineering_benchmarks.py" },
         ],
       },
       {
@@ -200,6 +241,7 @@ export const FINSIGHT_CASE: CaseStudyData = {
         detail: "Implemented repository-backed persistence for analysis runs, reports and audit events, and developed a report-generation job lifecycle with progress tracking, retry limits and explicit failure states. Validated the workflow through database-backed integration tests.",
         evidenceLinks: [
           { label: "Database smoke test", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/backend/tests/test_product_smoke_flow.py" },
+          { label: "QA release report", href: "https://github.com/lighthouse16/finsight-cfo/blob/main/docs/QA_RELEASE_REPORT.md" },
         ],
       },
     ],

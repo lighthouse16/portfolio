@@ -22,7 +22,7 @@ function Heading({ id, children }: { id: string; children: string }) {
   return <h2 id={id}><a href={`#${id}`} className={shared.headingAnchor} aria-label={`Link to ${children}`}>link</a>{children}</h2>;
 }
 
-export default function CaseStudy({ data, architectureDiagrams }: { data: CaseStudyData; architectureDiagrams?: ReactNode }) {
+export default function CaseStudy({ data, architectureDiagrams, resultsVisual }: { data: CaseStudyData; architectureDiagrams?: ReactNode; resultsVisual?: ReactNode }) {
   const { project, results, product, context, engineering, architecture, stack, links } = data;
   const { stages } = architecture;
   const pageRef = useRef<HTMLDivElement>(null);
@@ -117,6 +117,7 @@ export default function CaseStudy({ data, architectureDiagrams }: { data: CaseSt
                   </div>
                 ))}
               </div>
+              {resultsVisual}
               {results.dates && <p className={styles.meta}>{results.dates}</p>}
               {results.note && <p className={styles.resultNote}>{results.note}</p>}
               {results.link && (
