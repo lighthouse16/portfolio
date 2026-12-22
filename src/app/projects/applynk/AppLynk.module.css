@@ -171,10 +171,6 @@
   margin-top: 20px;
   border-top: 1px solid var(--line);
 }
-.decisionList { margin-top: 16px; border-top: 1px solid var(--line); }
-.decisionItem { padding-block: 16px; border-bottom: 1px solid var(--line); }
-.decisionItem h3 { margin-bottom: 6px; }
-.decisionItem p { font-size: 0.95rem; line-height: 1.6; }
 
 .accordionItem {
   border-bottom: 1px solid var(--line);
