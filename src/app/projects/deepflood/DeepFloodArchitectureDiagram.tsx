@@ -4,18 +4,18 @@ function DesktopDiagram() {
   return (
     <svg
       className={styles.diagramDesktop}
-      viewBox="0 0 1180 390"
+      viewBox="0 0 1180 416"
       role="img"
       aria-labelledby="df-arch-title df-arch-desc"
     >
-      <title id="df-arch-title">DeepFlood — time-series ML inference and training workflow</title>
+      <title id="df-arch-title">DeepFlood — offline training and inference workflow</title>
       <desc id="df-arch-desc">
-        Inference flow: same-day weather and prior observed streamflow feed the 7-day temporal
-        feature pipeline, pass through the saved feature scaler into the Conv1D, BiLSTM, and
-        temporal attention model, producing a streamflow estimate evaluated alongside previous-day
-        persistence for the static precomputed dashboard. A separate training-only branch shows the
-        chronological 70/30 split, training-only scaler fitting, and peak-weighted MSE training.
-        Observed day-T streamflow is a training and evaluation target only, never an inference input.
+        Shared temporal features built from same-day weather and prior observed streamflow feed both
+        inference and the offline chronological 70/30 training split. Offline training fits scalers
+        on training data only, trains the peak-weighted sequence model, and selects a checkpoint on
+        validation, producing fitted scalers and a trained model consumed by inference. Observed
+        day-T streamflow is a training and evaluation target only, never an inference input;
+        previous-day persistence serves as an evaluation comparator for the precomputed dashboard.
       </desc>
       <defs>
         <marker
@@ -46,7 +46,7 @@ function DesktopDiagram() {
         x=".75"
         y=".75"
         width="1178.5"
-        height="388.5"
+        height="414.5"
         rx="14"
         fill="var(--white)"
         stroke="var(--line)"
@@ -54,129 +54,136 @@ function DesktopDiagram() {
       />
 
       <g fontFamily="var(--font-google)">
-        {/* Section labels */}
-        <g fontSize="13.5" fontWeight="500" fill="var(--muted)">
-          <text x="28" y="36">Inference &amp; evaluation pipeline</text>
-          <text x="28" y="232">Training-only branch (offline)</text>
+        {/* Swimlane labels */}
+        <g fontSize="13" fontWeight="500" fill="var(--muted)">
+          <text x="28" y="34">Inference &amp; evaluation</text>
+          <text x="28" y="220">Offline training</text>
         </g>
-        <line x1="28" x2="1152" y1="48" y2="48" stroke="var(--line)" strokeWidth="1" />
-        <line
-          x1="28"
-          x2="902"
-          y1="244"
-          y2="244"
-          stroke="var(--line)"
-          strokeWidth="1"
-          strokeDasharray="4 4"
-        />
+        <line x1="28" x2="1152" y1="44" y2="44" stroke="var(--line)" strokeWidth="1" />
+        <line x1="28" x2="900" y1="230" y2="230" stroke="var(--line)" strokeWidth="1" strokeDasharray="4 4" />
 
-        {/* Main inference connectors */}
+        {/* Data-flow connectors (solid) */}
         <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6">
-          <path d="M208 118H236" stroke="var(--muted)" markerEnd="url(#df-arrow-gray)" />
-          <path d="M416 118H444" stroke="var(--muted)" markerEnd="url(#df-arrow-gray)" />
-          <path d="M604 118H632" stroke="var(--link-blue)" markerEnd="url(#df-arrow-blue)" />
-          <path d="M812 118H840" stroke="var(--link-blue)" markerEnd="url(#df-arrow-blue)" />
-          <path d="M980 118H1008" stroke="var(--muted)" markerEnd="url(#df-arrow-gray)" />
+          <path d="M208 112H234" stroke="var(--muted)" markerEnd="url(#df-arrow-gray)" />
+          <path d="M414 112H440" stroke="var(--muted)" markerEnd="url(#df-arrow-gray)" />
+          <path d="M600 112H626" stroke="var(--link-blue)" markerEnd="url(#df-arrow-blue)" />
+          <path d="M806 112H832" stroke="var(--link-blue)" markerEnd="url(#df-arrow-blue)" />
+          <path d="M976 112H1002" stroke="var(--muted)" markerEnd="url(#df-arrow-gray)" />
 
-          {/* Training-only dashed connectors */}
+          {/* Shared temporal features -> Chronological split (data flow DOWN) */}
+          <path d="M324 156V250" stroke="var(--muted)" markerEnd="url(#df-arrow-gray)" />
+          {/* Offline training sequence */}
+          <path d="M414 294H440" stroke="var(--muted)" markerEnd="url(#df-arrow-gray)" />
+          <path d="M600 294H626" stroke="var(--muted)" markerEnd="url(#df-arrow-gray)" />
+
+          {/* Artifact dependencies (dashed blue UP: offline training -> inference) */}
           <path
-            d="M326 266V170"
-            stroke="var(--muted)"
-            strokeDasharray="4 3"
-            markerEnd="url(#df-arrow-gray)"
+            d="M520 250V162"
+            stroke="var(--link-blue)"
+            strokeDasharray="5 4"
+            markerEnd="url(#df-arrow-blue)"
           />
           <path
-            d="M524 266V170"
-            stroke="var(--muted)"
-            strokeDasharray="4 3"
-            markerEnd="url(#df-arrow-gray)"
+            d="M716 250V162"
+            stroke="var(--link-blue)"
+            strokeDasharray="5 4"
+            markerEnd="url(#df-arrow-blue)"
           />
+
+          {/* Evaluation targets / persistence -> Evaluation (dashed gray UP) */}
           <path
-            d="M722 266V170"
-            stroke="var(--muted)"
-            strokeDasharray="4 3"
-            markerEnd="url(#df-arrow-gray)"
-          />
-          {/* Target & persistence comparator into evaluation */}
-          <path
-            d="M1080 266V170"
+            d="M1077 250V162"
             stroke="var(--muted)"
             strokeDasharray="4 3"
             markerEnd="url(#df-arrow-gray)"
           />
         </g>
 
-        {/* Main row nodes */}
+        {/* Artifact & comparator labels */}
+        <g fontSize="11" fill="var(--link-blue)" fontWeight="500">
+          <text x="528" y="206">artifact</text>
+          <text x="724" y="206">checkpoint</text>
+        </g>
+        <text x="1085" y="206" fontSize="11" fill="var(--muted)">
+          targets only
+        </text>
+
+        {/* Inference row nodes */}
         <g fill="var(--paper)" stroke="var(--line)" strokeWidth="1.4">
-          <rect x="28" y="72" width="180" height="92" rx="8" />
-          <rect x="236" y="72" width="180" height="92" rx="8" />
-          <rect x="444" y="72" width="160" height="92" rx="8" />
-          <rect x="840" y="72" width="140" height="92" rx="8" />
-          <rect x="1008" y="72" width="144" height="92" rx="8" />
+          <rect x="28" y="68" width="180" height="88" rx="8" />
+          <rect x="234" y="68" width="180" height="88" rx="8" />
+          <rect x="440" y="68" width="160" height="88" rx="8" />
+          <rect x="832" y="68" width="144" height="88" rx="8" />
+          <rect x="1002" y="68" width="150" height="88" rx="8" />
         </g>
-        {/* Core model highlighted */}
         <rect
-          x="632"
-          y="72"
+          x="626"
+          y="68"
           width="180"
-          height="92"
+          height="88"
           rx="8"
           fill="var(--white)"
           stroke="var(--link-blue)"
           strokeWidth="1.8"
         />
 
-        <g fill="var(--ink)" fontSize="15.5" fontWeight="600">
-          <text x="42" y="101">Inputs</text>
-          <text x="250" y="101">Temporal features</text>
-          <text x="458" y="101">Saved scaler</text>
-          <text x="646" y="101">Sequence model</text>
-          <text x="854" y="101">Estimate</text>
-          <text x="1022" y="101">Evaluation</text>
+        <g fill="var(--ink)" fontSize="15" fontWeight="600">
+          <text x="42" y="96">Inputs</text>
+          <text x="248" y="96">Temporal features</text>
+          <text x="454" y="96">Fitted scalers</text>
+          <text x="640" y="96">Sequence model</text>
+          <text x="846" y="96">Estimate</text>
+          <text x="1016" y="96">Evaluation</text>
         </g>
-        <g fill="var(--muted)" fontSize="12.5">
-          <text x="42" y="124">Same-day weather</text>
-          <text x="42" y="142">Prior streamflow (T−1)</text>
-          <text x="250" y="124">7-day sequences</text>
-          <text x="250" y="142">Lags · rain · seasonality</text>
-          <text x="458" y="124">Training-fit transform</text>
-          <text x="458" y="142">Shared train/infer</text>
-          <text x="646" y="124">Conv1D → BiLSTM</text>
-          <text x="646" y="142">Temporal attention</text>
-          <text x="854" y="124">Day-T streamflow</text>
-          <text x="854" y="142">Clipped ≥ 0 m³/s</text>
-          <text x="1022" y="124">Static dashboard</text>
-          <text x="1022" y="142">Precomputed data</text>
+        <g fill="var(--muted)" fontSize="12.2">
+          <text x="42" y="118">Same-day weather</text>
+          <text x="42" y="136">Prior streamflow (T−1)</text>
+          <text x="248" y="118">7-day sequences</text>
+          <text x="248" y="136">Shared train/infer</text>
+          <text x="454" y="118">Saved transform</text>
+          <text x="454" y="136">Applied to features</text>
+          <text x="640" y="118">Conv1D → BiLSTM</text>
+          <text x="640" y="136">Temporal attention</text>
+          <text x="846" y="118">Day-T streamflow</text>
+          <text x="846" y="136">m³/s prediction</text>
+          <text x="1016" y="118">Static dashboard</text>
+          <text x="1016" y="136">Precomputed data</text>
         </g>
 
-        {/* Training-only row nodes */}
-        <g fill="var(--white)" stroke="var(--line)" strokeWidth="1.3" strokeDasharray="4 3">
-          <rect x="236" y="266" width="180" height="86" rx="8" />
-          <rect x="444" y="266" width="160" height="86" rx="8" />
-          <rect x="632" y="266" width="180" height="86" rx="8" />
-          <rect x="988" y="266" width="164" height="86" rx="8" />
+        {/* Offline training row nodes */}
+        <g fill="var(--white)" stroke="var(--line)" strokeWidth="1.3">
+          <rect x="234" y="250" width="180" height="88" rx="8" />
+          <rect x="440" y="250" width="160" height="88" rx="8" />
+          <rect x="626" y="250" width="180" height="88" rx="8" />
+          <rect x="996" y="250" width="156" height="88" rx="8" strokeDasharray="4 3" />
         </g>
+
         <g fill="var(--ink)" fontSize="14.5" fontWeight="600">
-          <text x="250" y="294">Chronological split</text>
-          <text x="458" y="294">Fit scaler</text>
-          <text x="646" y="294">Peak-weighted loss</text>
-          <text x="1002" y="294">Evaluation targets</text>
+          <text x="248" y="278">Chronological split</text>
+          <text x="454" y="278">Fit scalers</text>
+          <text x="640" y="278">Train &amp; select</text>
+          <text x="1010" y="278">Evaluation targets</text>
         </g>
-        <g fill="var(--muted)" fontSize="12.5">
-          <text x="250" y="316">70% train / 30% val</text>
-          <text x="250" y="334">No shuffling across time</text>
-          <text x="458" y="316">Training set only</text>
-          <text x="458" y="334">Prevents leakage</text>
-          <text x="646" y="316">Day-T target only</text>
-          <text x="646" y="334">Emphasizes large flows</text>
-          <text x="1002" y="316">Observed day-T flow</text>
-          <text x="1002" y="334">Persistence baseline</text>
+        <g fill="var(--muted)" fontSize="12.2">
+          <text x="248" y="300">70% train / 30% val</text>
+          <text x="248" y="318">Time-ordered windows</text>
+          <text x="454" y="300">Training split only</text>
+          <text x="454" y="318">Prevents leakage</text>
+          <text x="640" y="300">Peak-weighted MSE</text>
+          <text x="640" y="318">Validation checkpoint</text>
+          <text x="1010" y="300">Observed day-T flow</text>
+          <text x="1010" y="318">Persistence baseline</text>
         </g>
 
-        {/* Subtle label on target connector */}
-        <text x="1070" y="220" textAnchor="end" fontSize="11.5" fill="var(--muted)">
-          Comparator only
-        </text>
+        {/* Minimal legend */}
+        <g fontSize="11.5" fill="var(--muted)">
+          <line x1="28" x2="54" y1="382" y2="382" stroke="var(--muted)" strokeWidth="1.6" />
+          <text x="62" y="386">Data flow</text>
+          <line x1="146" x2="172" y1="382" y2="382" stroke="var(--link-blue)" strokeWidth="1.6" strokeDasharray="5 4" />
+          <text x="180" y="386">Saved artifact consumed at inference</text>
+          <line x1="426" x2="452" y1="382" y2="382" stroke="var(--muted)" strokeWidth="1.6" strokeDasharray="4 3" />
+          <text x="460" y="386">Evaluation target / comparator</text>
+        </g>
       </g>
     </svg>
   );
@@ -186,16 +193,17 @@ function MobileDiagram() {
   return (
     <svg
       className={styles.diagramMobile}
-      viewBox="0 0 380 650"
+      viewBox="0 0 360 660"
       role="img"
       aria-labelledby="df-arch-m-title df-arch-m-desc"
+      style={{ minWidth: 0 }}
     >
-      <title id="df-arch-m-title">DeepFlood — time-series ML workflow, mobile</title>
+      <title id="df-arch-m-title">DeepFlood — offline training and inference workflow, mobile</title>
       <desc id="df-arch-m-desc">
-        Inference flow from same-day weather and prior streamflow through 7-day temporal features,
-        saved scaler, Conv1D/BiLSTM/attention model, streamflow estimate, and static evaluation
-        dashboard. Observed day-T streamflow and persistence serve as training and evaluation
-        comparators only.
+        Shared temporal features feed both offline chronological training (which fits scalers on
+        training data only, trains with peak-weighted MSE, and selects a checkpoint on validation)
+        and the inference pipeline (which consumes those fitted scalers and trained model).
+        Observed day-T streamflow and persistence are used only for training and evaluation.
       </desc>
       <defs>
         <marker
@@ -225,8 +233,8 @@ function MobileDiagram() {
       <rect
         x=".6"
         y=".6"
-        width="378.8"
-        height="648.8"
+        width="358.8"
+        height="658.8"
         rx="12"
         fill="var(--white)"
         stroke="var(--line)"
@@ -234,65 +242,74 @@ function MobileDiagram() {
       />
 
       <g fontFamily="var(--font-google)">
+        <text x="180" y="26" textAnchor="middle" fontSize="11.5" fontWeight="500" fill="var(--muted)">
+          Inference &amp; evaluation
+        </text>
         <g fill="none" strokeLinecap="round" strokeWidth="1.5">
-          <path d="M190 88V116" stroke="var(--muted)" markerEnd="url(#df-m-arrow-gray)" />
-          <path d="M190 182V210" stroke="var(--muted)" markerEnd="url(#df-m-arrow-gray)" />
-          <path d="M190 276V304" stroke="var(--link-blue)" markerEnd="url(#df-m-arrow-blue)" />
-          <path d="M190 374V402" stroke="var(--link-blue)" markerEnd="url(#df-m-arrow-blue)" />
-          <path d="M190 468V496" stroke="var(--muted)" markerEnd="url(#df-m-arrow-gray)" />
+          <path d="M180 96V122" stroke="var(--muted)" markerEnd="url(#df-m-arrow-gray)" />
+          <path d="M180 180V206" stroke="var(--muted)" markerEnd="url(#df-m-arrow-gray)" />
+          <path d="M180 264V290" stroke="var(--link-blue)" markerEnd="url(#df-m-arrow-blue)" />
+          <path d="M180 352V378" stroke="var(--link-blue)" markerEnd="url(#df-m-arrow-blue)" />
+          <path d="M180 436V462" stroke="var(--muted)" markerEnd="url(#df-m-arrow-gray)" />
         </g>
 
         <g fill="var(--paper)" stroke="var(--line)" strokeWidth="1.2">
-          <rect x="24" y="22" width="332" height="66" rx="7" />
-          <rect x="24" y="116" width="332" height="66" rx="7" />
-          <rect x="24" y="210" width="332" height="66" rx="7" />
-          <rect x="24" y="402" width="332" height="66" rx="7" />
-          <rect x="24" y="496" width="332" height="66" rx="7" />
+          <rect x="20" y="38" width="320" height="58" rx="7" />
+          <rect x="20" y="122" width="320" height="58" rx="7" />
+          <rect x="20" y="206" width="320" height="58" rx="7" />
+          <rect x="20" y="378" width="320" height="58" rx="7" />
+          <rect x="20" y="462" width="320" height="58" rx="7" />
         </g>
         <rect
-          x="24"
-          y="304"
-          width="332"
-          height="70"
+          x="20"
+          y="290"
+          width="320"
+          height="62"
           rx="7"
           fill="var(--white)"
           stroke="var(--link-blue)"
           strokeWidth="1.7"
         />
 
-        <g textAnchor="middle" fill="var(--ink)" fontSize="15" fontWeight="600">
-          <text x="190" y="50">Same-day weather + prior flow</text>
-          <text x="190" y="144">Temporal feature pipeline</text>
-          <text x="190" y="238">Saved feature scaler</text>
-          <text x="190" y="333">Conv1D → BiLSTM → Attention</text>
-          <text x="190" y="430">Streamflow estimate</text>
-          <text x="190" y="524">Evaluation &amp; static dashboard</text>
+        <g textAnchor="middle" fill="var(--ink)" fontSize="14" fontWeight="600">
+          <text x="180" y="63">Same-day weather + prior flow</text>
+          <text x="180" y="147">Temporal features (7-day)</text>
+          <text x="180" y="231">Fitted scalers</text>
+          <text x="180" y="316">Trained sequence model</text>
+          <text x="180" y="403">Streamflow estimate</text>
+          <text x="180" y="487">Evaluation &amp; static dashboard</text>
         </g>
-        <g textAnchor="middle" fill="var(--muted)" fontSize="12">
-          <text x="190" y="70">Day-T weather · observed flow through T−1</text>
-          <text x="190" y="164">7-day sequences · lags · rainfall · seasonality</text>
-          <text x="190" y="258">Fit on training period only</text>
-          <text x="190" y="354">Trained offline with peak-weighted MSE</text>
-          <text x="190" y="450">Day-T flow estimate (clipped ≥ 0 m³/s)</text>
-          <text x="190" y="544">Precomputed CSV/JSON vs persistence baseline</text>
+        <g textAnchor="middle" fill="var(--muted)" fontSize="11.5">
+          <text x="180" y="81">Day-T weather · observed flow through T−1</text>
+          <text x="180" y="165">Shared across training and inference</text>
+          <text x="180" y="249">Artifact fit on training split only</text>
+          <text x="180" y="335">Conv1D → BiLSTM → Temporal attention</text>
+          <text x="180" y="421">Day-T streamflow prediction (m³/s)</text>
+          <text x="180" y="505">vs observed day-T &amp; persistence baseline</text>
         </g>
 
         <rect
-          x="24"
-          y="580"
-          width="332"
-          height="50"
+          x="20"
+          y="540"
+          width="320"
+          height="100"
           rx="7"
           fill="var(--white)"
           stroke="var(--line)"
           strokeWidth="1.2"
           strokeDasharray="4 3"
         />
-        <text x="190" y="601" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--ink)">
-          Training &amp; evaluation only
+        <text x="180" y="562" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--ink)">
+          Offline training (produces artifacts)
         </text>
-        <text x="190" y="618" textAnchor="middle" fontSize="11.5" fill="var(--muted)">
-          70/30 chronological split · observed day-T target
+        <text x="180" y="582" textAnchor="middle" fontSize="11.2" fill="var(--muted)">
+          Shared features → 70/30 chronological split
+        </text>
+        <text x="180" y="599" textAnchor="middle" fontSize="11.2" fill="var(--muted)">
+          Fit scalers (train only) → peak-weighted training
+        </text>
+        <text x="180" y="616" textAnchor="middle" fontSize="11.2" fill="var(--muted)">
+          Checkpoint selection on validation → saved model
         </text>
       </g>
     </svg>
@@ -306,18 +323,10 @@ export default function DeepFloodArchitectureDiagram() {
         className={styles.diagramViewport}
         role="region"
         aria-label="DeepFlood ML pipeline architecture"
-        tabIndex={0}
       >
         <DesktopDiagram />
         <MobileDiagram />
       </div>
-      <figcaption className={styles.diagramCaption}>
-        <p>
-          Observed day-T streamflow is used only for training and evaluation, never as an inference
-          input. The published dashboard visualizes precomputed results rather than live model
-          inference.
-        </p>
-      </figcaption>
     </figure>
   );
 }

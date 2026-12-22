@@ -34,22 +34,18 @@ const DECISIONS = [
   {
     title: "Peak-sensitive sequence modeling",
     detail:
-      "Combined Conv1D, BiLSTM and temporal attention with magnitude-weighted training to emphasize large flow events. Weighting was a modeling choice rather than an isolated ablation result.",
+      "Combined Conv1D, BiLSTM and temporal attention with magnitude-weighted training to emphasize large flow events.",
     evidenceLinks: [
       { label: "Training script", href: `${SOURCE_URL}/blob/main/scripts/train_longdai_v3.py` },
       { label: "Inference script", href: `${SOURCE_URL}/blob/main/scripts/generate_predictions_v3.py` },
     ],
   },
-  {
-    title: "52.6% lower RMSE vs persistence",
-    detail:
-      "Across 107 chronological validation days (24 Apr–8 Aug 2025), RMSE was 148.1 vs 312.8 m³/s; MAE was slightly higher (130.8 vs 126.9 m³/s). This validation period was also used for model selection.",
-    evidenceLinks: [
-      { label: "Evaluation script", href: `${SOURCE_URL}/blob/main/scripts/evaluate_model.py` },
-      { label: "Evaluation report", href: `${SOURCE_URL}/blob/main/frontend/data/evaluation_report.json` },
-      { label: "Validation CSV", href: `${SOURCE_URL}/blob/main/frontend/data/model_comparison_data.csv` },
-    ],
-  },
+];
+
+const EVALUATION_LINKS = [
+  { label: "Evaluation script", href: `${SOURCE_URL}/blob/main/scripts/evaluate_model.py` },
+  { label: "Evaluation report", href: `${SOURCE_URL}/blob/main/frontend/data/evaluation_report.json` },
+  { label: "Validation CSV", href: `${SOURCE_URL}/blob/main/frontend/data/model_comparison_data.csv` },
 ];
 
 const sections = [
@@ -170,8 +166,8 @@ export default function DeepFloodCaseStudy() {
                     />
                   </a>
                   <figcaption>
-                    Published evaluation dashboard showing precomputed predictions and baseline
-                    comparisons (not live TensorFlow inference).
+                    Published evaluation dashboard displaying precomputed predictions and baseline
+                    comparisons.
                   </figcaption>
                 </figure>
               </div>
@@ -250,10 +246,54 @@ export default function DeepFloodCaseStudy() {
               </a>
               Validation results
             </h2>
-            <p className={styles.meta}>
-              RMSE 148.1 vs 312.8 m³/s (52.6% lower) · MAE 130.8 vs 126.9 m³/s · NSE 0.726 vs −0.222.
+            <p
+              style={{
+                fontFamily: "var(--font-google)",
+                fontSize: "clamp(1.35rem, 2.8vw, 1.85rem)",
+                fontWeight: 600,
+                lineHeight: 1.15,
+                letterSpacing: "-0.02em",
+                color: "var(--ink)",
+                marginTop: "6px",
+              }}
+            >
+              52.6% lower RMSE
+            </p>
+            <p style={{ marginTop: "6px", color: "var(--ink)", fontSize: "0.95rem" }}>
+              Compared with a previous-day persistence baseline across 107 chronological validation
+              days.
+            </p>
+            <p
+              style={{
+                marginTop: "4px",
+                color: "var(--muted)",
+                fontSize: "0.9rem",
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              DeepFlood 148.1 m³/s · Persistence 312.8 m³/s.
+            </p>
+            <p className={styles.meta} style={{ marginTop: "4px" }}>
+              MAE remained slightly higher (130.8 vs 126.9 m³/s). This validation period was used
+              for model selection.
             </p>
             <ValidationChart />
+            <span className={styles.evidenceLinks} style={{ marginTop: "12px" }}>
+              <span className={styles.evidenceLabel}>Evidence:</span>{" "}
+              {EVALUATION_LINKS.map((link, linkIndex) => (
+                <span key={link.href}>
+                  <a
+                    className={styles.evidenceLinkInline}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {link.label}
+                  </a>
+                  {linkIndex < EVALUATION_LINKS.length - 1 ? " · " : ""}
+                </span>
+              ))}
+            </span>
           </section>
 
           {/* Architecture diagram */}
@@ -264,10 +304,6 @@ export default function DeepFloodCaseStudy() {
               </a>
               Architecture
             </h2>
-            <p className={styles.meta}>
-              Same-day weather and prior observed streamflow drive the 7-day sequence model, while
-              chronological splitting, scaler fitting and peak-weighted training remain offline.
-            </p>
             <DeepFloodArchitectureDiagram />
           </section>
         </article>
