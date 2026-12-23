@@ -110,7 +110,7 @@ function DesktopDiagram() {
           <text x="42" y="122">Cloudways runtime</text>
           <text x="42" y="140">Recoverable prior state</text>
           <text x="284" y="122">Dual-engine compatibility</text>
-          <text x="284" y="140">Schema &amp; behavior parity</text>
+          <text x="284" y="140" fontSize="11.5">Schema &amp; workflow validation</text>
           <text x="508" y="122">Bluehost shared host</text>
           <text x="508" y="140">Staged cutover swap</text>
           <text x="732" y="122">Validation gate</text>
@@ -221,7 +221,7 @@ function MobileDiagram() {
         </g>
         <g textAnchor="middle" fill="var(--muted)" fontSize="11.8">
           <text x="180" y="67">Cloudways · recoverable prior state</text>
-          <text x="180" y="153">Dual-engine compatibility &amp; parity</text>
+          <text x="180" y="153">Schema &amp; workflow validation</text>
           <text x="180" y="239">Bluehost · staged cutover swap</text>
           <text x="180" y="327">Validation gate · HTTP &amp; core flows</text>
           <text x="180" y="415">Cutover complete</text>
@@ -259,9 +259,8 @@ export default function AiMmiMigrationDiagram() {
       </div>
       <figcaption className={styles.diagramCaption}>
         <p>
-          Historical production hosting migration showing the validation gate and conditional
-          rollback path. Later voice AI and release-stack modernization are tracked separately on
-          staging.
+          Production hosting migration with a post-cutover validation gate and conditional rollback
+          path.
         </p>
       </figcaption>
     </figure>

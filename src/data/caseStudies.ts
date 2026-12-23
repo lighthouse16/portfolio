@@ -266,13 +266,13 @@ export const AI_MMI_CASE: CaseStudyData = {
     items: [
       {
         value: "Cloudways → Bluehost",
-        label: "Production cutover completed",
+        label: "Production migration completed",
         detail: "Cross-engine database compatibility validated across MariaDB 10.11 and MySQL 5.7-compatible hosting.",
       },
       {
         value: "+14.3 pp",
-        label: "Language identification accuracy",
-        detail: "42-sample exploratory benchmark across seven languages (Qwen 42/42 vs Whisper 36/42); evaluation only, not deployed in production.",
+        label: "Higher language identification accuracy",
+        detail: "Comparative benchmark · Qwen vs. Whisper · 42 speech samples across 7 languages.",
       },
     ],
   },
@@ -283,24 +283,24 @@ export const AI_MMI_CASE: CaseStudyData = {
   },
   context: {
     inProduct: true,
-    problem: "Moving an existing customer-facing application between hosting environments required reconciling database engine differences without disrupting study, migration or advisory workflows.",
-    solution: "Handled the infrastructure migration, cross-engine compatibility checks, controlled release process and exploratory multilingual voice AI evaluation (staged separately from the historical migration).",
+    problem: "Moving a live application between hosting environments required reconciling database engine differences without disrupting study, migration or advisory workflows.",
+    solution: "Handled the production migration, cross-engine compatibility checks, controlled cutover and recoverable releases. Separately evaluated multilingual speech models for the voice-chat workflow.",
   },
   engineering: {
     heading: "Engineering decisions",
-    intro: "AI-mmi is an existing commercial platform at Wealthskey. My work focused on hosting migration, database compatibility, release reliability and staged multilingual AI evaluation.",
+    intro: "AI-mmi is an existing commercial platform at Wealthskey. My work focused on the production migration, database compatibility, release reliability and multilingual AI evaluation.",
     items: [
       {
         title: "Cross-engine data integrity",
-        detail: "A clean SQL import does not guarantee identical behavior across database engines. Compared MariaDB 10.11 against a MySQL 5.7-compatible target to preserve validation invariants and verify existing application behavior on both engines before cutover.",
+        detail: "A clean SQL import does not guarantee identical behavior across database engines. Compared MariaDB 10.11 against a MySQL 5.7-compatible target to preserve validation invariants and verify key workflows on both engines before cutover.",
       },
       {
         title: "Recoverable production releases",
-        detail: "Separated the historical hosting cutover from later staged modernization. Used isolated rehearsal, artifact validation, staged swaps, post-cutover checks and a recoverable rollback path so release issues could be reversed safely.",
+        detail: "Used isolated rehearsal, artifact validation, staged swaps, post-cutover checks and a recoverable rollback path so release issues could be reversed safely.",
       },
       {
         title: "Multilingual AI evaluation and integration",
-        detail: "Evaluated speech language-identification models to distinguish Cantonese from Mandarin in an existing voice-chat workflow, informing provider selection. Added bounded concurrency, cost safeguards and kill switches for controlled staging pilots; final voice rollout remains staged.",
+        detail: "Evaluated speech language-identification models to distinguish Cantonese from Mandarin in an existing voice-chat workflow, informing provider selection. Added bounded concurrency, cost safeguards and kill switches for controlled staging pilots; the voice integration remains staged.",
       },
     ],
   },
@@ -326,17 +326,17 @@ export const CANDYYDATE_CASE: CaseStudyData = {
   product: {
     screenshots: [
       screenshot("/projects/candyydate/covers/events-discovery.webp", "Public event discovery with member pricing and private venue protection.", "Event discovery"),
-      screenshot("/projects/candyydate/covers/events-booking-overview.webp", "Member and guest booking flow leading to post-confirmation venue access.", "Booking overview"),
+      screenshot("/projects/candyydate/covers/events-booking-overview.webp", "Overview of the member and guest event flow before private venue details are released.", "How events work"),
     ],
   },
   context: {
     inProduct: true,
     problem: "Public and member event registrations share limited capacity across asynchronous external checkout, delayed payment confirmations and existing registration flows.",
-    solution: "Built the Events booking, payment reconciliation and financial reporting workflows within the existing platform, preserving compatibility with legacy registrations and waitlists. Delivered across merged Events workstreams; live database migration and publication are separate release gates.",
+    solution: "Built the event reservation, payment reconciliation and financial reporting workflows while preserving compatibility with legacy registrations and waitlists. Implementation is merged; live database migration and publication are pending.",
   },
   engineering: {
     heading: "Engineering decisions",
-    intro: "Candyydate is an existing community platform at Wealthskey. My work covered the Events domain — reservations, payment reconciliation and financial reporting — not matching, AI companion or the full product.",
+    intro: "Built the event reservation, payment reconciliation and financial reporting workflows for Candyydate.",
     items: [
       {
         title: "Atomic seat reservations",
@@ -344,7 +344,7 @@ export const CANDYYDATE_CASE: CaseStudyData = {
       },
       {
         title: "Payment reconciliation and exception recovery",
-        detail: "External payment settlement does not always align with seat availability. If a hold expires and another attendee claims the final seat before a late payment arrives, the system rechecks eligibility and capacity, records the received funds and routes the case for staff review and refund instead of confirming a second booking.",
+        detail: "External payment settlement does not always align with seat availability. When a hold expires and another attendee claims the final seat before a late payment arrives, the system rechecks eligibility and capacity, records the received funds and routes the case for review instead of confirming a second booking.",
       },
       {
         title: "Auditable financial records",
@@ -354,7 +354,7 @@ export const CANDYYDATE_CASE: CaseStudyData = {
   },
   architecture: {
     heading: "Transaction flow",
-    explanation: "Verified payment triggers a fresh eligibility and capacity check so both valid and contested settlements preserve an auditable financial record.",
+    explanation: "Separating payment verification from booking confirmation keeps capacity and financial records consistent under asynchronous settlement.",
   },
   stack: ["TypeScript", "React", "PostgreSQL", "Stripe"],
 };

@@ -118,7 +118,7 @@ function DesktopDiagram() {
           <text x="430" y="150">Verified payment</text>
           <text x="626" y="150">Recheck state</text>
           <text x="872" y="82">Confirm booking</text>
-          <text x="872" y="218">Staff review &amp; refund</text>
+          <text x="872" y="218">Payment review</text>
         </g>
         <g fill="var(--muted)" fontSize="12.3">
           <text x="42" y="172">Timed seat hold</text>
@@ -131,8 +131,8 @@ function DesktopDiagram() {
           <text x="626" y="190">Guards late events</text>
           <text x="872" y="104">Issue confirmation</text>
           <text x="872" y="122">Retain settlement record</text>
-          <text x="872" y="240">No extra booking created</text>
-          <text x="872" y="258">Retain payment record</text>
+          <text x="872" y="240">Record payment</text>
+          <text x="872" y="258">Refund if needed</text>
         </g>
       </g>
     </svg>
@@ -260,14 +260,14 @@ function MobileDiagram() {
         <g textAnchor="middle" fill="var(--ink)" fontSize="13.5" fontWeight="600">
           <text x="94" y="428">Confirm</text>
           <text x="94" y="446">booking</text>
-          <text x="266" y="428">Staff review</text>
-          <text x="266" y="446">&amp; refund</text>
+          <text x="266" y="428">Payment</text>
+          <text x="266" y="446">review</text>
         </g>
         <g textAnchor="middle" fill="var(--muted)" fontSize="11">
           <text x="94" y="472">Booking confirmed</text>
           <text x="94" y="489">Settlement retained</text>
-          <text x="266" y="472">No extra booking</text>
-          <text x="266" y="489">Payment retained</text>
+          <text x="266" y="472">Record payment</text>
+          <text x="266" y="489">Refund if needed</text>
         </g>
       </g>
     </svg>
@@ -287,8 +287,8 @@ export default function CandyydateTransactionDiagram() {
       </div>
       <figcaption className={styles.diagramCaption}>
         <p>
-          Both outcomes retain the financial record independently of booking status; only the valid
-          branch confirms the booking and releases private venue details.
+          Both outcomes preserve the financial record; only the valid branch confirms the booking
+          and releases private venue details.
         </p>
       </figcaption>
     </figure>
