@@ -53,22 +53,18 @@
 
 .gallery, .galleryControls { max-width: 36rem; margin-inline: auto; }
 .gallery { padding: 8px; margin-top: 8px; background: var(--white); border-radius: 16px; }
-.galleryPortraitFrame { width: fit-content; max-width: 100%; margin-inline: auto; padding: 0; background: transparent; }
+.galleryPortraitFrame { width: fit-content; max-width: 100%; margin-inline: auto; padding: 8px; background: var(--white); border-radius: 16px; }
 .gallery a { display: block; border-radius: 10px; }
 .gallery a.galleryPortraitLink {
   display: block;
   width: fit-content;
   margin-inline: auto;
-  padding: 9px;
-  border-radius: 34px;
-  background: #141518;
-  border: 1.5px solid #484c52;
-  box-shadow: 0 0 0 1px #24272c, 0 16px 34px rgb(17 24 39 / 14%);
+  border-radius: 10px;
 }
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: inherit; background: var(--paper); }
-.gallery img.galleryPortrait { width: auto; max-width: min(100%, 15rem); max-height: 28rem; aspect-ratio: auto; border-radius: 25px; }
+.gallery img.galleryPortrait { width: auto; max-width: min(100%, 16rem); max-height: 30rem; aspect-ratio: auto; border-radius: 10px; }
 .gallery figcaption { margin-top: 4px; color: var(--muted); font-size: 0.8rem; }
-.galleryPortraitFrame figcaption { max-width: 16.5rem; margin-inline: auto; margin-top: 10px; text-align: center; }
+.galleryPortraitFrame figcaption { max-width: 16.5rem; margin-inline: auto; margin-top: 6px; text-align: center; }
 .galleryControls { display: flex; justify-content: center; margin-top: 12px; }
 .galleryPill {
   display: inline-flex;
@@ -315,7 +311,7 @@
   overflow: auto;
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
 }
 .diagramViewport svg { display: block; width: 100%; min-width: 880px; height: auto; font-family: var(--font-google); letter-spacing: normal; }
 .diagramViewport .diagramMobile { display: none; min-width: 0; }

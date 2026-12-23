@@ -44,12 +44,13 @@ export const About = () => {
         </p>
         <div className={styles.copy}>
           <h2 id="about-title" className={styles.statement} data-reveal>
+            <span className="sr-only">Turning data into dependable systems.</span>
             {/* Invisible spacer to reserve height and prevent layout shift */}
             <span aria-hidden="true" className={styles.spacer}>
               {"Turning data into dependable\nsystems."}
             </span>
             
-            <div className={styles.typingWrapper}>
+            <div className={styles.typingWrapper} aria-hidden="true">
               <TextType
                 text={[
                   "Between models\nand systems.",

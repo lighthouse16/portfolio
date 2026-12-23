@@ -11,6 +11,6 @@
 - [AppLynk](https://haidangtrih.me/projects/applynk.md): Full-stack opportunity discovery platform, ingestion pipelines, grounding checks, and AI operations.
 - [DeepFlood](https://haidangtrih.me/projects/deepflood.md): Leakage-aware hydrological time-series nowcasting prototype for the Long Đại basin.
 - [AI-mmi](https://haidangtrih.me/projects/ai-mmi.md): Production hosting migration and backend modernisation at Wealthskey Limited.
-- [Candyydate](https://haidangtrih.me/projects/candyydate.md): Backend engineering for booking, payment, and membership workflows.
+- [Candyydate](https://haidangtrih.me/projects/candyydate.md): Event reservation, asynchronous payment reconciliation, and financial reporting workflows.
 - [Baggage Recovery Copilot](https://haidangtrih.me/projects/baggage-recovery-copilot.md): Cathay Hackathon 2026 operational decision-support prototype.
 - [FinSight CFO](https://haidangtrih.me/projects/finsight-cfo.md): BOCHK Challenge 2026 financial intelligence and credit-readiness advisory MVP.

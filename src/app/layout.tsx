@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     "Computer Science student at PolyU focused on applied AI, backend engineering and data-intensive systems, with interests in financial technology and quantitative systems.",
   alternates: {
     canonical: "https://haidangtrih.me/",
+    types: {
+      "text/markdown": "/index.md",
+    },
   },
   openGraph: {
     title: "Hai Dang Trinh | CS@PolyU",
@@ -112,7 +115,6 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,ROND@8..144,-10..0,25..150,100..1000,0..100&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD,ROND@40..48,300,0..1,0,50&display=swap" rel="stylesheet" />
-        <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version" />
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs summary" />
         <script
           type="application/ld+json"

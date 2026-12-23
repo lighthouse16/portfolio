@@ -4,7 +4,7 @@ An AI-assisted operations platform that helps airline ground teams identify at-r
 
 - **Context:** Cathay Hackathon 2026 · Team project · Applied AI & Backend Engineering
 - **GitHub repository:** https://github.com/lighthouse16/polyaero-cathay-smarttag
-- **Live website:** https://cathay.haidangtrih.me/
+- **Live demo:** https://cathay.haidangtrih.me/
 - **Case study:** https://haidangtrih.me/projects/baggage-recovery-copilot/
 
 ## Results
@@ -16,7 +16,7 @@ An AI-assisted operations platform that helps airline ground teams identify at-r
 ## Product
 Prototype environment using synthetic operational data.
 
-- **Gallery views:** AI Copilot (default), Transfer Control, NFC Sync, SmartTag Ready.
+- **Gallery views:** AI Copilot (default), Transfer Control, Passenger App.
 - **The problem:** When connecting flights are delayed, ground teams need to quickly identify which bags may miss their connection, understand the available evidence and prioritise recovery actions.
 - **The solution:** Our team built a flight-first operations workspace that combines baggage status, connection deadlines and risk assessments. An AI Copilot helps staff investigate exceptions and evaluate recovery options within the same workflow.
 

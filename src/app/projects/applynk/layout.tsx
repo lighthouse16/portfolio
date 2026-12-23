@@ -6,6 +6,9 @@ export const metadata: Metadata = {
     "How AppLynk turns scattered posts into a live opportunity catalogue with reliable pipelines and AI operations.",
   alternates: {
     canonical: "https://haidangtrih.me/projects/applynk/",
+    types: {
+      "text/markdown": "/projects/applynk.md",
+    },
   },
   openGraph: {
     title: "AppLynk · Data & AI Engineering",

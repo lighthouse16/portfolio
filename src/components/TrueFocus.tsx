@@ -82,6 +82,7 @@ const TrueFocus = ({
 
   return (
     <div className={styles.container} ref={containerRef}>
+      <span className="sr-only">{words.join(" ")}</span>
       {words.map((word, index) => {
         const isActive = index === currentIndex;
         const currentBorderColor = colors?.[index] || borderColor;
@@ -90,6 +91,7 @@ const TrueFocus = ({
         return (
           <span
             key={index}
+            aria-hidden="true"
             ref={(el) => { wordRefs.current[index] = el; }}
             className={`${styles.word} ${manualMode ? styles.manual : ""} ${isActive && !manualMode ? styles.active : ""}`}
             style={{
@@ -108,6 +110,7 @@ const TrueFocus = ({
       })}
 
       <motion.div
+        aria-hidden="true"
         className={styles.frame}
         animate={{
           x: focusRect.x,

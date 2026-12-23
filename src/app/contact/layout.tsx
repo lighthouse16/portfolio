@@ -6,6 +6,9 @@ export const metadata: Metadata = {
     "Get in touch with Hai Dang Trinh for collaborations, technical opportunities, or applied AI discussions.",
   alternates: {
     canonical: "https://haidangtrih.me/contact/",
+    types: {
+      "text/markdown": "/contact.md",
+    },
   },
   openGraph: {
     title: "Contact | Hai Dang Trinh",

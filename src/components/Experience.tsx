@@ -40,7 +40,7 @@ interface AdditionalExperience {
 
 const primaryEntries: PrimaryExperience[] = [
   {
-    summary: "Selected for an intensive machine learning programme guided by researchers and engineers affiliated with institutions including MIT, Harvard, CERN, NVIDIA and Ericsson Research.",
+    summary: "Co-developed a flood-modelling prototype for Central Vietnam, then independently extended the research with time-aware feature engineering, chronological validation and baseline evaluation.",
     projects: [{ name: "DeepFlood", href: "/projects/deepflood/" }],
     id: "seas",
     period: "Jul – Aug 2025",
@@ -51,7 +51,7 @@ const primaryEntries: PrimaryExperience[] = [
     role: "Selected Participant · Applied Machine Learning",
     supportingText: "",
     details: [
-      "Co-developed a flood modelling prototype for Central Vietnam and presented the findings to an international panel. I later continued the work independently, refining feature engineering, chronological validation and model comparisons to improve the quality of the research.",
+      "Selected for an intensive applied machine learning programme and presented the team’s flood-modelling findings to an international panel. Later continued the project independently for the Long Đại basin, refining temporal features, chronological validation and extreme-event model comparisons.",
     ],
     metrics: [
       { value: "43 of 400+", label: "Applicants selected", detail: "Nationwide selection" },
@@ -59,7 +59,7 @@ const primaryEntries: PrimaryExperience[] = [
     ],
   },
   {
-    summary: "Migrated a live platform across hosting environments, modernised backend infrastructure, and contributed to applied AI and commercial application engineering.",
+    summary: "Executed the Cloudways-to-Bluehost production migration for AI-mmi with cross-engine database compatibility and recoverable releases, and built event reservation, payment reconciliation and financial reporting workflows for Candyydate.",
     projects: [{ name: "AI-mmi", href: "/projects/ai-mmi/" }, { name: "Candyydate", href: "/projects/candyydate/" }],
     id: "wealthskey",
     period: "May – Aug 2026",
@@ -70,11 +70,11 @@ const primaryEntries: PrimaryExperience[] = [
     role: "Software Engineering Intern",
     supportingText: "",
     metrics: [
-      { value: "+14.3 pp", label: "Language identification accuracy", detail: "42-sample multilingual model benchmark" },
-      { value: "74 of 74", label: "Business tables reconciled", detail: "Matching source and destination row counts" },
+      { value: "Cloudways → Bluehost", label: "Production migration completed", detail: "Cross-engine compatibility validated" },
+      { value: "+14.3 pp", label: "Language identification accuracy", detail: "42-sample multilingual benchmark" },
     ],
     details: [
-      "Carried out a live hosting migration from Cloudways to Bluehost, resolving database compatibility issues and verifying data integrity through cutover. Worked on a Laravel framework upgrade, deployment automation and staging validation, alongside multilingual speech evaluation and Candyydate’s booking and access-control workflows.",
+      "Resolved MariaDB-to-MySQL compatibility differences across isolated rehearsal, controlled cutover and post-cutover checks with a recoverable rollback path. Separately evaluated multilingual speech models for AI-mmi’s voice workflow, and engineered Candyydate’s event reservations, asynchronous payment reconciliation and currency-specific financial reporting.",
     ],
   },
   {
@@ -93,8 +93,8 @@ const primaryEntries: PrimaryExperience[] = [
     metrics: [
       {
         value: "HK$20,000",
-        label: "Startup funding awarded",
-        detail: "PolyU Micro Fund 2026/27",
+        label: "Team award offered",
+        detail: "PolyU Micro Fund 2026/27 · Semi-Final Winner (Cat. A)",
         href: "https://www.polyu.edu.hk/kteo/entrepreneurship/funding_investment/polyu-micro-fund-scheme/",
       },
       { value: "MVP", label: "In development", detail: "AI-assisted student practice and teacher review" },
@@ -290,7 +290,6 @@ export const Experience = () => {
                 setExpandedIds((prev) => ({ ...prev, [entry.id]: !prev[entry.id] }));
                 scheduleScrollRefresh();
               };
-              const toggleInProjects = Boolean(isOpen && entry.metrics && entry.projects);
               const toggle = (
                 <button
                   ref={(button) => {
@@ -389,13 +388,6 @@ export const Experience = () => {
 
                       <p className={styles.summary}>{entry.summary}</p>
 
-                      <div className={`${styles.cardFooter} ${isOpen && entry.metrics && !entry.projects ? styles.footerAfterDetails : ""}`}>
-                        {entry.supportingText && (
-                          <p className={styles.supporting}>{entry.supportingText}</p>
-                        )}
-                        {!toggleInProjects && toggle}
-                      </div>
-
                       <div
                         id={panelId}
                         inert={!isOpen}
@@ -428,24 +420,32 @@ export const Experience = () => {
                               ))}
                             </div>
                           )}
-                          {entry.projects && (
-                            <div className={`${styles.projects} ${entry.id === "wealthskey" ? styles.wealthskeyProjects : styles.seasProjects}`}>
-                              <div className={styles.projectContent}>
-                                <span>Associated projects:</span>
-                                <div className={styles.projectLinks}>
-                                  {entry.projects.map((project) => (
-                                    <Link key={project.href} href={project.href}>
-                                      {project.name}
-                                      <ArrowUpRight size={16} aria-hidden="true" />
-                                    </Link>
-                                  ))}
-                                </div>
-                              </div>
-                              {toggleInProjects && toggle}
-                            </div>
-                          )}
                         </div>
                       </div>
+
+                      {entry.projects ? (
+                        <div className={`${styles.projects} ${entry.id === "wealthskey" ? styles.wealthskeyProjects : styles.seasProjects}`}>
+                          <div className={styles.projectContent}>
+                            <span>Associated projects:</span>
+                            <div className={styles.projectLinks}>
+                              {entry.projects.map((project) => (
+                                <Link key={project.href} href={project.href}>
+                                  {project.name}
+                                  <ArrowUpRight size={16} aria-hidden="true" />
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                          {toggle}
+                        </div>
+                      ) : (
+                        <div className={`${styles.cardFooter} ${isOpen && entry.metrics ? styles.footerAfterDetails : ""}`}>
+                          {entry.supportingText && (
+                            <p className={styles.supporting}>{entry.supportingText}</p>
+                          )}
+                          {toggle}
+                        </div>
+                      )}
 
                     </div>
                   </div>

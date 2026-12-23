@@ -6,6 +6,9 @@ export const metadata: Metadata = {
     "Time-series machine learning for same-day river flow estimation in the Long Đại basin, with a focus on extreme events.",
   alternates: {
     canonical: "https://haidangtrih.me/projects/deepflood/",
+    types: {
+      "text/markdown": "/projects/deepflood.md",
+    },
   },
   openGraph: {
     title: "DeepFlood · Time-Series ML & Extreme Events",

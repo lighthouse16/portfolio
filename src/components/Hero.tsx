@@ -21,14 +21,16 @@ export const Hero = () => {
             visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
           }}
         >
-          <motion.h1
-            id="hero-title"
-            className={styles.title}
-            variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.5 } } }}
-          >
+          <div className={styles.kicker}>
+            <span className={styles.kickerName}>Hai Dang Trinh</span>
+            <span className={styles.kickerSep} aria-hidden="true" />
+            <span className={styles.kickerAffiliation}>Computer Science @ PolyU</span>
+          </div>
+
+          <h1 id="hero-title" className={styles.title}>
             <TrueFocus
-              sentence="Build. Measure. Improve."
-              separator=" "
+              sentence="Applied AI|Backend|Data"
+              separator="|"
               manualMode={false}
               blurAmount={5}
               colors={["var(--blue)", "var(--red)", "var(--green)"]}
@@ -40,7 +42,7 @@ export const Hero = () => {
               animationDuration={0.6}
               pauseBetweenAnimations={1.5}
             />
-          </motion.h1>
+          </h1>
 
           <motion.div
             className={styles.explore}
