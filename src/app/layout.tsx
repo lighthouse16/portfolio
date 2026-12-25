@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import "@/components/LineSidebar.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PostHogProvider } from "@/components/PostHogProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://haidangtrih.me"),
@@ -122,9 +123,11 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <PostHogProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </PostHogProvider>
       </body>
     </html>
   );
